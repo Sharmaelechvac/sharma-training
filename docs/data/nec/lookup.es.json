@@ -11,7 +11,16 @@
       "cite": "NEC 314.16",
       "front": true,
       "summary": "Cada conductor, abrazadera, dispositivo y tierra ocupa espacio en la caja, contado en pulgadas cúbicas según el calibre del cable. Cuente cada conductor aislado una vez. Según la regla de 2020 en 314.16(B)(5), hasta cuatro conductores de puesta a tierra de equipos cuentan como un solo volumen basado en la tierra más grande, y cada tierra adicional después de cuatro suma un cuarto de ese volumen. Las abrazaderas internas cuentan como uno, y cada yugo de dispositivo cuenta como dos, basado en el cable más grande de ese dispositivo. Compare el total con el volumen marcado en la caja. El cobre, el aluminio y el aluminio revestido de cobre no cambian el volumen — lo que manda es el AWG.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c3/C3-314.16-tally.svg",
+          "alt": "Diagrama de hoja de trabajo para el ejemplo resuelto de llenado de caja: el conteo cobra 6 conductores a 2.25 por 13.50, tierras 2.25, yugo de dispositivo 4.50 y abrazaderas 2.25, total 22.50 cu in, que no pasa en una caja cuadrada de 4 in por 1-1/2 in de 21.0 cu in y sí pasa en una caja cuadrada de 4 in por 2-1/8 in de 30.3 cu in.",
+          "caption": "El ejemplo resuelto del libro como hoja de trabajo: cuente todo, súmelo, y deje que el conteo elija la caja.",
+          "w": 900,
+          "h": 1180
+        }
+      ]
     },
     {
       "id": "ampacity",
@@ -19,7 +28,16 @@
       "cite": "NEC Table 310.16 · 240.4(D)",
       "front": true,
       "summary": "La ampacidad sale de la Tabla 310.16 según el calibre del cable, el material y la columna de temperatura. El aluminio revestido de cobre se lee en la columna de aluminio — la tabla no tiene columna para CCA (regla S-10 de Sharma). 110.14(C) mantiene muchas terminaciones en la columna de 60°C a menos que estén marcadas para 75°C, y 334.80 impide que el cable NM termine por encima de la columna de 60°C. 240.4(D) sigue limitando el interruptor: 14/12/10 AWG de cobre a 15/20/30A, y 12/10 AWG de aluminio o CCA a 15/25A.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c3/C3-310.16-columns.svg",
+          "alt": "La fila de cobre de 12 AWG de la Tabla 310.16, 20, 25 y 30 amperios, y cuatro filtros: aislamiento, terminales, método de cableado, y el tope de breaker de 240.4(D).",
+          "caption": "Qué columna puede usar: los cuatro filtros.",
+          "w": 900,
+          "h": 1700
+        }
+      ]
     },
     {
       "id": "conduit-fill",
@@ -27,7 +45,16 @@
       "cite": "NEC Chapter 9, Tables 1, 4, 5",
       "front": true,
       "summary": "Los conductores pueden ocupar como máximo el 53% del área interna de una tubería para un conductor, el 31% para dos y el 40% para tres o más. Use las áreas de los conductores de la Tabla 5 y las áreas de las tuberías de la Tabla 4. Las tierras de equipos cuentan como conductores para el llenado.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c9/C9-Table1-fill-pcts.svg",
+          "alt": "Tres círculos de canalización del mismo tamaño que muestran un conductor llenando el 53 por ciento del área, dos conductores el 31 por ciento y tres conductores el 40 por ciento, con los círculos de los conductores dibujados a escala por área.",
+          "caption": "La misma canalización, tres conteos: 53, 31 y 40 por ciento.",
+          "w": 900,
+          "h": 1000
+        }
+      ]
     },
     {
       "id": "voltage-drop",
@@ -35,7 +62,16 @@
       "cite": "NEC 210.19 / 215.2 informational notes",
       "front": true,
       "summary": "No es un límite estricto del código, pero las notas informativas del código recomiendan no más del 3% de caída en un circuito derivado y 5% en total para alimentador más circuito derivado. Los tramos largos necesitan cable más grande: VD = 2 × K × I × L ÷ circular mils (K = 12.9 cobre, 21.2 aluminio). Use la calculadora de esta app.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c9/C9-VD-METHOD-loop.svg",
+          "alt": "Un circuito monofásico dibujado como un lazo desde un panel de 120V hasta una carga de 12A y de vuelta, con la longitud de ida dimensionada en 100 ft, la fórmula VD igual a 2 por L por R por I entre 1000 y el resultado trabajado para 12 AWG y 10 AWG.",
+          "caption": "Ida y vuelta: el 2 es el viaje redondo.",
+          "w": 900,
+          "h": 1300
+        }
+      ]
     },
     {
       "id": "branch-210",
@@ -43,7 +79,16 @@
       "cite": "NEC 210.52 · 210.11",
       "front": true,
       "summary": "A lo largo de una pared, ningún punto puede estar a más de 6 ft de un receptáculo, así que la separación máxima es de 12 ft, y todo tramo de pared de 2 ft o más de ancho lleva uno. Los pasillos de 10 ft o más necesitan al menos un receptáculo. Cocinas, baños, lavandería y garajes tienen cada uno sus propios circuitos requeridos — vea las listas de verificación por cuarto.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c2/C2-210.52-wall-line.svg",
+          "alt": "Planta de una sala de 14 por 16 ft con cinco tomacorrientes, y la misma pared desenrollada en una franja de 57 ft que muestra el espaciamiento de 6 ft y 12 ft.",
+          "caption": "La regla de pared de 6 ft / 12 ft, medida a lo largo de la línea del piso.",
+          "w": 900,
+          "h": 1600
+        }
+      ]
     },
     {
       "id": "afci-gfci",
@@ -51,7 +96,16 @@
       "cite": "NEC 210.8 · 210.12",
       "front": true,
       "summary": "El GFCI protege a las personas contra descargas en lugares húmedos y de riesgo: baños, cocinas, garajes, exteriores, lavandería, sótanos y más. El AFCI protege contra fallas de arco en áreas habitables — dormitorios, salas, cocinas, lavandería y cuartos similares. Regla de Sharma: todo interruptor de 120V es de doble función AFCI/GFCI, así que ambas protecciones están en el interruptor.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c2/C2-210.12-sub-afci-vs-gfci.svg",
+          "alt": "210.12 — El AFCI protege contra fallas de arco; el GFCI contra fallas a tierra. Uno no reemplaza al otro.",
+          "caption": "210.12 — El AFCI protege contra fallas de arco; el GFCI contra fallas a tierra. Uno no reemplaza al otro.",
+          "w": 900,
+          "h": 808
+        }
+      ]
     },
     {
       "id": "clearances",
@@ -59,7 +113,16 @@
       "cite": "NEC 110.26",
       "front": true,
       "summary": "El equipo eléctrico necesita espacio de trabajo: al menos 3 ft de profundidad al frente, 30 in de ancho (o el ancho del equipo si es más ancho) y 6.5 ft de altura libre. Ese espacio se mantiene despejado — no es para almacenamiento. En las viviendas, los tableros tampoco pueden ir en baños ni sobre escalones.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c1/C1-L-053.svg",
+          "alt": "¿Qué ancho y qué alto tiene el espacio de trabajo de un tablero? — El espacio de trabajo tiene al menos 30 in de ancho o el ancho del equipo, lo que sea mayor, y al menos 6-1/2 ft de alto.",
+          "caption": "El espacio de trabajo tiene al menos 30 in de ancho o el ancho del equipo, lo que sea mayor, y al menos 6-1/2 ft de alto.",
+          "w": 900,
+          "h": 899
+        }
+      ]
     },
     {
       "id": "grounding",
@@ -67,7 +130,16 @@
       "cite": "NEC Article 250",
       "front": true,
       "summary": "La puesta a tierra conecta el sistema a la tierra física por medio del sistema de electrodos de puesta a tierra (varillas, tubería de agua, electrodo empotrado en concreto); la unión conecta las partes metálicas entre sí para que las fallas disparen el interruptor rápido. El puente de unión principal une el neutro con la tierra solo en el servicio — nunca aguas abajo. Mantenga tierras y neutros separados en los subtableros.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c2/C2-ART-250-sub-grounding-vs-bonding.svg",
+          "alt": "Artículo 250 — La puesta a tierra conecta el sistema a la tierra por electrodos; la unión conecta partes metálicas entre sí para que la corriente de falla dispare el breaker.",
+          "caption": "Artículo 250 — La puesta a tierra conecta el sistema a la tierra por electrodos; la unión conecta partes metálicas entre sí para que la corriente de falla dispare el breaker.",
+          "w": 900,
+          "h": 732
+        }
+      ]
     },
     {
       "id": "load-calc",
@@ -75,7 +147,16 @@
       "cite": "NEC Article 220 (220.82 optional method)",
       "front": true,
       "summary": "Para una casa, el método opcional de 220.82 suma la iluminación general a 3 VA por pie cuadrado, 1,500 VA por cada circuito de electrodomésticos pequeños y de lavandería, y el valor de placa de los aparatos fijos. Los primeros 10 kVA de esa suma van al 100% y el resto al 40%. Luego sume la opción mayor entre calefacción o enfriamiento según 220.82(C). La calefacción por resistencias va al 65% cuando hay menos de cuatro unidades controladas por separado, y al 40% cuando hay cuatro o más. Calefacción y enfriamiento no se suman entre sí. Use la calculadora de carga y luego confirme contra la sección impresa.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c2/C2-220.82-optional-method.svg",
+          "alt": "Diagrama de flujo del método opcional con el ejemplo desarrollado: el bloque de cargas generales totaliza 33,500 VA a placa y se reduce por demanda a 19,400 VA; el bloque de calefacción y enfriamiento agrega solo la selección mayor, el aire acondicionado de 5,760 VA; los dos bloques suman 25,160 VA, unos 105 A a 240 V.",
+          "caption": "Dos bloques, un total — el ejemplo desarrollado del texto.",
+          "w": 900,
+          "h": 1330
+        }
+      ]
     },
     {
       "id": "pools",
@@ -83,7 +164,16 @@
       "cite": "NEC Article 680",
       "front": true,
       "summary": "Las piscinas tienen su propio mundo: unión equipotencial de todo el metal cerca del agua, protección GFCI para receptáculos y equipos, distancias estrictas para receptáculos (6 ft mínimo desde el borde del agua para receptáculos de uso general) y para líneas aéreas. Nunca trate el trabajo de piscinas como un trabajo exterior común.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c6/C6-ART-680-pool-section.svg",
+          "alt": "Sección de una piscina de instalación permanente con el receptáculo requerido en la banda de 6 a 20 ft desde la pared interior, una caja de terraza a 4 ft, la bomba sobre la terraza y la red dorada de unión equipotencial bajo el vaso y la terraza.",
+          "caption": "Una piscina, tres distancias — y la red de unión debajo de todo.",
+          "w": 900,
+          "h": 1560
+        }
+      ]
     },
     {
       "id": "solar",
@@ -91,7 +181,16 @@
       "cite": "NEC Article 690",
       "front": true,
       "summary": "Los sistemas solares necesitan medios de desconexión aprobados (listados), apagado rápido para arreglos en techos y etiquetas en el medio de desconexión y en el servicio. Cuando el interruptor solar queda en el extremo opuesto de la barra respecto al principal, 705.12(B)(3)(2) permite que el 125% de la corriente de salida del inversor más el interruptor que protege la barra sumen hasta el 120% de la capacidad de la barra, y ese interruptor de retroalimentación necesita una etiqueta de que no debe moverse. Un método diferente, 705.12(B)(3)(3), limita la suma de las capacidades de los interruptores a la capacidad de la barra misma, no al 120%.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c7/C7-ART-705-busbar-math.svg",
+          "alt": "Esquema de tablero con el principal de la compañía eléctrica arriba de un busbar de 200 amperios y un interruptor solar de 40 amperios en el extremo opuesto, junto a la aritmética de la regla del 120 por ciento y una nota de derivación del lado de alimentación.",
+          "caption": "Extremos opuestos del bus: 240 A de espacio, 200 A ocupados, 40 A libres.",
+          "w": 900,
+          "h": 1300
+        }
+      ]
     },
     {
       "id": "ev",
@@ -99,7 +198,16 @@
       "cite": "NEC Article 625 · 220.57",
       "front": true,
       "summary": "La carga de vehículos eléctricos es una carga continua — dimensione el circuito derivado al 125% de la capacidad del cargador. Un cargador de 48A necesita un circuito de 60A. La carga también cuenta al 100% (o 7,200 VA mínimo) en los cálculos de carga del servicio.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c6/C6-625.41-chart.svg",
+          "alt": "Tabla de dimensionamiento con tres filas: un cargador de 32 amperios por 1,25 va en un interruptor de 40 amperios con cobre de 8 AWG, uno de 40 amperios en un interruptor de 50 amperios con cobre de 8 AWG, y uno de 48 amperios en un interruptor de 60 amperios con cobre de 6 AWG.",
+          "caption": "La matemática del 125% para los tres tamaños de cargador más comunes.",
+          "w": 900,
+          "h": 1240
+        }
+      ]
     },
     {
       "id": "generators",
@@ -107,7 +215,16 @@
       "cite": "NEC Article 702",
       "front": true,
       "summary": "Los sistemas de respaldo opcionales deben usar un interruptor de transferencia o un enclavamiento (interlock) para que el generador nunca pueda retroalimentar a la red pública. Los generadores instalados permanentemente necesitan un medio de desconexión y etiquetado claro; las conexiones de generadores portátiles necesitan una entrada aprobada (listada) y equipo de enclavamiento o transferencia. Nunca un cable macho a macho, jamás.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c7/C7-702.5-three-ways.svg",
+          "alt": "Tres bosquejos de conexión: un interruptor de transferencia listado y un kit de enclavamiento listado que mantienen separadas la compañía eléctrica y el generador, y un cable de retroalimentación macho a macho tachado en un receptáculo de secadora.",
+          "caption": "Interruptor de transferencia listado, enclavamiento listado — o nunca un cable de retroalimentación.",
+          "w": 900,
+          "h": 1560
+        }
+      ]
     },
     {
       "id": "smokes",
@@ -115,7 +232,16 @@
       "cite": "NFPA 72 · Florida Building Code R314/R315",
       "front": true,
       "summary": "Florida requiere alarmas de humo dentro de cada dormitorio, fuera de cada área de dormir y en cada nivel; alarmas de CO donde existan aparatos que queman combustible o garajes adjuntos. En obra nueva van cableadas, interconectadas y con respaldo de batería. Se colocan en techos o en alto en las paredes, lejos de cocinas y baños que causan falsas alarmas.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c1/C1-FBC-R314-smoke-placement.svg",
+          "alt": "Alarmas de humo y CO — Las alarmas de humo van dentro de cada dormitorio, fuera de cada área de dormir y en cada nivel, sótanos incluidos.",
+          "caption": "Las alarmas de humo van dentro de cada dormitorio, fuera de cada área de dormir y en cada nivel, sótanos incluidos.",
+          "w": 900,
+          "h": 620
+        }
+      ]
     },
     {
       "id": "hvac440",
@@ -123,7 +249,16 @@
       "cite": "NEC Article 440",
       "front": true,
       "summary": "El equipo de aire acondicionado necesita un medio de desconexión a la vista de la unidad, dimensionado según la placa de características: la protección del circuito derivado sigue el fusible/interruptor MÁXIMO de la placa, y los conductores siguen la ampacidad MÍNIMA de circuito de la placa. La placa manda sobre las tablas genéricas — lea siempre el MCA y el MOCP de la unidad.",
-      "flag": "Borrador — Mike debe revisarlo"
+      "flag": "Borrador — Mike debe revisarlo",
+      "figures": [
+        {
+          "src": "fig/c4/C4-L-031.svg",
+          "alt": "¿Dónde debe estar la desconexión de HVAC? — A la vista desde el equipo y fácilmente accesible: visible, dentro de 50 ft, y alcanzable donde se para el técnico de servicio, con espacio de trabajo frente a ella.",
+          "caption": "A la vista desde el equipo y fácilmente accesible: visible, dentro de 50 ft, y alcanzable donde se para el técnico de servicio, c…",
+          "w": 900,
+          "h": 774
+        }
+      ]
     }
   ]
 }
