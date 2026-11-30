@@ -225,7 +225,10 @@ function paras(text, lead) {
    Optional page fields, all rendered as escaped text or sandboxed <img>:
    figures[{src,alt,caption,w,h}] (src must be fig/cN/<name>.svg under data/nec/), tables[{caption,headers,rows,note}],
    why_it_exists, inspection_fails[], exam_trap, page_quiz[{question,choices,answer_index,explain_plain,nec_ref}],
-   edition_note, code_refs[], uncertain[]. Pages without them render exactly as before. */
+   edition_note, code_refs[], uncertain[]. Pages without them render exactly as before.
+   Phase B (2026-11-30): the same figures[] field + figHtml component also render on
+   chapter Look Up answers (lookupFill), chapter quiz questions (normQ/startQuiz) and
+   checklists (checklistFill — group figures under the title, item figures under each check). */
 const FIG_OK = /^fig\/c[1-9]\/[A-Za-z0-9._()\-]+\.svg$/;
 function figHtml(f) {
   if (!f || !FIG_OK.test(String(f.src || ""))) return "";
@@ -329,6 +332,7 @@ async function lookupFill(page, id) {
   if (!item) for (const k of Object.keys(NEC.books)) { const f = (NEC.books[k].lookup || []).find(x => x.id === id); if (f) { item = f; ch = +k; break; } }
   if (!item) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Answer not found")}</h1></div>`); return; }
   page.html(`<div class="tr-wrap"><div class="tr-kicker">${tf("Chapter {n} · NEC {s}", { n: ch, s: $esc(item.nec_ref || "") })}</div><h1 class="tr-h1">${$esc(item.question || "")}</h1>
+  ${(Array.isArray(item.figures) ? item.figures : []).map(figHtml).join("")}
   <div class="tr-body"><p class="tr-lead">${$esc(item.answer_plain || "")}</p></div>
   ${(item.aliases || []).length ? `<p class="tr-note">${t("Also asked as: ") + item.aliases.map($esc).join(" · ")}</p>` : ""}</div>`);
 }
@@ -356,18 +360,19 @@ async function checklistsFill(page) {
 }
 async function checklistFill(page, key) {
   const top = await ensureTop();
-  let title = "", items = [];
+  let title = "", items = [], groupFigs = [];
   if (key.startsWith("top:")) {
     const r = ((top.checklists && top.checklists.rooms) || [])[+key.slice(4)];
-    if (r) { title = r.room || "Checklist"; items = (r.items || []).map(t => ({ text: typeof t === "string" ? t : t.text, ref: "" })); }
+    if (r) { title = r.room || "Checklist"; items = (r.items || []).map(t => ({ text: typeof t === "string" ? t : t.text, ref: "", figures: [] })); }
   } else {
-    const m = key.match(/^ch(\d):(\d)$/); if (m) { const e = await ensureChapter(+m[1]); const g = e && (e.checklists || [])[+m[2]]; if (g) { title = g.room || g.title || "Checklist"; items = (g.items || []).map(t => ({ text: t.text || "", ref: t.nec_ref || "" })); } }
+    const m = key.match(/^ch(\d):(\d)$/); if (m) { const e = await ensureChapter(+m[1]); const g = e && (e.checklists || [])[+m[2]]; if (g) { title = g.room || g.title || "Checklist"; groupFigs = Array.isArray(g.figures) ? g.figures : []; items = (g.items || []).map(t => ({ text: t.text || "", ref: t.nec_ref || "", figures: Array.isArray(t.figures) ? t.figures : [] })); } }
   }
   const storeKey = "training-checks:" + key;
   const done = new Set(JSON.parse(localStorage.getItem(storeKey) || "[]"));
   const render = () => {
     page.html(`<div class="tr-wrap"><h1 class="tr-h1">${$esc(title)}</h1><p class="tr-note">${tf("{d} of {n} checked", { d: done.size, n: items.length })}</p>
-    ${items.map((it, i) => `<label class="tr-check"><input type="checkbox" data-ck="${i}" ${done.has(i) ? "checked" : ""}><span>${$esc(it.text)}${it.ref ? ` <span class="tr-cite">(${ $esc(it.ref)})</span>` : ""}</span></label>`).join("")}</div>`);
+    ${groupFigs.map(figHtml).join("")}
+    ${items.map((it, i) => `<label class="tr-check"><input type="checkbox" data-ck="${i}" ${done.has(i) ? "checked" : ""}><span>${$esc(it.text)}${it.ref ? ` <span class="tr-cite">(${ $esc(it.ref)})</span>` : ""}${(it.figures || []).map(figHtml).join("")}</span></label>`).join("")}</div>`);
     page.el.querySelectorAll("[data-ck]").forEach(c => c.onchange = () => { const i = +c.dataset.ck; c.checked ? done.add(i) : done.delete(i); localStorage.setItem(storeKey, JSON.stringify([...done])); });
   };
   render();
@@ -715,6 +720,7 @@ function normQ(q, src) {
     answer: (q.answer != null ? q.answer : q.answer_index),
     explain: q.explain || q.why || q.explain_plain || "",
     cite: q.cite || q.nec_ref || "",
+    figures: Array.isArray(q.figures) ? q.figures : [],
     src,
   };
 }
@@ -773,6 +779,7 @@ function startQuiz(page, bank) {
       const q = b.qs[state.i];
       page.html(`<div class="tr-wrap"><p class="tr-note">${tf("Question {i} of {n} · {title}", { i: state.i + 1, n: b.qs.length, title: $esc(b.title) })}</p>
       <h1 class="tr-h1" style="font-size:23px">${$esc(q.q)}</h1>
+      ${(q.figures || []).map(figHtml).join("")}
       <div id="qz-choices">${q.choices.map((c, ci) => `<button class="tr-choice" data-ci="${ci}">${$esc(c)}</button>`).join("")}</div>
       <div id="qz-explain"></div></div>`);
       state.answered = false;
