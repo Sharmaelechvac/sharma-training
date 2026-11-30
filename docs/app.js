@@ -318,12 +318,13 @@ async function lookupListFill(page) {
 }
 async function topicFill(page, id) {
   const [top, v1] = await Promise.all([ensureTop(), ensureV1()]);
-  const t = [...((top.lookup && top.lookup.topics) || []), ...(v1.lookup || [])].find(x => x.id === id);
-  if (!t) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Topic not found")}</h1></div>`); return; }
-  const nums = keyNums(t).map(n => `<span class="tr-pill">${$esc(n)}</span>`).join("");
-  const st = steps(t).map(s => `<li>${$esc(s)}</li>`).join("");
-  page.html(`<div class="tr-wrap"><div class="tr-kicker">${$esc(t.cite || t.nec_ref || "Look Up")}</div><h1 class="tr-h1">${$esc(t.title || t.question || "")}</h1>
-  ${nums ? `<p>${nums}</p>` : ""}<div class="tr-body"><p class="tr-lead">${$esc(t.summary || t.answer_plain || "")}</p>${st ? `<div class="tr-sec">${t("Steps")}</div><ul>${st}</ul>` : ""}</div></div>`);
+  const tp = [...((top.lookup && top.lookup.topics) || []), ...(v1.lookup || [])].find(x => x.id === id);
+  if (!tp) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Topic not found")}</h1></div>`); return; }
+  const nums = keyNums(tp).map(n => `<span class="tr-pill">${$esc(n)}</span>`).join("");
+  const st = steps(tp).map(s => `<li>${$esc(s)}</li>`).join("");
+  page.html(`<div class="tr-wrap"><div class="tr-kicker">${$esc(tp.cite || tp.nec_ref || "Look Up")}</div><h1 class="tr-h1">${$esc(tp.title || tp.question || "")}</h1>
+  ${(Array.isArray(tp.figures) ? tp.figures : []).map(figHtml).join("")}
+  ${nums ? `<p>${nums}</p>` : ""}<div class="tr-body"><p class="tr-lead">${$esc(tp.summary || tp.answer_plain || "")}</p>${st ? `<div class="tr-sec">${t("Steps")}</div><ul>${st}</ul>` : ""}</div></div>`);
 }
 async function lookupFill(page, id) {
   const n = parseInt((id.match(/^C(\d)/) || [])[1] || "0", 10);
