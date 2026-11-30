@@ -223,18 +223,19 @@ function paras(text, lead) {
 }
 /* ---------------- Rich Field Book pages (Mike 2026-11-26: "Graphics are everything") ----------------
    Optional page fields, all rendered as escaped text or sandboxed <img>:
-   figures[{src,alt,caption,w,h}] (src must be fig/cN/<name>.svg under data/nec/), tables[{caption,headers,rows,note}],
+   figures[{src,alt,caption,w,h}] (src must be fig/cN/<name> under data/nec/; .svg figures get an
+   .es.svg Spanish twin, raster photos/diagrams (.jpg/.png/.webp) use the same file in both languages), tables[{caption,headers,rows,note}],
    why_it_exists, inspection_fails[], exam_trap, page_quiz[{question,choices,answer_index,explain_plain,nec_ref}],
    edition_note, code_refs[], uncertain[]. Pages without them render exactly as before.
    Phase B (2026-11-30): the same figures[] field + figHtml component also render on
    chapter Look Up answers (lookupFill), chapter quiz questions (normQ/startQuiz) and
    checklists (checklistFill — group figures under the title, item figures under each check). */
-const FIG_OK = /^fig\/c[1-9]\/[A-Za-z0-9._()\-]+\.svg$/;
+const FIG_OK = /^fig\/c[1-9]\/[A-Za-z0-9._()\-]+\.(?:svg|jpe?g|png|webp)$/;
 function figHtml(f) {
   if (!f || !FIG_OK.test(String(f.src || ""))) return "";
   const u = NEC_BASE + f.src + "?v=1";
   const wh = (+f.w > 0 && +f.h > 0) ? ` width="${+f.w}" height="${+f.h}"` : "";
-  if (LANG === "es") {
+  if (LANG === "es" && /\.svg$/.test(String(f.src))) {
     const uEs = NEC_BASE + String(f.src).replace(/\.svg$/, ".es.svg") + "?v=1";
     return `<figure class="tr-fig"><a href="${$esc(uEs)}" target="_blank" rel="noopener"><img src="${$esc(uEs)}" onerror="this.onerror=null;this.src='${$esc(u)}'" alt="${$esc(f.alt || "")}"${wh} loading="lazy" decoding="async"></a>${f.caption ? `<figcaption>${$esc(f.caption)}<span class="tr-fig__zoom">${t("Tap to enlarge")}</span></figcaption>` : ""}</figure>`;
   }
