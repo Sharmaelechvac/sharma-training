@@ -166,7 +166,7 @@
       "article": "700",
       "section": "700.3",
       "title": "Tests and maintenance — emergency systems",
-      "plain_explanation": "An emergency system is not finished when it is wired. 700.3 builds testing and maintenance into the installation itself:\n• (A) Acceptance testing: the AHJ conducts or witnesses a test of the complete system when the installation is finished, and periodically afterward.\n• (B) Periodic testing: the system is tested periodically on a schedule the AHJ approves, so it stays in proper operating condition.\n• (C) Battery systems: where battery systems or unit equipment are involved, periodic maintenance is required.\n• (D) Written record: a written record of the tests and maintenance has to be kept.\n• (E) Testing under load: means has to be provided to test the system under its maximum anticipated load.\nThe manufacturer instructions and industry standards fill in the details of how the equipment is maintained, but the NEC rule the inspector enforces is simple: test it, maintain it, and prove it on paper.",
+      "plain_explanation": "An emergency system is not finished when it is wired. 700.3 builds testing and maintenance into the installation itself:\n• (A) Acceptance testing: the AHJ conducts or witnesses a test of the complete system when the installation is finished, and periodically afterward.\n• (B) Periodic testing: the system is tested periodically on a schedule the AHJ approves, so it stays in proper operating condition.\n• (C) Maintenance: the emergency system equipment has to be maintained so it stays in proper operating condition — all of it, not just the batteries. Battery systems and unit equipment are part of that duty, not the whole of it.\n• (D) Written record: a written record of the tests and maintenance has to be kept.\n• (E) Testing under load: means has to be provided to test the system under its maximum anticipated load.\n• (F) Temporary alternate source: where the emergency system relies on a single alternate source and that source can be out of service for maintenance or repair, a permanent connection means has to be provided so a temporary alternate source can be connected while the permanent one is down — with switching means to make the swap.\nThe manufacturer instructions and industry standards fill in the details of how the equipment is maintained, but the NEC rule the inspector enforces is simple: test it, maintain it, and prove it on paper.",
       "on_the_job": "At turnover on a Lake Nona outpatient clinic, Sharma left the owner a test binder, not just keys: the results of the AHJ-witnessed acceptance test, the periodic test schedule the AHJ approved, and the battery maintenance log with the first entries filled in. When the inspector asked how the system would be proven a year later, the answer was the binder — dates, loads, and signatures — not a promise that somebody would get around to it.",
       "sharma_note": "",
       "figure_idea": "",
@@ -209,8 +209,8 @@
               "Owner, per AHJ schedule"
             ],
             [
-              "Battery care",
-              "Periodic maintenance performed",
+              "Equipment maintenance",
+              "All emergency equipment kept in proper operating condition",
               "Owner / service tech"
             ],
             [
@@ -272,7 +272,8 @@
         "700.3(B)",
         "700.3(C)",
         "700.3(D)",
-        "700.3(E)"
+        "700.3(E)",
+        "700.3(F)"
       ],
       "rich_sources": [
         {
@@ -320,7 +321,7 @@
       "article": "700",
       "section": "700.4",
       "title": "Capacity and rating — emergency systems",
-      "plain_explanation": "Emergency equipment has to be suitable for the fault current available where it connects — gear that cannot safely carry or interrupt the fault it may see does not belong on a life-safety system. The system also has to have enough capacity for its emergency load, figured under Article 220 or by another method the AHJ approves.\n• Capacity means every emergency load that operates at the same time, carried together.\n• There is no user-selects-the-load shortcut here, the way there is for a manual optional standby system. On an emergency system the loads are fixed by the life-safety design, not picked at the switch.\n• Selective coordination of the emergency overcurrent devices is a separate requirement, covered at 700.32.",
+      "plain_explanation": "Emergency equipment has to be suitable for the fault current available where it connects — gear that cannot safely carry or interrupt the fault it may see does not belong on a life-safety system. The system also has to have enough capacity for its emergency load, figured under Article 220 or by another method the AHJ approves.\n• Capacity means every emergency load that operates at the same time, carried together.\n• There is no user-selects-the-load shortcut here, the way there is for a manual optional standby system. On an emergency system the loads are fixed by the life-safety design, not picked at the switch.\n• Selective coordination of the emergency overcurrent devices is a separate requirement, covered at 700.32.\n• One source may carry all three tiers (700.4(B)): a single alternate source is permitted to supply emergency, legally required standby and optional standby loads together, provided the transfer equipment does the sorting — automatic selective load pickup and load shedding, so the emergency loads are served first, legally required loads next, and optional loads last. Where it is shown the source has adequate capacity for everything at once, the pickup-and-shedding scheme is not required. Peak load shaving is also permitted, with the load-control equipment doing the trimming.",
       "on_the_job": "Take a two-story professional building in Winter Garden where the AHJ classes the egress system as emergency. The emergency loads are egress lighting at 6.4 kVA, exit signs at 0.5 kVA and the fire alarm system at 0.9 kVA — 7.8 kVA that all runs together, with nothing the user can shed. Run the Article 220 calculation before anyone promises a generator size, and check the fault-current rating on the transfer gear against the service: the marked rating has to cover the fault current available where the gear connects. If the quoted generator cannot carry the 7.8 kVA, that conversation happens at the quote, not at the first outage.",
       "sharma_note": "",
       "figure_idea": "",
@@ -437,7 +438,8 @@
       "code_refs": [
         "700.4",
         "Article 220",
-        "700.32"
+        "700.32",
+        "700.4(B)"
       ],
       "uncertain": [],
       "rich_sources": [],
@@ -460,7 +462,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-700.4",
-      "next_id": "C7-700.7",
+      "next_id": "C7-700.6",
       "sharma_rule_ids": [
         "S-02"
       ],
@@ -592,12 +594,90 @@
       "rich": 1
     },
     {
+      "id": "C7-700.6",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.6",
+      "title": "Signals — the emergency system announces its own trouble",
+      "plain_explanation": "An emergency system that fails quietly is worse than one that was never installed, so 700.6 requires signals — audible and visual, where practicable — that report the system's health to a point where somebody will actually see them:\n• Derangement (700.6(A)): a signal that the alternate source or its supporting equipment is malfunctioning or out of order.\n• Carrying load (700.6(B)): a signal that the alternate source is carrying load — the building is on emergency power.\n• Battery charger (700.6(C)): where a battery charger serves the system, a signal that the charger has failed.\n• Ground fault (700.6(D)): on a solidly grounded wye emergency system over 150 volts to ground and not over 600 volts phase-to-phase — the 480Y/277 generator is the everyday case — a signal has to indicate when a ground fault occurs. The sensor sits within, or on the line side of, the generator's main disconnecting means, and instructions for responding to the signal are part of the installation.\nThe signals land where the section puts them — at the source or at another approved, regularly attended location — not on a panel nobody opens.",
+      "on_the_job": "On a Lake Nona outpatient clinic, Sharma lands the generator annunciator at the attended front desk, not in the electrical room: derangement, carrying-load and charger-failure lamps where the staff who work the building can see them, and the ground-fault indication for the 480Y/277 set wired with its sensor on the line side of the generator disconnect. The response instructions are posted with the annunciator — a lamp nobody knows how to answer is decoration, and 700.6(D) treats the instructions as part of the requirement.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.12",
+        "C7-700.31",
+        "C7-701.31"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.5",
+      "next_id": "C7-700.7",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Emergency equipment runs unattended for months at a time. A stuck transfer switch, a dead charger or a silent ground fault announces itself exactly once — during the outage it causes. Signals move that discovery forward to an ordinary Tuesday, when it can still be fixed.",
+      "exam_trap": "The trap answer treats the ground-fault signal of 700.6(D) as ground-fault protection. It is not: 700.31 removes the GFPE requirement for emergency systems, and 700.6(D) puts an indication in its place — the system warns a human instead of tripping itself off. Second trap: 'where practicable' does not make the signals optional decoration; it governs where they can practicably be placed, and the standard installation provides them.",
+      "tables": [],
+      "inspection_fails": [
+        "No derangement signal for the emergency source — the first indication of failure is the outage itself.",
+        "Annunciator installed in a locked electrical room that is not a regularly attended location.",
+        "480Y/277 emergency generator with no ground-fault indication (700.6(D)).",
+        "Ground-fault sensor installed on the load side of the generator main disconnect instead of within it or on its line side.",
+        "Battery charger failure not signaled on a system that relies on the charger (700.6(C))."
+      ],
+      "page_quiz": [
+        {
+          "question": "On a 480Y/277 V emergency generator system, 700.6(D) requires:",
+          "choices": [
+            "Ground-fault protection of equipment that trips the generator disconnect",
+            "A signal indicating that a ground fault has occurred, with the sensor at or on the line side of the generator main disconnect",
+            "A ground-fault receptacle at the generator",
+            "Nothing — ground faults are not addressed for emergency systems"
+          ],
+          "answer_index": 1,
+          "explain_plain": "700.31 waives GFPE on emergency systems; 700.6(D) substitutes an indication — a signal that a ground fault exists, sensed at the generator disconnect, so a human responds instead of the life-safety source tripping off.",
+          "nec_ref": "700.6(D)"
+        },
+        {
+          "question": "The three standing signals of 700.6(A) through (C) report:",
+          "choices": [
+            "Fuel level, oil pressure and coolant temperature",
+            "Derangement of the source, the source carrying load, and battery charger failure",
+            "Transfer switch position only",
+            "Utility voltage, frequency and phase rotation"
+          ],
+          "answer_index": 1,
+          "explain_plain": "700.6(A)–(C): derangement, carrying load, and — where a charger serves the system — charger failure. Audible and visual, where practicable.",
+          "nec_ref": "700.6(A)"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.6",
+        "700.6(A)",
+        "700.6(B)",
+        "700.6(C)",
+        "700.6(D)"
+      ],
+      "rich_sources": [],
+      "figures": [
+        {
+          "src": "fig/c7/C7-700.6-photo-annunciator.jpg",
+          "alt": "Product photograph of a Generac remote annunciator panel: rows of LED indicators labeled for generator faults and status, including battery charger failure, gen power, line power and system ready, with alarm reset and test buttons.",
+          "caption": "Where the 700.6 signals live: a remote annunciator whose lamps report derangement, carrying load (gen power) and battery charger failure at an attended location, instead of inside a locked electrical room. Photo: Norwall Power Systems.",
+          "w": 386,
+          "h": 258
+        }
+      ],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-700.7",
       "chapter": 7,
       "article": "700",
       "section": "700.7",
       "title": "Signs — emergency sources",
-      "plain_explanation": "A sign at the service equipment tells responders and electricians what kind of on-site emergency source the building has and where it is. Nobody should have to hunt through a building during an outage to learn that a second source exists.\n\nThe sign sits at the service equipment and states two things:\n• The type of on-site emergency source\n• Where that source is located\nIt has to be permanent and legible, and it is a different sign from the panel directory — the directory says which loads are emergency; this sign says a second source exists and where to find it. Where the source has its own disconnecting means away from the service, the sign at the service is what lets a responder find and kill both sources.",
+      "plain_explanation": "A sign at the service equipment tells responders and electricians what kind of on-site emergency source the building has and where it is. Nobody should have to hunt through a building during an outage to learn that a second source exists.\n\nThe sign sits at the service equipment and states two things:\n• The type of on-site emergency source\n• Where that source is located\nIt has to be permanent and legible, and it is a different sign from the panel directory — the directory says which loads are emergency; this sign says a second source exists and where to find it. Where the source has its own disconnecting means away from the service, the sign at the service is what lets a responder find and kill both sources.\nThere is a second sign in this section (700.7(B)). Where the emergency source's grounded conductor connects to a grounding electrode conductor at a location away from the source itself, a sign goes at that remote grounding connection identifying all of the emergency and normal sources connected there. It is the sign that keeps the next electrician from lifting a grounding connection that three systems quietly depend on.",
       "on_the_job": "Small medical office in Kissimmee: the emergency generator sits on a pad behind the building, about 60 ft from the service, with its own disconnect at the unit. Letter the sign before final inspection — type of source and where it is: GENERATOR, REAR PAD. Then stand at the service and check that a stranger could walk straight to the source from the words on it, and check the wording against the actual disconnect location before you call the job done. A sign that says 'generator' but not where the generator is has not finished this section's job.",
       "sharma_note": "",
       "figure_idea": "",
@@ -606,7 +686,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-700.5",
+      "prev_id": "C7-700.6",
       "next_id": "C7-700.8",
       "sharma_rule_ids": [],
       "why_it_exists": "An emergency source is a second way for the building to be live. A firefighter or an electrician who kills the service and stops there can still meet an energized panel fed from a generator out back. The sign at the service equipment is the one place everyone looks first, so that is where the code puts the warning: a second source exists, this is what it is, and this is where you go to shut it down.",
@@ -708,7 +788,8 @@
       ],
       "code_refs": [
         "700.7",
-        "702.7"
+        "702.7",
+        "700.7(B)"
       ],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "uncertain": [],
@@ -995,7 +1076,7 @@
       "article": "700",
       "section": "700.12",
       "title": "Sources of power — available in 10 seconds",
-      "plain_explanation": "When the normal supply fails, emergency power has to be available within 10 seconds. The article lists the permitted kinds of sources, from storage batteries and generator sets to a separate service and unit equipment, and it sets conditions for each one. Engine-driven sources carry on-site fuel rules, battery sources carry a minimum run-time duty at close to full voltage, and the equipment has to be located and designed so one fire, flood or act of vandalism is less likely to kill both supplies at once.\n\nTwo numbers carry most of the field weight:\n• A storage battery used as the emergency source has to carry the emergency load for at least 1-1/2 hours without its voltage dropping below 87-1/2 percent of nominal — a battery that fades at 40 minutes is not a 700 source, whatever its amp-hour label says.\n• An internal-combustion prime mover requires an on-premises fuel supply sufficient for not less than 2 hours of full-demand operation.\nThe fuel plan is part of the source itself: it has to be there when the generator is, sized for the run the design requires, not improvised after the outage starts.",
+      "plain_explanation": "When the normal supply fails, emergency power has to be available within 10 seconds. The article lists the permitted kinds of sources, from storage batteries and generator sets to a separate service and unit equipment, and it sets conditions for each one. Engine-driven sources carry on-site fuel rules, battery sources carry a minimum run-time duty at close to full voltage, and the equipment has to be located and designed so one fire, flood or act of vandalism is less likely to kill both supplies at once.\n\nTwo numbers carry most of the field weight:\n• A storage battery used as the emergency source has to carry the emergency load for at least 1-1/2 hours without its voltage dropping below 87-1/2 percent of nominal — a battery that fades at 40 minutes is not a 700 source, whatever its amp-hour label says.\n• An internal-combustion prime mover requires an on-premises fuel supply sufficient for not less than 2 hours of full-demand operation.\nThe fuel plan is part of the source itself: it has to be there when the generator is, sized for the run the design requires, not improvised after the outage starts.\nThe generator's own support equipment rides the emergency system too: the circuits that feed the fuel transfer pumps, the generator battery charger, and the ventilation dampers have to be connected to the emergency system, so the machine that makes the emergency power can keep making it. And the engine's cooling cannot depend on a public water supply — a city water outage must not be able to stop the generator that the water outage made necessary.",
       "on_the_job": "The 10-second clock is the design test. Ask how the source starts, how fast load lands on it, and where its fuel or charge comes from before you argue about brands.\n\nWorked check on the battery duty: a battery string nameplated at 24 V nominal must still be holding at least 21 V (87.5 percent of 24) at the end of a 90-minute full-load run. If the acceptance test did not run the clock and read the voltage, the duty is unproven. Run the same discipline on fuel: sight the on-site supply before final and confirm it covers 2 hours at full demand, not just the weekly test.",
       "sharma_note": "",
       "figure_idea": "",
@@ -1380,8 +1461,279 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-700.15",
+      "next_id": "C7-700.17",
+      "sharma_rule_ids": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.17",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.17",
+      "title": "Branch circuits for emergency lighting",
+      "plain_explanation": "Emergency lighting is only as reliable as the branch circuit feeding it. 700.17 puts the branch circuits for emergency lighting on the emergency system itself:\n• The branch circuits that supply emergency lighting are supplied from a source that complies with 700.12 when the normal lighting supply fails — the emergency source, not a hope that the normal panel comes back.\n• The arrangement has to survive a single failure: one branch circuit failing must not be able to leave the space it serves in total darkness.\n• The section permits the work to be arranged either as branch circuits run from the emergency source, or as circuits arranged so the emergency lighting load transfers to the emergency source when the normal supply fails — the transfer-switch pages (700.5 and 700.25) govern the equipment that does the switching.\nUnit equipment and the luminaires themselves answer to 700.12 and 700.16; this section owns the circuits between the source and the lights.",
+      "on_the_job": "On a Winter Garden medical office, the egress path lighting is split deliberately: alternate luminaires on two separate emergency branch circuits out of the emergency panel, so one tripped breaker dims the corridor instead of blacking it out. The plans reviewer who asks 'what happens when this circuit fails?' gets a drawing answer, not a shrug — that single-failure test is the design rule 700.17 is enforcing.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.12",
+        "C7-700.15",
+        "C7-700.16",
+        "C7-700.19"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.16",
+      "next_id": "C7-700.19",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A corridor lit by one circuit is one breaker trip away from a dark egress path full of people. Splitting the emergency lighting across circuits, fed from a real emergency source, is what keeps a component failure from becoming an evacuation failure.",
+      "exam_trap": "The trap answer feeds the emergency lights from the normal lighting panel 'because the generator backs up the whole building.' If the branch circuit is not supplied from a 700.12 source on failure of the normal supply, it is not an emergency lighting branch circuit under 700.17 — and if every egress luminaire in a space rides one circuit, the single-failure rule fails with it.",
+      "tables": [],
+      "inspection_fails": [
+        "All egress luminaires in a corridor on one emergency branch circuit — a single breaker trip leaves the space dark.",
+        "Emergency lighting fed from a normal panel with no transfer to a 700.12 source on failure of the normal supply.",
+        "Emergency branch circuit shared with ordinary lighting loads that are not emergency loads (700.15).",
+        "Emergency lighting circuit extended during a remodel onto a normal branch circuit because the wire was closer."
+      ],
+      "page_quiz": [
+        {
+          "question": "Under 700.17, branch circuits for emergency lighting must be arranged so that:",
+          "choices": [
+            "Every luminaire is on its own circuit",
+            "A failure of a single branch circuit does not leave the space in total darkness, and the circuits are supplied from a 700.12 source when the normal supply fails",
+            "The circuits are fed from the normal panel if the building has a generator anywhere on site",
+            "The circuits may share neutrals with normal lighting circuits"
+          ],
+          "answer_index": 1,
+          "explain_plain": "700.17 ties emergency lighting branch circuits to a 700.12 source on failure of the normal supply, and the arrangement must survive one branch-circuit failure without total darkness.",
+          "nec_ref": "700.17"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.17",
+        "700.12",
+        "700.15"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.19",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.19",
+      "title": "Multiwire branch circuits — not on emergency circuits",
+      "plain_explanation": "One sentence, no exceptions to argue with: multiwire branch circuits shall not be used for emergency circuits.\n• A multiwire branch circuit shares one grounded conductor (neutral) between two or more ungrounded conductors. On ordinary work that is legal and common; on an emergency circuit it is prohibited outright.\n• Every emergency branch circuit gets its own neutral, run with its own ungrounded conductor.\n• The prohibition covers the emergency branch circuits themselves — lighting and other loads the emergency system serves.",
+      "on_the_job": "On a strip-center emergency lighting rough-in, the apprentice's material-saving idea — two emergency circuits sharing one neutral back to the emergency panel — is a redesign, not a shortcut. Sharma pulls a dedicated neutral with each emergency circuit, and the panel schedule shows them as individual two-wire circuits. The wire costs a little more; the redraw after a failed inspection costs more.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.17",
+        "C7-700.15"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.17",
+      "next_id": "C7-700.20",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A shared neutral is a shared failure point: lose the neutral and both circuits misbehave at once — overvoltage on one leg, dead lights on the other — and a single neutral splice worked on by mistake can kill two emergency circuits during ordinary maintenance. Emergency circuits are kept electrically lonely on purpose.",
+      "exam_trap": "The trap answer borrows the ordinary rule: 'multiwire branch circuits are permitted everywhere with a common disconnect.' Everywhere except here. 700.19 is an absolute prohibition for emergency circuits, and the handle-tie or common-trip hardware that legalizes an MWBC elsewhere does not cure it.",
+      "tables": [],
+      "inspection_fails": [
+        "Two emergency lighting circuits sharing one neutral as a multiwire branch circuit (700.19).",
+        "Emergency circuit extended on an existing multiwire run during a remodel because the neutral was already there.",
+        "Panel schedule showing emergency loads grouped as a multiwire circuit with a common neutral."
+      ],
+      "page_quiz": [
+        {
+          "question": "A multiwire branch circuit is proposed for two emergency lighting circuits. 700.19 says:",
+          "choices": [
+            "Permitted, with a handle tie",
+            "Permitted, if the neutral is oversized",
+            "Not permitted — multiwire branch circuits shall not serve emergency circuits",
+            "Permitted only in dwelling units"
+          ],
+          "answer_index": 2,
+          "explain_plain": "700.19 is absolute: multiwire branch circuits shall not be utilized for emergency circuits. Each emergency branch circuit carries its own grounded conductor.",
+          "nec_ref": "700.19"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.19"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.20",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.20",
+      "title": "Switch requirements — emergency lighting stays under authorized control",
+      "plain_explanation": "Emergency lighting that any passerby can switch off is emergency lighting in name only. 700.20 governs the switches on emergency lighting circuits:\n• Control of emergency lighting is restricted to authorized persons — the switches are arranged so that only people with the authority to run the building can operate them.\n• Three-way and four-way switches are prohibited on emergency lighting circuits, outside the narrow exceptions the section names. A switch whose state depends on which end of the corridor you flipped last has no place on an egress circuit.\n• Where switching is needed for normal operation, the control arrangement has to keep the emergency function intact — the dimmer, relay and automatic-control pages (700.23, 700.24 and 700.26) cover the listed ways to do that.",
+      "on_the_job": "On a school-corridor lighting job, the plan shows ordinary three-way switching at both ends of the hall 'so the custodians can kill the lights.' On the emergency circuits that detail dies in review: the emergency luminaires are controlled from the authorized location only, and the three-way pair is redrawn as normal-circuit switching on the non-emergency fixtures. The crew's field check is simple — walk the egress path and ask who can turn each emergency light off. If the honest answer is 'anyone,' the switching is wrong.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.23",
+        "C7-700.24",
+        "C7-700.26",
+        "C7-700.17"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.19",
+      "next_id": "C7-700.23",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Egress lighting exists for the worst five minutes of a building's life. A three-way switch left in the wrong position, or a wall switch any occupant can flip, can darken exactly the path people need — and nobody notices until the power fails and the corridor is full.",
+      "exam_trap": "The trap answer treats emergency lighting switches like ordinary lighting switches: 'three-way switching is fine, it is still the same circuit.' 700.20 prohibits three- and four-way switches on emergency lighting circuits and restricts control to authorized persons. The second trap confuses 700.20 with the dimmer rules — a listed emergency dimmer system (700.23) is a control system, not a pair of three-way switches.",
+      "tables": [],
+      "inspection_fails": [
+        "Three-way switches installed on an emergency lighting circuit.",
+        "Emergency luminaires controlled by a wall switch in a public corridor that any occupant can operate.",
+        "Emergency lighting switched off at a location with no restriction to authorized personnel."
+      ],
+      "page_quiz": [
+        {
+          "question": "Which switching arrangement complies with 700.20 for emergency lighting?",
+          "choices": [
+            "Three-way switches at both ends of the corridor",
+            "A wall switch in the public lobby",
+            "Control restricted to authorized persons, with no three-way or four-way switches on the emergency circuit",
+            "Any switch, as long as it is labeled EMERGENCY"
+          ],
+          "answer_index": 2,
+          "explain_plain": "700.20 restricts control of emergency lighting to authorized persons and prohibits three-way and four-way switches on emergency lighting circuits, outside the section's narrow exceptions.",
+          "nec_ref": "700.20"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.20",
+        "700.23",
+        "700.26"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.23",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.23",
+      "title": "Dimmer and relay systems — emergency lighting controls must be listed for it",
+      "plain_explanation": "Modern emergency lighting is usually controlled, not just switched — dimmers, relay panels and building controls run the same luminaires that have to become egress lighting in an outage. 700.23 is the gate those controls pass through:\n• A dimmer or relay system used to control emergency lighting has to be listed for use in emergency systems. An ordinary lighting-control panel, however good, does not qualify on reputation.\n• On failure of the normal supply, the system has to bring the emergency lighting on — the control state the room happened to be in (dimmed, off, scheduled) does not carry into the emergency.\n• The 2020 text adds a sensing rule: the control system must monitor a source of normal power other than the one supplying the controls themselves — a normal-only feed the controls watch, so that losing the local circuit that powers the panel is itself detected and answered by turning the emergency lights on.\nListed emergency control gear — and the ALCR at 700.26 — exists precisely to sit between normal controls and emergency luminaires.",
+      "on_the_job": "On an Orlando church fellowship hall, the lighting design dims everything through one relay panel, egress luminaires included. Sharma's submittal splits the question in two: the panel is fine for the normal circuits, but the emergency luminaires route through listed emergency control equipment that watches a normal-only circuit. When the utility feed drops in the acceptance test, the hall goes to full emergency brightness with nobody touching a control — that test, passed in front of the AHJ, is the whole section in one moment.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.20",
+        "C7-700.24",
+        "C7-700.26"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.20",
+      "next_id": "C7-700.24",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A dimmer's job is to make light optional and adjustable; an emergency luminaire's job is to be on when everything else fails. Putting the second job through equipment listed only for the first is how a building ends up with a sophisticated control system and a dark exit path.",
+      "exam_trap": "The trap answer is 'the relay panel is listed, so it can control the emergency lights.' Listed as what? 700.23 requires listing for use in emergency systems. The second trap misses the sensing rule: a control system that monitors only its own supply cannot tell a local breaker trip from a building outage — the 2020 text makes it watch a normal-only source other than its own.",
+      "tables": [],
+      "inspection_fails": [
+        "Ordinary (non-emergency-listed) dimmer or relay panel controlling emergency luminaires.",
+        "Emergency lights stay dimmed or off when normal power fails because the control system held its last state.",
+        "Control system sensing only its own supply circuit, with no monitoring of a separate normal-only source.",
+        "Emergency control equipment installed but never function-tested on loss of normal power at acceptance."
+      ],
+      "page_quiz": [
+        {
+          "question": "A relay panel is proposed to control both normal and emergency luminaires. Under 700.23, the part controlling emergency lighting must be:",
+          "choices": [
+            "Any listed lighting-control equipment",
+            "Listed for use in emergency systems, and bring the emergency lighting on when the normal supply fails",
+            "Operated only by the building's automation system",
+            "Fed from the emergency panel so it never loses power"
+          ],
+          "answer_index": 1,
+          "explain_plain": "700.23 requires dimmer and relay systems controlling emergency lighting to be listed for emergency use, to energize the emergency lighting on failure of the normal supply, and to monitor a normal-only source other than their own supply.",
+          "nec_ref": "700.23"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.23",
+        "700.20",
+        "700.26"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.24",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.24",
+      "title": "Directly controlled emergency luminaires — smart lights, emergency duty",
+      "plain_explanation": "Some luminaires carry their own controls inside the fixture — occupancy sensing, daylight dimming, wireless control. 700.24 is the section that lets such a luminaire serve as emergency lighting, on conditions:\n• The luminaire must be listed for use in emergency systems — the listing covers the luminaire as an emergency device, controls and all.\n• External control devices the luminaire depends on must likewise be listed for emergency use.\n• When the normal supply fails, the luminaire has to do its emergency job regardless of what its controls were doing — a sensor that saw an empty room, or a dimmer state saved an hour earlier, cannot keep egress lighting off or dimmed in an outage.\nThe section has been in the book since the 2014 cycle; it is the standing answer to 'can this smart fixture be our emergency light?' — yes, when it is listed for exactly that.",
+      "on_the_job": "A Winter Park office spec calls for sensor-controlled LED high-bays, and the design wants the same fixtures to serve as the emergency lighting. Sharma's review is a listing check, not a wiring change: the specified luminaire's emergency listing is confirmed in the submittal, including the external control device it pairs with. A value-engineered substitute with the same lumen package but no emergency listing gets rejected at the submittal stage — cheaper at purchase, unusable at inspection.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.23",
+        "C7-700.16",
+        "C7-700.26"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.23",
       "next_id": "C7-700.25",
       "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Fixture-level controls optimize for energy and convenience minute by minute. Emergency lighting has one non-negotiable behavior — full output on failure of normal power. A listing for emergency use is how a manufacturer proves the smart fixture will abandon its programming and do the dumb, vital thing.",
+      "exam_trap": "The trap answer is that any luminaire with a battery pack or an emergency driver qualifies. 700.24 asks for the luminaire — and its external controls — to be listed for use in emergency systems. The second trap dates the section wrong: directly controlled luminaires are not a 2023 idea; the rule has stood since 2014, and it governs 2020 permits today.",
+      "tables": [],
+      "inspection_fails": [
+        "Smart luminaire serving as emergency lighting with no listing for use in emergency systems.",
+        "Emergency luminaire whose occupancy sensor keeps it off during an outage because the room reads empty.",
+        "External control device for an emergency luminaire not listed for emergency use.",
+        "Value-engineered fixture substituted for the listed emergency luminaire on lumens alone."
+      ],
+      "page_quiz": [
+        {
+          "question": "A luminaire with integral occupancy and dimming controls is proposed as emergency lighting. 700.24 permits it where:",
+          "choices": [
+            "It has any battery backup",
+            "The luminaire and its external control devices are listed for use in emergency systems",
+            "The controls are disabled at the breaker",
+            "It is the same model as the normal lighting"
+          ],
+          "answer_index": 1,
+          "explain_plain": "700.24 covers directly controlled luminaires: the luminaire and the external controls it relies on must be listed for emergency use, so loss of normal power produces emergency light regardless of the control state.",
+          "nec_ref": "700.24"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.24",
+        "700.23"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
       "rich": 1
     },
     {
@@ -1401,8 +1753,8 @@
       "florida_note": "",
       "verified": false,
       "unverified_reason": "New short page written 2026-11-25 per Mike Holt ruling 8. Verified=false until checked against the printed NEC 2020.",
-      "prev_id": "C7-700.16",
-      "next_id": "C7-700.32",
+      "prev_id": "C7-700.24",
+      "next_id": "C7-700.26",
       "sharma_rule_ids": [],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "why_it_exists": "Egress lighting has to come on when normal power dies — including when only the local lighting circuit fails. If the main transfer switch is the only path, one tripped branch breaker can leave a stairwell in the dark while the generator runs outside. Putting a listed transfer device out on the branch circuit moves the decision to the circuit that actually failed.",
@@ -1533,6 +1885,113 @@
       "rich": 1
     },
     {
+      "id": "C7-700.26",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.26",
+      "title": "Automatic load control relay (ALCR) — forcing the lights on",
+      "plain_explanation": "An automatic load control relay is the small listed device that lets normal lighting controls exist in front of emergency luminaires. 700.26 defines its job narrowly:\n• On failure of the normal supply, the ALCR bypasses the local switch, dimmer or other control and forces the connected emergency lighting on, at full output.\n• It is a control relay, not transfer equipment: the load it serves stays on the emergency circuit, and the ALCR does not switch sources.\n• It does not switch the grounded conductor.\n• Like the other control gear in this part of the article, it is listed for use in emergency systems.\nRead with 700.23 and 700.24, the pattern is one rule in three forms: whatever controls the light day to day, loss of normal power means lights on.",
+      "on_the_job": "In a Kissimmee retail space, the sales-floor lighting runs through local dimming controls, and a row of the same fixtures carries the egress path. Sharma lands an ALCR in the emergency lighting circuit ahead of the local controls: on utility power the store dims as it likes; the moment normal power fails, the relay drops the controls out of the decision and the egress row comes up full. The acceptance test is pulling the normal feed and watching it happen — thirty seconds that prove the device earns its place in the circuit.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.23",
+        "C7-700.20",
+        "C7-700.25"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.25",
+      "next_id": "C7-700.31",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Local controls fail in local ways — a dimmer left at ten percent, a relay schedule nobody updated. The ALCR removes the human and the program from the emergency decision: when the normal source dies, the relay's one job is to make the connected lights ignore everything and turn on.",
+      "exam_trap": "The trap answer calls the ALCR a small transfer switch. It is not transfer equipment — it switches no sources and feeds nothing from the generator; the emergency circuit behind it does that. The second trap lands it on the neutral: the ALCR does not switch the grounded conductor.",
+      "tables": [],
+      "inspection_fails": [
+        "Emergency lighting controlled by local dimmers with no ALCR or other listed means to force the lights on at loss of normal power.",
+        "ALCR installed switching the grounded conductor.",
+        "Unlisted relay substituted for a listed ALCR in an emergency lighting circuit.",
+        "ALCR wired so it transfers the load between sources — it is control equipment, not transfer equipment."
+      ],
+      "page_quiz": [
+        {
+          "question": "An automatic load control relay (ALCR) under 700.26:",
+          "choices": [
+            "Transfers the lighting load to the generator",
+            "Bypasses local controls on loss of normal power to force the emergency lighting on, without switching the grounded conductor",
+            "Dims emergency lighting to save battery capacity",
+            "Replaces the branch-circuit overcurrent device"
+          ],
+          "answer_index": 1,
+          "explain_plain": "The ALCR is listed control equipment: it bypasses the local switch or dimmer when normal power fails so the emergency lighting comes on at full output. It is not transfer equipment and it does not switch the grounded conductor.",
+          "nec_ref": "700.26"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.26",
+        "700.23"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-700.31",
+      "chapter": 7,
+      "article": "700",
+      "section": "700.31",
+      "title": "Ground-fault protection of equipment — not required on emergency systems",
+      "plain_explanation": "One of Article 700's deliberate omissions: ground-fault protection of equipment is not required for emergency systems.\n• The rule reaches the whole emergency system, including the alternate source's disconnecting means — a generator disconnect on an emergency system does not get GFPE merely because the service rules would ask for it elsewhere.\n• The warning function is handled a different way: where GFPE is not provided, the ground-fault indication of 700.6(D) is the standing requirement on the systems it covers — a signal to a human, not a trip.\n• Do not confuse the two ground-fault ideas: GFCI protection for personnel, where other articles require it, is untouched by this section. 700.31 is about equipment ground-fault protection that would shut the life-safety source down.",
+      "on_the_job": "On an Altamonte Springs clinic, the design engineer carries GFPE on the 480Y/277 generator disconnect out of service-equipment habit, and the coordination study shows it racing the emergency feeders. Sharma's review removes it under 700.31 and confirms the 700.6(D) ground-fault indication is in the annunciator package instead. The emergency system keeps its continuity; a ground fault still gets announced — it just gets announced to a person, not to a trip coil.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.6",
+        "C7-700.32",
+        "C7-701.31"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-700.26",
+      "next_id": "C7-700.32",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "On ordinary systems, GFPE protects equipment by sacrificing the circuit. On an emergency system the priorities invert: a ground fault that trips the source in the middle of an evacuation trades a damaged bus for a dark stairwell. The Code's answer is to warn loudly and keep the power on.",
+      "exam_trap": "The trap answer imports 230.95 or 215.10 wholesale: 'a 480Y/277 source at this rating needs GFPE.' Not on an emergency system — 700.31 says GFPE is not required, and the indication duty of 700.6(D) is what stands in its place. The reverse trap also fails: 700.31 does not repeal GFCI personnel protection anywhere else requires it.",
+      "tables": [],
+      "inspection_fails": [
+        "GFPE installed on the emergency generator disconnect and tripping the life-safety source on a ground fault.",
+        "GFPE omitted and the 700.6(D) ground-fault indication omitted with it — no warning path left.",
+        "Design documents requiring GFPE on emergency feeders by copying the normal-service specification."
+      ],
+      "page_quiz": [
+        {
+          "question": "Ground-fault protection of equipment on an Article 700 emergency system is:",
+          "choices": [
+            "Required at the generator disconnect",
+            "Required wherever the normal service requires it",
+            "Not required — ground-fault indication under 700.6(D) serves the warning function where it applies",
+            "Prohibited from being annunciated"
+          ],
+          "answer_index": 2,
+          "explain_plain": "700.31: GFPE is not required for emergency systems. Where it is not provided, 700.6(D) indication warns of a ground fault without tripping the life-safety source.",
+          "nec_ref": "700.31"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "700.31",
+        "700.6(D)"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-700.32",
       "chapter": 7,
       "article": "700",
@@ -1547,7 +2006,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-700.25",
+      "prev_id": "C7-700.31",
       "next_id": "C7-ART-701",
       "sharma_rule_ids": [],
       "nec2023_change": [
@@ -1683,7 +2142,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-700.32",
-      "next_id": "C7-701.5",
+      "next_id": "C7-701.3",
       "sharma_rule_ids": [],
       "nec2023_change": [
         {
@@ -1827,6 +2286,71 @@
       "rich": 1
     },
     {
+      "id": "C7-701.3",
+      "chapter": 7,
+      "article": "701",
+      "section": "701.3",
+      "title": "Tests and maintenance — legally required standby systems",
+      "plain_explanation": "Legally required standby systems get the same prove-it discipline as emergency systems, with differences worth knowing. 701.3 runs parallel to 700.3:\n• Acceptance testing (701.3(A)): the AHJ conducts or witnesses a test of the complete system when the installation is finished.\n• Periodic testing (701.3(B)): the system is tested periodically on a schedule the AHJ approves.\n• Maintenance (701.3(C)): the system equipment is maintained in proper operating condition.\n• Written record (701.3(D)): a record of the required tests and maintenance is kept.\n• Testing under load (701.3(E)): means is provided to test the system under load.\nTwo differences from Article 700 to hold onto: there is no temporary-alternate-source connection rule here — 700.3(F) has no 701 counterpart — and the load-testing duty is stated without the maximum-anticipated-load phrasing of 700.3(E). The standby system still has to be tested, maintained and documented; it is the paperwork twin of the emergency rules, not a lesser suggestion.",
+      "on_the_job": "At turnover on a Clermont water-reclamation support building — a legally required standby job, pumps and controls that other codes order to keep running — Sharma hands over the same style of binder the emergency jobs get: AHJ-witnessed acceptance results, the approved periodic test schedule, and the maintenance log started. The owner's facilities chief asks whether the record-keeping is 'an emergency-system thing.' It is not: 701.3(D) puts the written record on this system too, and the first audit after a failure will ask for it by name.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.3",
+        "C7-701.5",
+        "C7-701.12"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-ART-701",
+      "next_id": "C7-701.5",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Standby systems fail the same silent way emergency systems do — stale fuel, dead chargers, stuck switches — and they are legally required precisely because something that matters stops when they do. Testing on an approved schedule, with a record, is the difference between a legal requirement and a legal fiction.",
+      "exam_trap": "The trap answer copies 700.3 wholesale onto a 701 job — including the (F) temporary source connection, which Article 701 does not contain. The reverse trap also fails: assuming a standby system needs no witnessed acceptance test or written record because 'it is not life safety.' 701.3 requires both.",
+      "tables": [],
+      "inspection_fails": [
+        "No written record of tests and maintenance for a legally required standby system (701.3(D)).",
+        "Acceptance test performed by the contractor alone, never conducted or witnessed by the AHJ (701.3(A)).",
+        "No means provided to test the standby system under load (701.3(E)).",
+        "Temporary-source connection hardware demanded by the inspector under 700.3(F) on a 701 system — the rule does not exist in this article."
+      ],
+      "page_quiz": [
+        {
+          "question": "Which statement about 701.3 is correct?",
+          "choices": [
+            "It requires a temporary alternate source connection, like 700.3(F)",
+            "It requires AHJ-conducted or witnessed acceptance testing, periodic testing on an approved schedule, and a written record",
+            "It applies only where the standby system serves a hospital",
+            "It has no testing requirements — those exist only in Article 700"
+          ],
+          "answer_index": 1,
+          "explain_plain": "701.3 mirrors 700.3's test-and-maintain structure — acceptance testing with the AHJ, periodic testing, maintenance, written record, load testing — but contains no counterpart to 700.3(F)'s temporary source connection rule.",
+          "nec_ref": "701.3"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "701.3",
+        "701.3(A)",
+        "701.3(B)",
+        "701.3(D)",
+        "701.3(E)"
+      ],
+      "rich_sources": [],
+      "figures": [
+        {
+          "src": "fig/c7/C7-701.3-photo-load-bank.jpg",
+          "alt": "Photograph of a technician in PPE operating a portable blue load bank connected to a large standby generator during a load test.",
+          "caption": "701.3(E) in the field: load-bank testing a standby set — the means to test under load, performed on the approved schedule and written into the record the section requires. Photo: Fidelity Power Systems.",
+          "w": 1080,
+          "h": 600
+        }
+      ],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-701.5",
       "chapter": 7,
       "article": "701",
@@ -1842,8 +2366,8 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-ART-701",
-      "next_id": "C7-701.10",
+      "prev_id": "C7-701.3",
+      "next_id": "C7-701.7",
       "sharma_rule_ids": [
         "S-02"
       ],
@@ -1962,6 +2486,60 @@
       "rich": 1
     },
     {
+      "id": "C7-701.7",
+      "chapter": 7,
+      "article": "701",
+      "section": "701.7",
+      "title": "Signs — legally required standby sources",
+      "plain_explanation": "The sign rules for a legally required standby source match the emergency pattern of 700.7, in two places:\n• At the service equipment (701.7(A)): a sign states the type of on-site standby source and where it is located, so a responder or an electrician learns at the service that a second source exists and where to find it.\n• At a remote grounding connection (701.7(B)): where the standby source's grounded conductor connects to a grounding electrode conductor away from the source, a sign at that connection identifies all of the emergency and normal sources connected there.\nThe standby sign is not the panel directory and not the transfer-equipment marking — it is the building-level notice that this premises has a second source, posted where the first source is disconnected.",
+      "on_the_job": "On a Davenport fire-station support building, Sharma's closeout walk includes the signs, not just the switchgear: the service-equipment sign naming the standby generator and its pad location, and the small sign at the grounding electrode connection in the electrical yard identifying both sources tied there. The inspector's comment is the point of the section — 'the next crew finds the second source from the first disconnect.'",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.7",
+        "C7-702.7",
+        "C7-701.5"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-701.5",
+      "next_id": "C7-701.10",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A standby source that nobody knows about is a hazard wearing a convenience's clothes: utility crews, firefighters and the next electrician all plan their work around the sources they can see. The sign at the service is how a source in a yard or a basement announces itself at the one place everyone looks first.",
+      "exam_trap": "The trap answer puts the only sign at the generator itself. 701.7(A) puts the type-and-location sign at the service equipment. Second trap: forgetting the (B) sign — a remote grounding connection that silently serves two sources gets its own identifying sign.",
+      "tables": [],
+      "inspection_fails": [
+        "No sign at the service equipment identifying the type and location of the on-site standby source (701.7(A)).",
+        "Remote grounding connection serving the standby source with no sign identifying the sources connected there (701.7(B)).",
+        "Sign placed only at the generator, where a responder at the service disconnect never sees it."
+      ],
+      "page_quiz": [
+        {
+          "question": "Under 701.7(A), the sign identifying the type and location of the on-site legally required standby source is placed:",
+          "choices": [
+            "On the generator nameplate",
+            "At the service equipment",
+            "Inside the transfer switch only",
+            "At the property line"
+          ],
+          "answer_index": 1,
+          "explain_plain": "701.7(A) places the sign at the service equipment, stating the type and location of the on-site source — the same pattern as 700.7(A) for emergency systems.",
+          "nec_ref": "701.7(A)"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "701.7",
+        "701.7(A)",
+        "701.7(B)"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-701.10",
       "chapter": 7,
       "article": "701",
@@ -1976,7 +2554,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-701.5",
+      "prev_id": "C7-701.7",
       "next_id": "C7-701.12",
       "sharma_rule_ids": [],
       "nec2023_change": [
@@ -2197,7 +2775,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-701.10",
-      "next_id": "C7-701.32",
+      "next_id": "C7-701.31",
       "sharma_rule_ids": [],
       "nec2023_change": [
         {
@@ -2208,6 +2786,59 @@
           "confirmed": true
         }
       ],
+      "rich": 1
+    },
+    {
+      "id": "C7-701.31",
+      "chapter": 7,
+      "article": "701",
+      "section": "701.31",
+      "title": "Ground-fault protection of equipment — not required on legally required standby",
+      "plain_explanation": "Article 701 makes the same deliberate trade as Article 700: ground-fault protection of equipment is not required for legally required standby systems.\n• A ground fault on the standby system is not allowed to be the thing that shuts the standby system down — the loads it serves are legally required to keep running.\n• The warning duty stands in its place: where automatic ground-fault protection of equipment is not provided, ground-fault indication is required, annunciated the way 701.6(D) describes — a signal that a ground fault exists, delivered to people who can act on it.\n• As in 700.31, this section speaks to equipment ground-fault protection. GFCI protection for personnel required elsewhere is a different rule and is not touched.",
+      "on_the_job": "On a Marion County sewage lift-station standby job — 480Y/277 generator, loads the county is legally required to keep pumping — the plan reviewer asks why the generator disconnect carries no GFPE. The answer is this section plus its other half: GFPE is not required (701.31), and the ground-fault indication is wired to the station's annunciator per 701.6(D), so a fault gets reported to the operator instead of tripping the pumps' only backup power.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.31",
+        "C7-701.32",
+        "C7-700.6"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-701.12",
+      "next_id": "C7-701.32",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "The legally required loads are required because their stopping has consequences — flooding, contamination, failed ventilation. Equipment protection that trips the source protects the machine by sacrificing the mission; the Code instead demands the fault be announced and lets people decide.",
+      "exam_trap": "The trap answer treats a 701 system like a normal service: '480Y/277 at this size means GFPE, per 230.95.' On a legally required standby system, 701.31 says GFPE is not required — and the paired duty is the 701.6(D) ground-fault indication, not silence.",
+      "tables": [],
+      "inspection_fails": [
+        "GFPE installed on the standby source and tripping legally required loads on a ground fault.",
+        "GFPE omitted and no ground-fault indication provided or annunciated (701.6(D)).",
+        "Review comment demanding 230.95 GFPE on the standby generator disconnect, answered by removing the indication instead of citing 701.31."
+      ],
+      "page_quiz": [
+        {
+          "question": "For a legally required standby system, 701.31 provides that ground-fault protection of equipment is:",
+          "choices": [
+            "Required at the alternate source disconnect",
+            "Not required — with ground-fault indication required where automatic GFPE is not provided",
+            "Required only above 2000 A",
+            "Prohibited from being annunciated"
+          ],
+          "answer_index": 1,
+          "explain_plain": "701.31 mirrors 700.31: GFPE is not required on the standby system, and 701.6(D) indication warns of a ground fault where automatic protection is not provided.",
+          "nec_ref": "701.31"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "701.31",
+        "701.6(D)"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
       "rich": 1
     },
     {
@@ -2226,7 +2857,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-701.12",
+      "prev_id": "C7-701.31",
       "next_id": "C7-ART-702",
       "sharma_rule_ids": [],
       "why_it_exists": "Legally required standby loads — egress lighting, smoke control, sewage lift, fire alarm power — exist because a code or the AHJ said the building needs them when the normal source fails. If one branch fault trips the feeder, every one of those loads goes dark together, in exactly the emergency the system was installed for. Coordination keeps the outage at the fault.",
@@ -3503,7 +4134,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-702.5(D)",
-      "next_id": "C7-702.7",
+      "next_id": "C7-702.6",
       "sharma_rule_ids": [],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "why_it_exists": "A source connected to a live utility system can backfeed conductors, fight the utility's protection, and keep a 'dead' service energized. Article 705 exists for exactly that handshake — where the source may connect, how much current the connection and the busbar may carry, and how the equipment is marked so the next person knows a second source exists. A parallel source wired to transfer rules alone skips every one of those protections.",
@@ -3600,12 +4231,64 @@
       "rich": 1
     },
     {
+      "id": "C7-702.6",
+      "chapter": 7,
+      "article": "702",
+      "section": "702.6",
+      "title": "Signals — optional standby systems report trouble too",
+      "plain_explanation": "Optional standby sits at the bottom of the reliability ladder, but it is not exempt from announcing its own condition. 702.6 requires audible and visual signal devices, where practicable, to indicate:\n• Derangement of the optional standby source — the source is malfunctioning or unavailable.\n• That the optional standby source is carrying load — the building is running on the generator.\nThe exception is the portable source: signals are not required for portable standby sources, which have no fixed attended location to signal to. A permanently installed standby set on a commercial job gets the annunciation; the homeowner's roll-out portable does not.",
+      "on_the_job": "On a Clermont warehouse with a permanently installed standby generator, Sharma lands the two 702.6 signals on the annunciator by the manager's office door: a derangement lamp that has already caught one failed battery charger at a weekly exercise, and a carrying-load lamp that tells the staff the building is on generator before they start plugging in space heaters. The portable-generator inlet on the same building carries no signals — the exception covers it, and there is nobody stationed to read them.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-700.6",
+        "C7-702.5",
+        "C7-702.7"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-702.5(E)",
+      "next_id": "C7-702.7",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Even an optional system is usually bought for a reason — frozen stock, a dark store, a flooded sump. A derangement signal turns a generator that died in March into a repair ticket in March, instead of a discovery during the hurricane that was the whole point of buying it.",
+      "exam_trap": "The trap answer imports 700.6 complete with its ground-fault paragraph. Article 702's signal list is shorter — derangement and carrying load — and it carries the portable-source exception that 700.6 does not. The reverse trap claims optional means signal-free: permanently installed standby sources still get their two signals where practicable.",
+      "tables": [],
+      "inspection_fails": [
+        "Permanently installed commercial standby generator with no derangement or carrying-load signals (702.6).",
+        "Signals installed for a portable standby source are fine — but signals omitted on the permanent set next to it because 'the article does not require signals.'",
+        "Annunciator placed where no one attends the building, so the derangement signal reports to an empty room."
+      ],
+      "page_quiz": [
+        {
+          "question": "Under 702.6, signals are required for a permanently installed optional standby source to indicate:",
+          "choices": [
+            "Ground faults and charger failure, as in 700.6",
+            "Derangement of the source and that the source is carrying load, where practicable",
+            "Fuel level only",
+            "Nothing — optional systems need no signals"
+          ],
+          "answer_index": 1,
+          "explain_plain": "702.6 requires audible and visual signals, where practicable, for derangement and for carrying load. Portable standby sources are excepted.",
+          "nec_ref": "702.6"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "702.6"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-702.7",
       "chapter": 7,
       "article": "702",
       "section": "702.7",
       "title": "Signs — standby sources, and the power inlet sign",
-      "plain_explanation": "Signs close the loop that transfer equipment starts.\n• At service equipment, a sign identifies the type and location of each on-site optional standby source.\n• For a house, the sign sits at the 230.85 emergency disconnect and points to the permanently installed standby source disconnect, or to the means to shut down the prime mover.\n• Where a power inlet is used for a portable generator, a sign at the inlet states which kind of generator system may be connected there: a separately derived (bonded neutral) system only, or a nonseparately derived (floating neutral) system only.\nTwo signs, two different jobs — and the inlet sign cannot be lettered until somebody has checked how the generator's neutral is actually bonded.",
+      "plain_explanation": "Signs close the loop that transfer equipment starts.\n• At service equipment, a sign identifies the type and location of each on-site optional standby source.\n• For a house, the sign sits at the 230.85 emergency disconnect and points to the permanently installed standby source disconnect, or to the means to shut down the prime mover.\n• Where a power inlet is used for a portable generator, a sign at the inlet states which kind of generator system may be connected there: a separately derived (bonded neutral) system only, or a nonseparately derived (floating neutral) system only.\nTwo signs, two different jobs — and the inlet sign cannot be lettered until somebody has checked how the generator's neutral is actually bonded.\nOne more sign lives in this section (702.7(B)), the same one Article 700 requires: where the standby source's grounded conductor connects to a grounding electrode conductor at a location away from the source, a sign at that remote grounding connection identifies all of the emergency and normal sources connected there.",
       "on_the_job": "Marion Oaks house with a portable-generator inlet box on the garage wall. The service sign goes at the outdoor 230.85 emergency disconnect and reads where the standby source disconnect is. Before the inlet sign is lettered, the generator on site is checked: its neutral is bonded at the frame, so the inlet is lettered for a separately derived system only. Had the generator been a floating-neutral model, the same inlet would carry the opposite sign — same box, different words, decided by the machine, not the wall.",
       "sharma_note": "",
       "figure_idea": "",
@@ -3619,7 +4302,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-702.5(E)",
+      "prev_id": "C7-702.6",
       "next_id": "C7-702.10",
       "sharma_rule_ids": [],
       "nec2023_change": [
@@ -3725,7 +4408,8 @@
       ],
       "code_refs": [
         "702.7",
-        "230.85"
+        "230.85",
+        "702.7(B)"
       ],
       "edition_note": "NEC 2023 CHANGE:\n• 702.7: Every building except a one- or two-family dwelling now needs the standby source sign at its service, not just commercial and industrial sites. Homes still get theirs at the outdoor emergency disconnect. Every building except a one- or two-family dwelling, apartments included, now gets the sign at the service equipment. In 2020, only commercial and industrial did.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "rich_sources": [],
@@ -3849,9 +4533,9 @@
       "chapter": 7,
       "article": "702",
       "section": "702.11",
-      "title": "Outdoor portable generators",
-      "plain_explanation": "702.11 covers the portable generator that lives in the garage and rolls out to the driveway when the power fails. The disconnect relief is exact:\n• Under 702.11(B), a portable generator rated 15 kW or less, connected through a flanged inlet or other cord-and-plug connection, does not need an additional disconnecting means where its ungrounded conductors serve or pass through a building.\n• Under 702.11(A), permanently installed generators and portable generators over 15 kW need a readily accessible disconnect per 445.18, within sight of the building.\nThe connection to the house is still through listed transfer equipment and a proper power inlet (702.12(C) covers inlets 100 A and up); a cord through a window to a dryer receptacle is backfeeding, not a connection method. The neutral question decides the transfer equipment: whether the portable set's neutral is bonded to its frame determines whether the transfer switch must switch the neutral, and the generator's documentation — not habit — answers it.",
-      "on_the_job": "Hurricane setup on a slab home in Ocala: a 12 kW portable set, a 50 A power inlet on the outside wall, and a listed interlock kit on the Siemens panel inside. At 15 kW or less on a flanged inlet, 702.11(B) asks for no additional disconnect for the generator conductors. Roll the set out clear of windows and doors while it runs — the exhaust is the fast killer, not the outage. Before you choose the transfer equipment, check the set's manual for whether its neutral is bonded to the frame; that answer picks the switch. Label the inlet for the size of set it accepts.",
+      "title": "Portable generator grounding — separately derived or not",
+      "plain_explanation": "How a portable generator gets grounded turns entirely on one question: is it connected as a separately derived system, or not? That is decided by the neutral — whether the transfer equipment switches the grounded conductor along with the ungrounded ones.\n• Separately derived (702.11(A)): where the portable source is used as a separately derived system — the transfer equipment switches the neutral, so the generator's neutral has no direct connection to the premises neutral — the generator is grounded to a grounding electrode in accordance with 250.30, with its own system bonding jumper and grounding electrode conductor, like any other separately derived source.\n• Nonseparately derived (702.11(B)): where the portable source is not separately derived — the neutral runs solidly through the transfer equipment — the equipment grounding conductor is bonded to the system grounding electrode: the premises grounding electrode system does the grounding, and the generator frame rides the equipment grounding conductor back to it.\nA portable generator that only feeds cord-and-plug equipment through its own receptacles is a different case, handled at 250.34 — its frame need not be connected to a grounding electrode where the receptacle grounding terminals are bonded to the frame. That relief belongs to the stand-alone portable, not to one connected to a premises wiring system.",
+      "on_the_job": "A Marion Oaks homeowner buys a 12 kW portable with a bonded neutral — the neutral is bonded to the frame at the factory. Sharma pairs it with a transfer switch that switches the neutral, so on generator power the house is fed from a separately derived system: the generator gets its grounding electrode connection under 250.30, and its bonding jumper is the one neutral-to-ground bond in that mode. The same generator behind a transfer switch that does not switch the neutral would be nonseparately derived instead — then the factory bond comes out per the manufacturer's instructions, and the equipment grounding conductor is bonded to the premises grounding electrode. The generator did not change; the transfer equipment chose the grounding rule.",
       "sharma_note": "",
       "florida_note": "",
       "figure_idea": "House elevation: outdoor inlet, generator placement clear of openings, cord run.",
@@ -3865,8 +4549,8 @@
       "verified": true,
       "prev_id": "C7-702.10",
       "next_id": "C7-702.12",
-      "why_it_exists": "Portable generators hurt people two ways: carbon monoxide when a set runs in a garage or too close to openings, and backfeed when a cord puts generator power onto utility lines a lineworker is repairing. These rules keep the set outdoors, make the connection a listed inlet and transfer equipment instead of a suicide cord, and make sure the bigger sets have a real disconnect that someone can reach and see from the building.",
-      "exam_trap": "The trap: 'Every generator connection needs a disconnecting means at the building.' Not for the small portable — 15 kW or less through a flanged inlet gets the 702.11(B) relief. The reverse trap fails just as many: claiming the same relief for a 22 kW portable. Over 15 kW, the readily accessible disconnect per 445.18, within sight of the building, is required.",
+      "why_it_exists": "A generator connected to a building is a second power source with its own neutral, and grounding is where second sources hurt people quietly: a neutral bonded in two places puts neutral current on grounding paths, and a separately derived source with no electrode connection has no ground reference at all. 702.11 makes the installer decide which system the portable actually is — derived or not — and ground it the way that system requires.",
+      "exam_trap": "The trap answer is that every portable generator connected to a house needs its own ground rod driven at the generator. 702.11 asks the derived question first. A nonseparately derived portable is grounded through the equipment grounding conductor bonded to the premises grounding electrode (702.11(B)) — no new electrode at the generator. The electrode connection under 250.30 belongs to the separately derived hookup (702.11(A)). The second trap runs the other way: quoting 250.34's frame-grounding relief for a generator that is connected to the premises wiring — that relief is for portables feeding only their own receptacles.",
       "tables": [
         {
           "caption": "Which disconnect rule applies?",
@@ -3899,16 +4583,9 @@
         {
           "src": "fig/c7/C7-702.11-photo-portable-gen.jpg",
           "alt": "Photograph of a portable generator sitting on a lawn outside a house, connected by a yellow cord to the home's exterior power inlet.",
-          "caption": "The garage-kept portable, rolled outside and cord-connected through an inlet: 702.11 covers exactly this setup, including the disconnect relief for portables rated 15 kW or less connected by cord and plug. Photo: Amped Habitat.",
+          "caption": "The garage-kept portable, rolled outside and cord-connected through an inlet: 702.11 decides how this machine is grounded — as a separately derived system with its own electrode connection, or through the premises grounding electrode — and the transfer equipment's neutral switching makes the call. Photo: Amped Habitat.",
           "w": 1100,
           "h": 619
-        },
-        {
-          "src": "fig/c7/C7-702.11-portable-generator.svg",
-          "alt": "House elevation showing a portable generator outdoors, clear of windows and doors, cord-connected to a power inlet on the wall, with the 15 kW disconnect relief explained.",
-          "caption": "Outdoor portable hookup: inlet, listed transfer equipment, and the 15 kW line.",
-          "w": 900,
-          "h": 1660
         },
         {
           "src": "fig/c7/C7-702.11-sub-neutral-question.svg",
@@ -3919,55 +4596,43 @@
         }
       ],
       "inspection_fails": [
-        "Generator cord run through a window to a dryer receptacle — backfeeding, with no transfer equipment.",
-        "22 kW portable set connected with no readily accessible disconnect within sight of the building.",
-        "Transfer switch that does not switch the neutral paired with a bonded-neutral generator — the neutral bonding was never checked.",
-        "Power inlet installed with no label for the size or type of generator system it accepts."
+        "Separately derived portable hookup with no grounding electrode connection at the generator — 250.30 grounding never made (702.11(A)).",
+        "Bonded-neutral portable connected through a non-neutral-switching transfer switch with the factory bond left in — two neutral-to-ground bonds, neutral current on the grounding path.",
+        "Equipment grounding conductor never bonded to the premises grounding electrode on a nonseparately derived hookup (702.11(B)).",
+        "Ground rod driven at the generator and bonded to its neutral on a nonseparately derived system, creating a second bond nobody designed."
       ],
       "page_quiz": [
         {
-          "question": "A 12 kW portable generator connects to a house through a flanged inlet. What disconnecting means does 702.11 require for its ungrounded conductors where they serve the building?",
+          "question": "A portable generator connects to a house through transfer equipment that switches the neutral along with the ungrounded conductors. Under 702.11, the generator is:",
           "choices": [
-            "A readily accessible disconnect within sight of the building",
-            "None — the relief for portables of 15 kW or less on an inlet applies",
-            "A disconnect at the generator, but only if it sits over 50 ft away",
-            "The service disconnect serves as the generator disconnect"
+            "A nonseparately derived system, grounded through the premises electrode only",
+            "A separately derived system, grounded to a grounding electrode in accordance with 250.30",
+            "Exempt from grounding because it is portable",
+            "Grounded only through its own frame, per 250.34"
           ],
           "answer_index": 1,
-          "explain_plain": "702.11(B): a portable of 15 kW or less on a flanged inlet or cord-and-plug connection needs no additional disconnecting means.",
-          "nec_ref": "702.11(B)"
-        },
-        {
-          "question": "A portable generator is rated 22 kW. What does 702.11(A) require?",
-          "choices": [
-            "Nothing — it is still a portable",
-            "A readily accessible disconnect per 445.18, within sight of the building",
-            "A flanged inlet rated 100 A or more",
-            "A second transfer switch at the service"
-          ],
-          "answer_index": 1,
-          "explain_plain": "Over 15 kW, a portable is treated like a permanent set for disconnects: readily accessible, per 445.18, within sight.",
+          "explain_plain": "Switching the neutral makes the portable a separately derived system, and 702.11(A) sends it to 250.30 for its grounding electrode connection.",
           "nec_ref": "702.11(A)"
         },
         {
-          "question": "What decides whether the transfer switch must switch the neutral?",
+          "question": "A portable generator is connected as a nonseparately derived system. 702.11(B) requires:",
           "choices": [
-            "The size of the generator in kW",
-            "Whether the inlet is indoors or outdoors",
-            "Whether the generator's neutral is bonded to its frame",
-            "The length of the generator cord"
+            "A ground rod driven at the generator, bonded to its neutral",
+            "The generator's neutral bonded to its frame",
+            "The equipment grounding conductor bonded to the system grounding electrode",
+            "A separate grounding electrode system at least 6 ft from the building's"
           ],
           "answer_index": 2,
-          "explain_plain": "A bonded-neutral set is a separately derived system and needs the neutral switched; the generator's documentation, not habit, gives the answer.",
-          "nec_ref": "702.11"
+          "explain_plain": "Nonseparately derived means the premises grounding electrode does the work: the equipment grounding conductor is bonded to the system grounding electrode (702.11(B)).",
+          "nec_ref": "702.11(B)"
         }
       ],
       "code_refs": [
+        "702.11",
         "702.11(A)",
         "702.11(B)",
-        "445.18",
-        "702.5",
-        "702.12(C)"
+        "250.30",
+        "250.34"
       ],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "uncertain": [],
@@ -4102,6 +4767,13 @@
           "caption": "702.12 — For sets over 15 kW the no-extra-disconnect relief requires a generator disconnect per 445.18, accessible and within sight, and a building disconnect per 225.36 where the conductors terminate.",
           "w": 900,
           "h": 706
+        },
+        {
+          "src": "fig/c7/C7-702.11-portable-generator.svg",
+          "alt": "House elevation showing a portable generator outdoors, clear of windows and doors, cord-connected to a power inlet on the wall, with the 15 kW disconnect relief explained.",
+          "caption": "Outdoor portable hookup: inlet, listed transfer equipment, and the 15 kW line.",
+          "w": 900,
+          "h": 1660
         }
       ],
       "uncertain": [],
@@ -4515,7 +5187,7 @@
       "article": "705",
       "section": "705.11",
       "title": "Supply-side source connections",
-      "plain_explanation": "A source may connect on the supply side of the service disconnect, at the points the service rules allow, under its own set of conditions for conductor sizing, overcurrent protection and grounding. A supply-side connection steps around the panelboard busbar limits entirely, which is why it is the escape route when the 120 percent math in 705.12 will not close. It trades that freedom for service-level work: the connection is ahead of the main, so its protection and its disconnecting means have to be planned like service equipment. Two consequences follow in the field:\n• There is no busbar sum to pass — but the conductors from the tap to the source disconnect are sized and protected as the section requires, and the disconnect is located, grouped and marked the way service disconnects are.\n• The utility is part of the job: the tap is made on their side of the main, so coordination and a meter pull are scheduled, not improvised.",
+      "plain_explanation": "A source may connect on the supply side of the service disconnect, at the points the service rules allow, under its own set of conditions for conductor sizing, overcurrent protection and grounding. A supply-side connection steps around the panelboard busbar limits entirely, which is why it is the escape route when the 120 percent math in 705.12 will not close. It trades that freedom for service-level work: the connection is ahead of the main, so its protection and its disconnecting means have to be planned like service equipment. Two consequences follow in the field:\n• There is no busbar sum to pass — but the conductors from the tap to the source disconnect are sized and protected as the section requires, and the disconnect is located, grouped and marked the way service disconnects are.\n• The utility is part of the job: the tap is made on their side of the main, so coordination and a meter pull are scheduled, not improvised.\nThe section's own numbers, the ones the inspector checks:\n• Output rating, 705.11(A): the sum of the supply-side source output currents — other than sources controlled by a power control system under 705.13 — must not exceed the ampacity of the service conductors.\n• Conductors, 705.11(B): sized per 705.28 and never smaller than 6 AWG copper or 4 AWG aluminum, installed with service wiring methods (230.30 underground, 230.43 above ground).\n• Overcurrent protection, 705.11(C): provided per 705.30 at a readily accessible location — outside the building, or at the first readily accessible location where the conductors enter. Where the connection is made inside the building, that protection sits within 10 ft of the point of entry in a dwelling, 16.5 ft in other occupancies; cable limiters can stretch the non-dwelling run to 71 ft, with the limiters themselves within 16.5 ft of the connection.",
       "on_the_job": "An Ocala house with a 200 A panel gets a 9.6 kW PV array — 40 A of inverter output. The load-side math will not close: the panel is full, and there is no legal landing spot for the backfed breaker. Sharma prices the supply-side route instead: a tap between the meter and the main, a 50 A fused disconnect — 125 percent of the 40 A continuous output — mounted with the service equipment and marked as a PV service disconnect, conductors sized for the source, and a scheduled meter pull with the utility. Priced as service work with utility coordination, not as 'one more breaker.'",
       "sharma_note": "",
       "figure_idea": "",
@@ -4643,7 +5315,10 @@
         "705.11",
         "705.12",
         "Article 230",
-        "Article 250"
+        "Article 250",
+        "705.11(A)",
+        "705.11(B)",
+        "705.11(C)"
       ],
       "uncertain": [],
       "rich_sources": []
@@ -4654,8 +5329,8 @@
       "article": "705",
       "section": "705.12",
       "title": "Load-side source connections — the shape of the rule",
-      "plain_explanation": "A source output may connect on the load side of the other source's service disconnect, at any distribution equipment on the premises. That freedom is what 705.12 spends its sub-rules controlling. Where the equipment is fed by two sources at once and feeds branch circuits or feeders, work the list in order:\n• A dedicated breaker or fusible disconnect for each source, 705.12(A). Two inverters never share one device, and a source never lands on a breaker that also feeds a load.\n• Conductor and busbar ampacity, 705.12(B). For a busbar, one of the (B)(3) methods must pass: the 100 percent method (125 percent of source output plus the rating of the device protecting the busbar must not exceed the busbar rating — the breaker may sit anywhere), the 120 percent rule (the same sum may reach 120 percent of the busbar, with the sources at opposite ends), the sum-of-breakers method, or the center-fed method.\n• Marking of equipment that contains more than one source, so the next person knows it can be live from two directions.\n• Breakers suitable for backfeed, and fastening where a backfed breaker could work loose — a plug-in breaker feeding the bus needs a hold-down.\nWhere a power control system is installed under 705.13, the controller setting stands in for the source output current in these calculations.",
-      "on_the_job": "Rooftop solar on a Marion Oaks house, 200 A Siemens panel with a 200 A main. The inverter's maximum continuous output is 32 A. Under the 120 percent rule the sum may reach 240 A — 120 percent of the 200 A bus — so 125 percent of the inverter output, 40 A, lands exactly at the cap: 200 + 40 = 240. The solar breaker goes at the opposite end of the bus from the main, gets its hold-down kit, and the panel gets its multi-source warning label. Under the 100 percent method this same inverter would not fit at all — position is what buys the room.",
+      "plain_explanation": "A source output may connect on the load side of the other source's service disconnect, at any distribution equipment on the premises. That freedom is what 705.12 spends its sub-rules controlling. Where the equipment is fed by two sources at once and feeds branch circuits or feeders, work the list in order:\n• A dedicated breaker or fusible disconnect for each source, 705.12(A). Two inverters never share one device, and a source never lands on a breaker that also feeds a load.\n• Conductor and busbar ampacity, 705.12(B). For a busbar, one of the (B)(3) methods must pass: the 100 percent method (125 percent of source output plus the rating of the device protecting the busbar must not exceed the busbar rating — the breaker may sit anywhere), the 120 percent rule (the same sum may reach 120 percent of the busbar, with the sources at opposite ends), the sum-of-breakers method, or the center-fed method. Two more paths exist at the margins: connections designed under engineering supervision (B)(3)(5), and connections made through feed-through lugs (B)(3)(6).\n• Marking of equipment that contains more than one source, 705.12(C), so the next person knows it can be live from two directions.\n• Breakers suitable for backfeed, 705.12(D) — and fastening, 705.12(E): a backfed plug-in breaker normally needs the additional fastener of 408.36(D), but where the breaker is backfed from a source that is listed and identified as interactive, the fastener may be omitted. The interactive source shuts itself down the moment it loses the grid (705.40), so a lifted breaker is not left live the way a generator-fed one would be.\nWhere a power control system is installed under 705.13, the controller setting stands in for the source output current in these calculations.",
+      "on_the_job": "Rooftop solar on a Marion Oaks house, 200 A Siemens panel with a 200 A main. The inverter's maximum continuous output is 32 A. Under the 120 percent rule the sum may reach 240 A — 120 percent of the 200 A bus — so 125 percent of the inverter output, 40 A, lands exactly at the cap: 200 + 40 = 240. The solar breaker goes at the opposite end of the bus from the main, and the panel gets its multi-source warning label. Under the 100 percent method this same inverter would not fit at all — position is what buys the room.",
       "sharma_note": "",
       "figure_idea": "Original diagram: a panel bus drawn vertically, main at the top, loads in the middle, source breaker at the bottom, with callouts for dedicated breaker, marking and hold-down.",
       "related_ids": [
@@ -4677,7 +5352,7 @@
       "inspection_fails": [
         "Two inverters landed on one shared breaker — no dedicated device per source (705.12(A)).",
         "120 percent method claimed with the source breaker beside the main instead of at the opposite end.",
-        "Backfed plug-in breaker with no hold-down fastener.",
+        "Hold-down fastener omitted on a backfed plug-in breaker fed from a source that is not listed and identified as interactive — the 705.12(E) relief does not reach it, and 408.36(D) applies.",
         "Panel fed by utility and solar with no multi-source warning marking.",
         "Source output over the busbar method's cap — the sum exceeds 120 percent of the bus."
       ],
@@ -4729,7 +5404,7 @@
         {
           "src": "fig/c7/C7-705.12-panel-bus.svg",
           "alt": "Panelboard elevation with a 200 A main at the top, load breakers in the middle, and a 40 A solar breaker at the opposite end of the 200 A bus with a hold-down and a multiple-sources label, showing the 120 percent math 200 plus 40 equals the 240 A cap.",
-          "caption": "The worked 120 percent panel: main at one end, source at the other, sum at the cap.",
+          "caption": "The worked 120 percent panel: main at one end, source at the other, sum at the cap. Note: the hold-down drawn here is optional on this hookup — 705.12(E) permits omitting the 408.36(D) fastener where the backfed breaker is fed from a listed interactive source.",
           "w": 900,
           "h": 1660
         }
@@ -4777,7 +5452,10 @@
         "705.12",
         "705.12(A)",
         "705.12(B)(3)",
-        "705.13"
+        "705.13",
+        "705.12(C)",
+        "705.12(D)",
+        "705.12(E)"
       ],
       "rich_sources": [],
       "rich": 1
@@ -5409,7 +6087,7 @@
       "article": "705",
       "section": "705.13",
       "title": "Power control systems — a listed controller can limit the current",
-      "plain_explanation": "New in the 2020 code, this section recognizes a power control system: listed equipment that monitors and limits how much current a source puts onto conductors and busbars. Where one is installed, its controller setting is treated as the source output current for the 705.11 and 705.12 calculations, so a system set to a lower limit can fit a panel the raw inverter rating could not. The 2020 rules around the controller:\n• Monitoring, 705.13(A): the controller must monitor all current within the system. A busbar or conductor it does not monitor is sized under 705.12 the ordinary way.\n• Settings, 705.13(B): the PCS currents plus the other monitored source currents may not exceed the ampacity of any busbar or conductor they supply.\n• Overcurrent protection, 705.13(C): the system must provide it, by devices or by its own listing.\n• Access, 705.13(E): settings are restricted to qualified personnel — sealed covers, bolted or locked doors, or a password (240.6(C)).",
+      "plain_explanation": "New in the 2020 code, this section recognizes a power control system: listed equipment that monitors and limits how much current a source puts onto conductors and busbars. Where one is installed, its controller setting is treated as the source output current for the 705.11 and 705.12 calculations, so a system set to a lower limit can fit a panel the raw inverter rating could not. The 2020 rules around the controller:\n• Monitoring, 705.13(A): the controller must monitor all current within the system. A busbar or conductor it does not monitor is sized under 705.12 the ordinary way.\n• Settings, 705.13(B): the PCS currents plus the other monitored source currents may not exceed the ampacity of any busbar or conductor they supply.\n• Overcurrent protection, 705.13(C): the system must provide it, by devices or by its own listing.\n• Access, 705.13(E): settings are restricted to qualified personnel — sealed covers, bolted or locked doors, or a password (240.6(C)).\n• Single power source rating, 705.13(D): the overcurrent device for any single source the controller manages may not exceed the rating of the busbar or the ampacity of the conductors it connects to — the controller cannot be used to land an oversized source on an undersized bus.",
       "on_the_job": "A Kissimmee house has a 200 A Siemens panel with a 200 A main and a 200 A bus. The PV inverter's nameplate output is 40 A, so the ordinary 705.12 sums fail: 125 percent of 40 A is 50 A, and 200 + 50 = 250 A beats even the 120 percent method's 240 A cap. The design instead uses a listed power control system set to 32 A. The setting stands in for the source output current: 125 percent of 32 A is 40 A, and 200 + 40 = 240 A — exactly the 120 percent cap, with the source breaker at the opposite end of the bus. The 32 A setting is recorded on the plans, marked at the panel, and locked behind the controller password.",
       "sharma_note": "",
       "figure_idea": "",
@@ -5540,7 +6218,8 @@
         "705.13(C)",
         "705.13(E)",
         "705.12",
-        "240.6(C)"
+        "240.6(C)",
+        "705.13(D)"
       ],
       "uncertain": [],
       "rich_sources": [
@@ -5696,7 +6375,7 @@
       "article": "705",
       "section": "705.30",
       "title": "Overcurrent protection — interconnected sources",
-      "plain_explanation": "Conductors and equipment on an interconnected system get overcurrent protection under 705.30, working with the circuit-current sizing in 705.28 and with Article 240.\n• Protection from all sources (705.30(A)). A conductor fed from both ends can be overcurrented from either direction, so protection is planned for the source output the same way it is planned for a utility feed.\n• Device ratings follow the calculated source currents. The source output current is the nameplate current (705.28), and conductors and overcurrent devices are sized at not less than 125% of that maximum current — the continuous-output factor is built in.\n• Equipment containing overcurrent devices supplied from more than one power source is marked to indicate that all sources are present (705.30(C)).\n• A circuit breaker not marked line and load is suitable for backfeed; one marked line and load is not (705.30(D)).",
+      "plain_explanation": "Conductors and equipment on an interconnected system get overcurrent protection under 705.30, working with the circuit-current sizing in 705.28 and with Article 240.\n• Protection from all sources (705.30(A)). A conductor fed from both ends can be overcurrented from either direction, so protection is planned for the source output the same way it is planned for a utility feed.\n• Device ratings follow the calculated source currents. The source output current is the nameplate current (705.28), and conductors and overcurrent devices are sized at not less than 125% of that maximum current — the continuous-output factor is built in.\n• Equipment containing overcurrent devices supplied from more than one power source is marked to indicate that all sources are present (705.12(C)).\n• A circuit breaker not marked line and load is suitable for backfeed; one marked line and load is not, unless it is specifically rated for reverse current (705.12(D)).",
       "on_the_job": "On a small commercial rooftop in Orlando, the interactive inverter's nameplate continuous output is 32 A. Sharma sizes the output conductors and the backfed breaker at 125% — 32 × 1.25 = 40 A — using a Siemens 40 A breaker that is not marked line and load. The panelboard is marked for multiple sources, because that panel is now fed from two directions and the next person who opens it needs to know.",
       "sharma_note": "",
       "figure_idea": "",
@@ -5706,7 +6385,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-705.20",
-      "next_id": "C7-705.40",
+      "next_id": "C7-705.32",
       "sharma_rule_ids": [],
       "nec2023_change": [
         {
@@ -5720,9 +6399,9 @@
       "edition_note": "NEC 2023 CHANGE:\n• 705.30(F): New language has been added at Section 705.30(F) to address transformer requirements for interconnected systems. The revised language now correlates with the transformer installation rules of Articles 240, 450, and the transformer product safety standard.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "why_it_exists": "Two sources can push current into the same conductor from opposite ends. Protection planned only around the utility feed leaves the conductor exposed to the inverter or generator feeding it backwards, and fault current does not care which end it came from. The marking and backfeed rules exist because the second source is invisible until somebody opens the wrong device.",
       "inspection_fails": [
-        "Backfed breaker marked line/load landed in a panel — not suitable for reverse current (705.30(D)).",
+        "Backfed breaker marked line/load landed in a panel — not suitable for reverse current (705.12(D)).",
         "Inverter output breaker sized at nameplate current with no 125% factor (705.28).",
-        "Panelboard fed by the utility and a PV system with no marking that multiple sources are present (705.30(C)).",
+        "Panelboard fed by the utility and a PV system with no marking that multiple sources are present (705.12(C)).",
         "Source output conductors protected at the utility end only, with nothing protecting them from the source end (705.30(A))."
       ],
       "exam_trap": "Sizing the inverter's output breaker at exactly its 32 A nameplate current, because 'the inverter limits its own output anyway.' The inverter does limit its current, but 705.28 still requires conductors and protection at not less than 125% of the maximum source current. Skipping the factor is the classic wrong answer — and so is landing a line/load-marked breaker where it will be backfed.",
@@ -5815,8 +6494,8 @@
       "code_refs": [
         "705.28",
         "705.30(A)",
-        "705.30(C)",
-        "705.30(D)",
+        "705.12(C)",
+        "705.12(D)",
         "Article 240"
       ],
       "uncertain": [],
@@ -5832,6 +6511,59 @@
           "url": "https://expertce.com/learn-articles/sizing-conductors-parallel-power-systems/"
         }
       ],
+      "rich": 1
+    },
+    {
+      "id": "C7-705.32",
+      "chapter": 7,
+      "article": "705",
+      "section": "705.32",
+      "title": "Ground-fault protection — connect on the line side of the sensor",
+      "plain_explanation": "Where a service or feeder carries ground-fault protection of equipment, an interconnected source has to respect the sensor. 705.32 states the preference as a rule:\n• The interconnection is made on the line side of the ground-fault protection sensor — the source's output does not pass through the GFPE sensing point on its way in.\n• A load-side connection is permitted only where ground-fault protection is provided from all sources, so the sensing arrangement still sees the whole picture and trips correctly.\nLand a source on the load side of a lone GFPE sensor and the protection is compromised in both directions: fault current from the source can bypass the sensor, and source current through the sensor can be misread as a ground fault.",
+      "on_the_job": "On an Orlando commercial service with 230.95 ground-fault protection, the rooftop PV design lands its output breaker in the main switchboard — downstream of the GFPE sensor, because that is where the spare breaker sits. Sharma's review moves the connection to the line side of the sensor. The alternative the engineer prices for comparison — GFPE arranged from all sources — stays on the estimate as the more expensive option, which is exactly the comparison 705.32 sets up.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-705.30",
+        "C7-705.11",
+        "C7-700.31"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-705.30",
+      "next_id": "C7-705.40",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A GFPE sensor makes a promise: all the current that leaves comes back, or I trip. A second source connected behind the sensor breaks the bookkeeping — its current is invisible in one direction and indistinguishable from a fault in the other. The line-side rule keeps the promise honest.",
+      "exam_trap": "The trap answer is that the connection point is a design preference. 705.32 makes line-side the rule and load-side the conditioned exception: load side only where GFPE is provided from all sources. Second trap: confusing this with 700.31/701.31 — those waive GFPE on emergency and standby systems; this section governs interconnected production sources on systems that have GFPE.",
+      "tables": [],
+      "inspection_fails": [
+        "PV output connected on the load side of the only GFPE sensor, with no ground-fault protection from the interconnected source.",
+        "GFPE nuisance tripping traced to source current passing through the sensor after a load-side interconnection.",
+        "Interconnection relocated during a panel swap from the line side of the sensor to the load side without rechecking 705.32."
+      ],
+      "page_quiz": [
+        {
+          "question": "An interconnected source connects to a switchboard protected by ground-fault protection of equipment. Under 705.32, the connection is made:",
+          "choices": [
+            "Anywhere a breaker fits",
+            "On the line side of the GFPE sensor — or on the load side only where GFPE is provided from all sources",
+            "Only through a transfer switch",
+            "Only where the service is under 400 A"
+          ],
+          "answer_index": 1,
+          "explain_plain": "705.32 keeps the source's current out of the sensor's blind spot: line side by rule, load side only when ground-fault protection covers all sources.",
+          "nec_ref": "705.32"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "705.32",
+        "230.95"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
       "rich": 1
     },
     {
@@ -5938,7 +6670,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-705.30",
+      "prev_id": "C7-705.32",
       "next_id": "C7-ART-706",
       "sharma_rule_ids": [],
       "rich": 1
@@ -6085,9 +6817,9 @@
       "chapter": 7,
       "article": "706",
       "section": "706.7",
-      "title": "Commissioning and maintenance — energy storage",
-      "plain_explanation": "Away from one- and two-family dwellings, an energy storage system is commissioned when it is installed. Every system — dwellings included — is kept maintained in proper and safe operating condition, following the manufacturer instructions and industry standards.\n• Commissioning proves the installed system works as a system: connections, controls and protective functions checked and documented at installation.\n• Maintenance is not optional, and it is not guesswork: the manufacturer's instructions set the tasks.\n• Storage is not fit-and-forget equipment: connections, ventilation, controls and firmware all age.",
-      "on_the_job": "Sharma wires a listed battery system — over 1 kWh, so Article 706 applies — at a small warehouse in Orlando. Because it is not a one- or two-family dwelling, the system is commissioned at installation: operation verified, settings and protective functions checked, and the commissioning record written up. Hand over the commissioning record and the maintenance instructions with the job. If the owner cannot say who maintains the system, that conversation happens at sale, not at the first fault.",
+      "title": "Maintenance — energy storage systems",
+      "plain_explanation": "An energy storage system has to be maintained in proper and safe operating condition — that is the whole of 706.7 in the 2020 book, and it has paperwork attached:\n• The maintenance is performed in accordance with the manufacturer's requirements and industry standards — the manual sets the tasks, not habit.\n• A written record of the maintenance has to be kept, including the records of repairs and replacements needed to keep the system in proper and safe operating condition.\nStorage is not fit-and-forget equipment: connections, ventilation, controls and firmware all age, and the record is how the owner proves the system was looked after. (Commissioning at installation is a 2023 addition to this section — see the edition note. On a 2020 permit it is good practice and often a listing or warranty condition, but it is not a 706.7 requirement.)",
+      "on_the_job": "Sharma wires a listed battery system — over 1 kWh, so Article 706 applies — at a small warehouse in Orlando. At turnover the owner gets the maintenance package, not just keys: the manufacturer's maintenance requirements, the industry-standard tasks they call for, and a maintenance log started with the install date as its first entry. If the owner cannot say who maintains the system, that conversation happens at sale, not at the first fault — 706.7 makes the record part of the installation's life, and the first inspector or insurer who asks for it will not accept a shrug.",
       "sharma_note": "",
       "figure_idea": "",
       "related_ids": [
@@ -6108,13 +6840,13 @@
         }
       ],
       "edition_note": "NEC 2023 CHANGE:\n• 706.7: Revised the existing text, adding commissioning requirements for energy storage systems in a new subdivision (A). The existing requirements for maintenance of these systems were moved into the new (B).\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
-      "why_it_exists": "A battery system stores enough energy to hurt someone on a day when every switch looks off. Connections loosen and heat, ventilation gets blocked by stored material, firmware and protective settings drift — and none of it announces itself until the system is asked to perform, or fails hot. Commissioning catches the installation errors on day one; maintenance catches the aging before it becomes a fire or a dead system.",
-      "exam_trap": "The trap is treating commissioning as a rule for every installation. In the 2020 text the commissioning duty stops at one- and two-family dwellings — but the maintenance duty does not: a dwelling system still has to be maintained in proper and safe operating condition. The second trap: 'commissioned' does not mean 'turned on once.' It means tested, verified and documented.",
+      "why_it_exists": "Batteries degrade in ways that are invisible until they are dangerous: terminals loosen and heat, ventilation gets blocked by stored stock, firmware falls behind, and a neglected bank becomes a fire load instead of a safety system. A maintenance duty with a written record forces the looking — and gives the owner, the AHJ and the insurer a paper trail when something does go wrong.",
+      "exam_trap": "The trap is answering from the 2023 book: that 706.7 requires the system to be commissioned at installation. In the 2020 text, 706.7 is maintenance only — commissioning arrived in 2023 as a new (A), with maintenance moved to (B). The second trap is treating maintenance as a verbal promise. The section wants it done to the manufacturer's requirements and industry standards, with a written record kept, repairs and replacements included.",
       "inspection_fails": [
-        "Battery system in a commercial space turned over with no commissioning performed or documented.",
-        "No commissioning record or maintenance instructions handed to the owner at turnover.",
-        "Storage system found with its ventilation blocked and connections never re-checked — no maintenance since installation.",
-        "Protective settings and firmware never verified after installation."
+        "No written maintenance record for the storage system — 706.7 requires the record, including repairs and replacements.",
+        "Maintenance never performed to the manufacturer's requirements — ventilation blocked and connections never re-checked since installation.",
+        "Owner handed no maintenance instructions at turnover, so the required maintenance cannot be performed as specified.",
+        "Protective settings and firmware never verified after installation — the system is running, but not maintained."
       ],
       "tables": [
         {
@@ -6157,39 +6889,15 @@
       ],
       "page_quiz": [
         {
-          "question": "Under NEC 2020, commissioning at installation is required for an energy storage system installed in:",
+          "question": "Under the 2020 text of 706.7, an energy storage system must be:",
           "choices": [
-            "A one-family dwelling",
-            "A two-family dwelling",
-            "A small warehouse",
-            "Every location, without exception"
-          ],
-          "answer_index": 2,
-          "explain_plain": "The commissioning duty in 706.7 applies away from one- and two-family dwellings; a warehouse is covered.",
-          "nec_ref": "706.7"
-        },
-        {
-          "question": "An energy storage system in a dwelling still requires:",
-          "choices": [
-            "No maintenance of any kind",
-            "Maintenance in proper, safe operating condition per the manufacturer's instructions",
-            "Commissioning repeated every year",
-            "A service contract with the utility"
+            "Commissioned by the AHJ at installation",
+            "Maintained in proper and safe operating condition, with a written record kept",
+            "Inspected monthly by a licensed electrician",
+            "Replaced when its maintenance record lapses"
           ],
           "answer_index": 1,
-          "explain_plain": "The dwelling exception covers commissioning only. The maintenance duty applies to every system.",
-          "nec_ref": "706.7"
-        },
-        {
-          "question": "Maintenance of an energy storage system follows:",
-          "choices": [
-            "The installer's judgment",
-            "The manufacturer's instructions and industry standards",
-            "The owner's preference",
-            "NFPA 72"
-          ],
-          "answer_index": 1,
-          "explain_plain": "706.7 ties maintenance to the manufacturer's instructions and industry standards, not to habit.",
+          "explain_plain": "706.7 (2020) is a maintenance rule: maintain the system per the manufacturer and industry standards, and keep a written record including repairs and replacements. Commissioning is a 2023 addition.",
           "nec_ref": "706.7"
         }
       ],
@@ -8185,7 +8893,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-725.136",
-      "next_id": "C7-725.144",
+      "next_id": "C7-725.139",
       "sharma_rule_ids": [],
       "why_it_exists": "Class 2 and Class 3 wiring is built and insulated for low energy. Run it tight against power conductors and a power fault — or even steady induced voltage — lands on thermostat, data and signaling cable that was never made to carry it. Two inches of air, or a raceway, cable sheath or barrier doing the same job, keeps the fault on the side that can take it.",
       "exam_trap": "The trap is using the 2-inch rule inside a box. 725.136(I) covers applications outside enclosures and equipment; sharing an enclosure is a different paragraph with barrier rules of its own. The reverse trap also fails answers: the 2 inches is not absolute — a raceway, a sheathed cable on either side, or a permanent barrier satisfies the section without it.",
@@ -8285,6 +8993,78 @@
           "h": 1300
         }
       ],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
+      "id": "C7-725.139",
+      "chapter": 7,
+      "article": "725",
+      "section": "725.139",
+      "title": "Conductors of different circuits sharing — what may ride together",
+      "plain_explanation": "725.136 says what Class 2 and Class 3 conductors must stay away from. 725.139 is the companion list: which limited-energy circuits may share a cable, enclosure, raceway or cable routing assembly with each other.\n• Class 2 with Class 2 (725.139(A)): conductors of two or more Class 2 circuits may share.\n• Class 3 with Class 3 (725.139(B)): the same, for Class 3 circuits.\n• Class 2 with Class 3 (725.139(C)): permitted together, provided the insulation on the Class 2 conductors is at least what Class 3 circuits require — the lower-insulation circuit does not get to ride on the higher-voltage one for free.\n• Class 2 and Class 3 with communications circuits (725.139(D)): permitted in the same cable where the cable is a listed communications cable — and then the Class 2/3 circuits are classified as communications circuits and installed under the communications rules.\n• Jacketed cables together (725.139(E)): jacketed Class 2 and Class 3 cables may share an enclosure, tray, raceway or routing assembly with jacketed cables of power-limited fire alarm, optical fiber, communications and coaxial systems.\n• Audio output circuits are the exception that proves the list (725.139(F)): audio system output circuits using Class 2 or Class 3 wiring methods are not permitted in the same cable, raceway or routing assembly as Class 2 or Class 3 conductors.\nNone of this touches 725.136: sharing with light, power, Class 1 or non-power-limited fire alarm conductors still runs through the separation rules, not this list.",
+      "on_the_job": "In the air-handler closet of a Marion Oaks spec house, the thermostat (Class 2), the condensate safety switch loop (Class 2) and a Class 3 doorbell run all land in the same junction box — legal company under 725.139(A) and (C), with the doorbell's Class 3 insulation setting the floor for what shares its cable. The 240 V whip in the same closet stays out of the box entirely: 725.136 owns that question, and its answer has not changed.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-725.136",
+        "C7-725.136(I)",
+        "C7-725.130"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-725.136(I)",
+      "next_id": "C7-725.144",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "Limited-energy circuits live in crowded ceilings and small closets, and a flat 'nothing shares with anything' rule would make ordinary control work impossible. The article instead sorts the sharing by insulation and energy: circuits of like kind ride together, mixed classes ride when the insulation matches the highest demand, and everything on this list is still fenced off from real power by 725.136.",
+      "exam_trap": "The trap answer uses 725.139 to justify Class 2 conductors in a raceway with Class 1 or power conductors 'because different circuits may share.' They may not — this section's list is limited-energy circuits sharing with each other. The Class 1 and power question belongs to 725.136. Second trap: mixing Class 2 into a Class 3 cable without checking (C)'s insulation condition.",
+      "tables": [],
+      "inspection_fails": [
+        "Class 2 thermostat cable run in the same raceway as Class 1 conductors, justified by 725.139 — the section does not permit it.",
+        "Class 2 conductors combined with Class 3 conductors in one cable, the Class 2 insulation below what Class 3 requires (725.139(C)).",
+        "Audio output circuit cable pulled in the same raceway as Class 2 control cables (725.139(F)).",
+        "Class 2 conductors combined with communications conductors in an unlisted cable, then installed as if the (D) classification applied."
+      ],
+      "page_quiz": [
+        {
+          "question": "Class 2 conductors are to share a cable with Class 3 conductors. Under 725.139(C), this is permitted where:",
+          "choices": [
+            "The Class 3 source is under 24 V",
+            "The insulation of the Class 2 conductors is at least that required for Class 3 circuits",
+            "The cable is run in a raceway",
+            "The two circuits serve the same equipment only"
+          ],
+          "answer_index": 1,
+          "explain_plain": "725.139(C) allows Class 2 and Class 3 conductors together when the Class 2 conductors' insulation is at least the insulation Class 3 circuits require.",
+          "nec_ref": "725.139(C)"
+        },
+        {
+          "question": "Which sharing arrangement does 725.139 NOT permit?",
+          "choices": [
+            "Two Class 2 circuits in one enclosure",
+            "Jacketed Class 2 cable in a tray with jacketed PLFA cable",
+            "Class 2 conductors in a raceway with Class 1 conductors",
+            "Class 2 conductors with communications conductors in a listed communications cable"
+          ],
+          "answer_index": 2,
+          "explain_plain": "725.139 covers limited-energy circuits sharing with each other. Class 1 and power conductors are governed by the separation rules of 725.136, which prohibit the shared raceway outside its own permissions.",
+          "nec_ref": "725.139"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "725.139",
+        "725.139(A)",
+        "725.139(B)",
+        "725.139(C)",
+        "725.139(D)",
+        "725.139(E)",
+        "725.139(F)",
+        "725.136"
+      ],
+      "rich_sources": [],
+      "figures": [],
       "uncertain": [],
       "rich": 1
     },
@@ -8401,7 +9181,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-725.136(I)",
+      "prev_id": "C7-725.139",
       "next_id": "C7-ART-727",
       "sharma_rule_ids": [],
       "nec2023_change": [
@@ -8687,7 +9467,7 @@
       "article": "750",
       "section": "750",
       "title": "Energy management systems",
-      "plain_explanation": "Article 750 covers energy management systems: equipment that monitors and controls how a building uses energy, including the load-management systems that Articles 702 and 705 lean on when a generator or a panel is deliberately run below its unmanaged peak. The article's guardrail is that managing energy never means defeating safety: controls may shed, schedule and limit loads within their listings, and the overcurrent and disconnect rules of the rest of the book still stand behind them.\nIn the 2020 book the article itself is short, and the places an EMS earns its keep are specific. Automatic load management lets an optional standby source be sized to the maximum load the management system will actually connect (702.4(B)(2)), and a power control system under 705.13 can limit how much current an interconnected source puts on a busbar. Both methods stand or fall on the settings staying where they were set.",
+      "plain_explanation": "Article 750 covers energy management systems: equipment that monitors and controls how a building uses energy, including the load-management systems that Articles 702 and 705 lean on when a generator or a panel is deliberately run below its unmanaged peak. The article's guardrail is that managing energy never means defeating safety: controls may shed, schedule and limit loads within their listings, and the overcurrent and disconnect rules of the rest of the book still stand behind them.\nIn the 2020 book the article itself is short, and the places an EMS earns its keep are specific. Automatic load management lets an optional standby source be sized to the maximum load the management system will actually connect (702.4(B)(2)), and a power control system under 705.13 can limit how much current an interconnected source puts on a busbar. Both methods stand or fall on the settings staying where they were set.\nThe article's one operative rule in 2020 sits at 750.30, load management: an energy management system is permitted to monitor and control electrical loads and sources, and it shall not cause a branch circuit, feeder or service to be overloaded at any time. The dedicated page at 750.30 works that rule.",
       "on_the_job": "A Marion Oaks house with a 200 A service adds a whole-house standby generator on an automatic transfer switch. The load the switch would transfer is more than the 22 kW generator — about 92 A at 240 V — can carry, so Sharma installs listed load management: the range, the electric water heater and the 5-ton air conditioner are shed in a set priority order, and the generator is sized to the maximum load the management system will actually connect, the load-management duty in 702.4(B)(2). The settings are recorded in the job file, the managed circuits are marked at the panel, and the system is proven by running the house on generator power before the job closes.",
       "sharma_note": "",
       "figure_idea": "",
@@ -8698,7 +9478,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-ART-728",
-      "next_id": "C7-ART-760",
+      "next_id": "C7-750.30",
       "sharma_rule_ids": [],
       "nec2023_change": [
         {
@@ -8725,7 +9505,7 @@
         "The EMS treated as overcurrent protection, with breakers omitted behind it. It is a control, not a protective device.",
         "Managed circuits not identified at the panel — the next electrician cannot tell which loads the system controls."
       ],
-      "exam_trap": "The trap is doing the service calculation at the EMS setpoint under '220.70.' There is no 220.70 in the 2020 book — that section, and the detailed EMS rules at 750.30, arrive with NEC 2023; see the 2020 vs 2023 box. On a 2020 permit, energy management does its code work at 702.4(B)(2) and 705.13. Second trap: treating the EMS as overcurrent protection. It is not — the breakers still have to be there behind it.",
+      "exam_trap": "The trap is doing the service calculation at the EMS setpoint under '220.70.' There is no 220.70 in the 2020 book — that section arrives with NEC 2023, together with the detailed setpoint, malfunction and marking machinery that 2023 added at 750.30(C)(1) through (C)(4); see the 2020 vs 2023 box. But do not overcorrect: 750.30 itself IS in the 2020 book — load management, with the standing rule that an EMS shall not cause a branch circuit, feeder or service to be overloaded. On a 2020 permit, energy management does its sizing work at 702.4(B)(2) and 705.13. Second trap: treating the EMS as overcurrent protection. It is not — the breakers still have to be there behind it.",
       "tables": [
         {
           "caption": "Where an EMS does code work (NEC 2020)",
@@ -8819,7 +9599,8 @@
         "Article 750",
         "702.4(B)(2)",
         "705.13",
-        "220.70 (NEC 2023 — see edition note)"
+        "220.70 (NEC 2023 — see edition note)",
+        "750.30"
       ],
       "uncertain": [],
       "rich_sources": [
@@ -8829,6 +9610,84 @@
           "url": "https://expertce.com/courses/electricians-guide-for-nec-2023/lessons/how-does-the-2023-nec-handle-load-calculations-with-energy-management-systems/"
         }
       ]
+    },
+    {
+      "id": "C7-750.30",
+      "chapter": 7,
+      "article": "750",
+      "section": "750.30",
+      "title": "Load management — an EMS may control loads, never overload the supply",
+      "plain_explanation": "750.30 is Article 750's operative rule in the 2020 book, and it is short enough to state whole:\n• An energy management system is permitted to monitor and control electrical loads — and power production and storage sources — as part of managing how a building uses energy.\n• The hard limit: an EMS shall not cause a branch circuit, feeder or service to be overloaded at any time. Managing energy never licenses exceeding the supply's capacity; it is the tool that keeps the connected load inside it.\n• That is the rule the other articles lean on. A standby source sized to the maximum load a management system will connect (702.4(B)(2)) and a power control system limiting source current (705.13) both stand on the EMS actually holding its limit — settings recorded, access controlled, and the managed circuits identified.\nThe detailed setpoint machinery — one ampere setpoint for load calculations, malfunction behavior, setting access and field marking — arrives in the 2023 text of this section, with 220.70. On a 2020 permit, the rule above is the whole duty, and it is enough to fail an installation that overloads its service through a controller.",
+      "on_the_job": "A Marion Oaks house with a 200 A service adds a whole-house standby generator on an automatic transfer switch, with listed load management shedding the range, the water heater and the 5-ton air conditioner in priority order — the same installation the article page describes. 750.30 is the EMS's own rule behind the 702.4(B)(2) sizing: the management system may control those loads, and it must never let the generator or the service be overloaded in doing it. Sharma proves the shedding on generator power before closeout and records the settings in the job file; an EMS that sheds on paper only fails this section the first time the house loads up.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-ART-750",
+        "C7-705.13",
+        "C7-702.4(B)(2)"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-ART-750",
+      "next_id": "C7-ART-760",
+      "sharma_rule_ids": [],
+      "nec2023_change": [
+        {
+          "section": "750.30",
+          "change": "An energy management system (EMS) used to cap current now has rules for its setpoint, what happens on a malfunction, who can touch the settings, and how it's marked. The EMS gets one current setpoint: the load used in the 220.70 calculation and the most current it allows on the supply it controls (750.30(C)(1)).",
+          "source": "Electrical Exam Coach, 2023 NEC change summary: 750.30 EMS current limiting",
+          "url": "https://www.electricalexamcoach.app/changes/2023/750-30",
+          "confirmed": true
+        },
+        {
+          "section": "750.6",
+          "change": "New in 2023: an energy management system (EMS) has to be listed, either as one complete system, as a kit installed in the field, or as listed components assembled into a system. Path 1: the EMS is listed as one complete system.",
+          "source": "Electrical Exam Coach, 2023 NEC change summary: 750.6 Energy management system listing",
+          "url": "https://www.electricalexamcoach.app/changes/2023/750-6",
+          "confirmed": true
+        }
+      ],
+      "why_it_exists": "Every load-management promise is a capacity claim: this building can run more connected load than its supply could carry unmanaged. The claim is only as good as the controller's behavior on its worst day, so the Code's one-sentence rule aims at the outcome — never overload the branch circuit, feeder or service — rather than at any particular technology.",
+      "exam_trap": "The trap is answering from the 2023 book: a single EMS setpoint used in the service calculation under 220.70, with 750.30(C)(1) through (C)(4) setpoint, malfunction and marking rules. None of that machinery is in the 2020 text — 220.70 does not exist yet. But the reverse trap fails too: 750.30 itself is a 2020 section, and its no-overload rule is enforceable today.",
+      "tables": [],
+      "inspection_fails": [
+        "Load management relied on to size a generator, but the shed relays were never wired — the first outage overloads the source the EMS was supposed to protect.",
+        "EMS programmed to allow a feeder load above the feeder's ampacity — a direct 750.30 violation, whatever the app screen shows.",
+        "Managed circuits not identified at the panel, so a later electrician defeats the shedding without knowing it existed.",
+        "EMS settings changed after inspection with no record — the managed maximum the design relied on no longer exists."
+      ],
+      "page_quiz": [
+        {
+          "question": "Under the 2020 text of 750.30, an energy management system:",
+          "choices": [
+            "May overload a feeder briefly during peak demand",
+            "Is permitted to monitor and control loads and sources, and shall not cause a branch circuit, feeder or service to be overloaded",
+            "Replaces the overcurrent protection for the circuits it manages",
+            "Must be set using the 220.70 setpoint calculation"
+          ],
+          "answer_index": 1,
+          "explain_plain": "750.30 (2020) permits EMS monitoring and control and sets one hard limit: no overload of a branch circuit, feeder or service at any time. The 220.70 setpoint method is a 2023 addition.",
+          "nec_ref": "750.30"
+        }
+      ],
+      "edition_note": "NEC 2023 CHANGE:\n• 750.30: An energy management system (EMS) used to cap current now has rules for its setpoint, what happens on a malfunction, who can touch the settings, and how it's marked. The EMS gets one current setpoint: the load used in the 220.70 calculation and the most current it allows on the supply it controls (750.30(C)(1)).\n• 750.6: New in 2023: an energy management system (EMS) has to be listed, either as one complete system, as a kit installed in the field, or as listed components assembled into a system. Path 1: the EMS is listed as one complete system.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "750.30",
+        "702.4(B)(2)",
+        "705.13"
+      ],
+      "rich_sources": [],
+      "figures": [
+        {
+          "src": "fig/c7/C7-750.30-photo-smm.jpg",
+          "alt": "Product photograph of a Generac Smart Management Module with its cover removed: a contactor, a rotary priority dial, and an LED legend reading LED ON = LOAD CONNECTED and LED FLASH = LOAD SHED.",
+          "caption": "The load-management module in the flesh: a Generac Smart Management Module, the listed device that sheds a managed load when the generator approaches overload — the hardware 750.30's no-overload rule governs. Photo: Generac via Crawford Electric Supply.",
+          "w": 1024,
+          "h": 578
+        }
+      ],
+      "uncertain": [],
+      "rich": 1
     },
     {
       "id": "C7-ART-760",
@@ -8849,7 +9708,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-ART-750",
+      "prev_id": "C7-750.30",
       "next_id": "C7-760.30",
       "sharma_rule_ids": [],
       "nec2023_change": [
@@ -9567,7 +10426,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C7-760.121",
-      "next_id": "C7-ART-770",
+      "next_id": "C7-760.136",
       "sharma_rule_ids": [],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "why_it_exists": "Fire alarm cable has to work during the fire, not just before it. A cable whose jacket burns and smokes in a ceiling plenum feeds the very air stream the building breathes, and a riser shaft is a chimney that carries flame floor to floor. Matching the cable's fire listing to the space is how the alarm circuits survive long enough to do their one job — get people out.",
@@ -9708,6 +10567,60 @@
       "rich": 1
     },
     {
+      "id": "C7-760.136",
+      "chapter": 7,
+      "article": "760",
+      "section": "760.136",
+      "title": "Separation of PLFA circuits — the fire alarm mirror of 725.136",
+      "plain_explanation": "Power-limited fire alarm cables carry the same separation discipline as Class 2 and Class 3 cables, in their own section. 760.136:\n• The general rule: PLFA cables and conductors are not placed in the same cable, raceway, compartment, enclosure, box or similar fitting as electric light and power conductors, Class 1 conductors, non-power-limited fire alarm conductors, or medium-power network-powered broadband conductors — unless one of the section's permissions applies.\n• Separated by a barrier: sharing is permitted where a barrier separates the PLFA conductors from the other circuits inside the shared space.\n• Equipment enclosures: PLFA conductors may enter the equipment they serve alongside the power and control conductors that equipment needs, under the section's conditions — the conductors are introduced solely to connect that equipment, with the small separation or the upgraded wiring methods the section specifies.\n• Open runs: outside enclosures, the section's spacing rule for other applications separates PLFA conductors from the other circuits by 2 in, unless a raceway, a sheathed cable or a permanent barrier does the separating instead — the same 2 in figure as 725.136(I), and the same warning with it: it is a spacing for open runs, not a license to share a box.",
+      "on_the_job": "On an Ocala medical-office fit-out, the PLFA initiating loop and the 120 V lighting whip cross the same ceiling and land in the same air-handler control cabinet. In the ceiling the crew holds the 2 in separation where both run open, and where the alarm conductors enter the cabinet they come in under the equipment-enclosure permission — introduced to connect the equipment, separated inside per the section. The junction box they share with a lighting splice down the corridor gets a barrier, or the alarm conductors get their own box; 'they are only 24-volt circuits' is not one of the permissions.",
+      "sharma_note": "",
+      "figure_idea": "",
+      "related_ids": [
+        "C7-725.136",
+        "C7-760.135",
+        "C7-760.121"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C7-760.135",
+      "next_id": "C7-ART-770",
+      "sharma_rule_ids": [],
+      "nec2023_change": [],
+      "why_it_exists": "A fire alarm circuit that shares space with power wiring picks up what power wiring sheds — induced voltage, fault energy, and the next electrician's wire cutters. The separation rules keep the alarm system electrically quiet and physically findable, so the circuit that must work during the fire is not compromised by the circuits that merely work during the week.",
+      "exam_trap": "The trap answer borrows 725.136 by number: PLFA separation lives in 760.136, and on a fire alarm question the Article 760 citation is the one that scores. The second trap repeats the 725 mistake — treating the 2 in open-run spacing as permission to land PLFA and power conductors in the same box. Inside an enclosure the barrier and equipment permissions govern.",
+      "tables": [],
+      "inspection_fails": [
+        "PLFA cable landed in the same device box as a 120 V switch leg with no barrier.",
+        "PLFA and NPLFA conductors mixed in the same raceway because both are 'fire alarm.'",
+        "PLFA cable stapled tight against open power conductors for a long ceiling run — no 2 in separation, no raceway, no barrier.",
+        "Alarm conductors entering an equipment enclosure bundled with the power conductors instead of under the section's equipment conditions."
+      ],
+      "page_quiz": [
+        {
+          "question": "PLFA conductors must be separated from electric light, power, Class 1 and NPLFA conductors under:",
+          "choices": [
+            "725.136",
+            "760.136",
+            "300.3(C)",
+            "760.41"
+          ],
+          "answer_index": 1,
+          "explain_plain": "760.136 is Article 760's own separation rule for power-limited fire alarm circuits, mirroring 725.136: no shared cable, raceway or enclosure with power, Class 1 or NPLFA conductors outside its barrier, equipment and spacing permissions.",
+          "nec_ref": "760.136"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "760.136",
+        "725.136"
+      ],
+      "rich_sources": [],
+      "figures": [],
+      "uncertain": [],
+      "rich": 1
+    },
+    {
       "id": "C7-ART-770",
       "chapter": 7,
       "article": "770",
@@ -9722,7 +10635,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C7-760.135",
+      "prev_id": "C7-760.136",
       "next_id": "C7-770.133",
       "sharma_rule_ids": [],
       "why_it_exists": "The light in a fiber is harmless, but the jacket around it burns. A general-purpose cable in a shaft or return-air ceiling carries fire and smoke where the building climbs and breathes. The conductive member is the second hazard: steel or armor that touches something live can carry that voltage into a box of low-voltage terminations, where nobody expects a shock.",
@@ -10160,6 +11073,11 @@
           "title": "Transfer equipment — emergency systems"
         },
         {
+          "id": "C7-700.6",
+          "section": "700.6",
+          "title": "Signals — the emergency system announces its own trouble"
+        },
+        {
           "id": "C7-700.7",
           "section": "700.7",
           "title": "Signs — emergency sources"
@@ -10190,9 +11108,44 @@
           "title": "Emergency illumination — no single failure leaves a space dark"
         },
         {
+          "id": "C7-700.17",
+          "section": "700.17",
+          "title": "Branch circuits for emergency lighting"
+        },
+        {
+          "id": "C7-700.19",
+          "section": "700.19",
+          "title": "Multiwire branch circuits — not on emergency circuits"
+        },
+        {
+          "id": "C7-700.20",
+          "section": "700.20",
+          "title": "Switch requirements — emergency lighting stays under authorized control"
+        },
+        {
+          "id": "C7-700.23",
+          "section": "700.23",
+          "title": "Dimmer and relay systems — emergency lighting controls must be listed for it"
+        },
+        {
+          "id": "C7-700.24",
+          "section": "700.24",
+          "title": "Directly controlled emergency luminaires — smart lights, emergency duty"
+        },
+        {
           "id": "C7-700.25",
           "section": "700.25",
           "title": "Branch-circuit emergency lighting transfer switch (700.25)"
+        },
+        {
+          "id": "C7-700.26",
+          "section": "700.26",
+          "title": "Automatic load control relay (ALCR) — forcing the lights on"
+        },
+        {
+          "id": "C7-700.31",
+          "section": "700.31",
+          "title": "Ground-fault protection of equipment — not required on emergency systems"
         },
         {
           "id": "C7-700.32",
@@ -10207,9 +11160,19 @@
       "title": "Legally required standby systems — the middle tier",
       "children": [
         {
+          "id": "C7-701.3",
+          "section": "701.3",
+          "title": "Tests and maintenance — legally required standby systems"
+        },
+        {
           "id": "C7-701.5",
           "section": "701.5",
           "title": "Transfer equipment — legally required standby"
+        },
+        {
+          "id": "C7-701.7",
+          "section": "701.7",
+          "title": "Signs — legally required standby sources"
         },
         {
           "id": "C7-701.10",
@@ -10220,6 +11183,11 @@
           "id": "C7-701.12",
           "section": "701.12",
           "title": "Sources of power — available in 60 seconds"
+        },
+        {
+          "id": "C7-701.31",
+          "section": "701.31",
+          "title": "Ground-fault protection of equipment — not required on legally required standby"
         },
         {
           "id": "C7-701.32",
@@ -10279,6 +11247,11 @@
           "title": "Parallel installation — Article 705 takes over"
         },
         {
+          "id": "C7-702.6",
+          "section": "702.6",
+          "title": "Signals — optional standby systems report trouble too"
+        },
+        {
           "id": "C7-702.7",
           "section": "702.7",
           "title": "Signs — standby sources, and the power inlet sign"
@@ -10291,7 +11264,7 @@
         {
           "id": "C7-702.11",
           "section": "702.11",
-          "title": "Outdoor portable generators"
+          "title": "Portable generator grounding — separately derived or not"
         },
         {
           "id": "C7-702.12",
@@ -10366,6 +11339,11 @@
           "title": "Overcurrent protection — interconnected sources"
         },
         {
+          "id": "C7-705.32",
+          "section": "705.32",
+          "title": "Ground-fault protection — connect on the line side of the sensor"
+        },
+        {
           "id": "C7-705.40",
           "section": "705.40",
           "title": "Loss of primary source — the source must stop and stay off"
@@ -10380,7 +11358,7 @@
         {
           "id": "C7-706.7",
           "section": "706.7",
-          "title": "Commissioning and maintenance — energy storage"
+          "title": "Maintenance — energy storage systems"
         },
         {
           "id": "C7-706.15",
@@ -10472,6 +11450,11 @@
           "title": "Other applications — the 2-inch spacing rule"
         },
         {
+          "id": "C7-725.139",
+          "section": "725.139",
+          "title": "Conductors of different circuits sharing — what may ride together"
+        },
+        {
           "id": "C7-725.144",
           "section": "725.144",
           "title": "Power and data in the same cable — 725.144 and PoE heating"
@@ -10494,7 +11477,13 @@
       "id": "C7-ART-750",
       "article": "750",
       "title": "Energy management systems",
-      "children": []
+      "children": [
+        {
+          "id": "C7-750.30",
+          "section": "750.30",
+          "title": "Load management — an EMS may control loads, never overload the supply"
+        }
+      ]
     },
     {
       "id": "C7-ART-760",
@@ -10530,6 +11519,11 @@
           "id": "C7-760.135",
           "section": "760.135",
           "title": "Installation of PLFA cables in buildings"
+        },
+        {
+          "id": "C7-760.136",
+          "section": "760.136",
+          "title": "Separation of PLFA circuits — the fire alarm mirror of 725.136"
         }
       ]
     },
@@ -10564,6 +11558,12 @@
       "term": "Article 722, not in NEC 2020",
       "ids": [
         "C7-ART-722"
+      ]
+    },
+    {
+      "term": "Automatic load control relay (ALCR)",
+      "ids": [
+        "C7-700.26"
       ]
     },
     {
@@ -10637,6 +11637,18 @@
       ]
     },
     {
+      "term": "Dimmer and relay systems, emergency",
+      "ids": [
+        "C7-700.23"
+      ]
+    },
+    {
+      "term": "Directly controlled emergency luminaires",
+      "ids": [
+        "C7-700.24"
+      ]
+    },
+    {
       "term": "Emergency disconnect, 230.85, vs generator shutdown",
       "ids": [
         "C7-702.7"
@@ -10646,6 +11658,12 @@
       "term": "Emergency illumination",
       "ids": [
         "C7-700.16"
+      ]
+    },
+    {
+      "term": "Emergency lighting, branch-circuit transfer switch",
+      "ids": [
+        "C7-700.25"
       ]
     },
     {
@@ -10737,6 +11755,13 @@
       ]
     },
     {
+      "term": "Ground-fault protection of equipment — not required, emergency and standby",
+      "ids": [
+        "C7-700.31",
+        "C7-701.31"
+      ]
+    },
+    {
       "term": "Inadvertent interconnection",
       "ids": [
         "C7-702.5(D)",
@@ -10771,6 +11796,13 @@
       ]
     },
     {
+      "term": "Load management (EMS)",
+      "ids": [
+        "C7-750.30",
+        "C7-ART-750"
+      ]
+    },
+    {
       "term": "Load management, generator",
       "ids": [
         "C7-702.4(B)(2)",
@@ -10787,6 +11819,12 @@
       "term": "Meter-mounted transfer switch",
       "ids": [
         "C7-702.5(B)"
+      ]
+    },
+    {
+      "term": "Multiwire branch circuits — prohibited on emergency circuits",
+      "ids": [
+        "C7-700.19"
       ]
     },
     {
@@ -10813,6 +11851,18 @@
       "term": "Optional standby systems",
       "ids": [
         "C7-ART-702"
+      ]
+    },
+    {
+      "term": "PLFA separation",
+      "ids": [
+        "C7-760.136"
+      ]
+    },
+    {
+      "term": "Portable generator grounding",
+      "ids": [
+        "C7-702.11"
       ]
     },
     {
@@ -10865,6 +11915,13 @@
       ]
     },
     {
+      "term": "Signals — derangement, carrying load",
+      "ids": [
+        "C7-700.6",
+        "C7-702.6"
+      ]
+    },
+    {
       "term": "Stand-alone systems",
       "ids": [
         "C7-ART-710",
@@ -10913,12 +11970,6 @@
       "term": "Under 50 volts, circuits",
       "ids": [
         "C7-ART-720"
-      ]
-    },
-    {
-      "term": "Emergency lighting, branch-circuit transfer switch",
-      "ids": [
-        "C7-700.25"
       ]
     }
   ]
