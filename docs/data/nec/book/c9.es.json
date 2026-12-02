@@ -56,6 +56,12 @@
       ]
     },
     {
+      "ids": [
+        "C9-Table12"
+      ],
+      "term": "Límites de fuentes de poder PLFA, Tablas 12(A) y 12(B)"
+    },
+    {
       "term": "Compact conductors, dimensions and areas (Table 5A)",
       "ids": [
         "C9-Table5A",
@@ -755,12 +761,12 @@
       "chapter": 9,
       "figure_idea": "Una fila de la tabla resaltada, con flechas desde el tamaño comercial hasta el diámetro interior y hasta la columna del 40 por ciento.",
       "flags": [
-        "Ch9-T4 EMT 1/2 in total area carried as 0.304 sq in; one secondary source showed 0.305. 40% value 0.122 sq in is consistent. Flagged in v1 README item 6 — not silently fixed."
+        "RESOLVED in the 2026-12-01 audit: Ch9-T4 EMT 1/2 in total area 0.304 sq in confirmed against the printed Chapter 9 table; the 0.305 shown by one secondary source was that source's error. v1 README item 6 closed."
       ],
       "florida_note": "",
       "id": "C9-Table4",
       "next_id": "C9-Table5",
-      "on_the_job": "Lea la fila de la canalización exacta que está instalando, y luego tome la columna que coincide con su cantidad de conductores según la Tabla 1. Nota arrastrada de v1: el área total del EMT de 1/2 in se lleva como 0.304 sq in; una fuente secundaria mostró 0.305, pero el valor del 40 por ciento, 0.122 sq in, coincide entre fuentes. No cambie 0.304 sin volver a verificar la tabla impresa.",
+      "on_the_job": "Lea la fila de la canalización exacta que está instalando, y luego tome la columna que coincide con su cantidad de conductores según la Tabla 1. Verificado en la auditoría del 2026-12-01 contra la tabla impresa del Capítulo 9: el área total del EMT de 1/2 in es 0.304 sq in y su valor del 40 por ciento es 0.122 sq in — el 0.305 de una fuente secundaria fue error de esa fuente.",
       "plain_explanation": "La Tabla 4 da, para cada tipo y tamaño comercial de canalización, el diámetro interior, el área interior total y el área utilizable en cada porcentaje de la Tabla 1. Es el denominador de cada verificación de llenado: las áreas de los conductores de la Tabla 5 se suman y luego se comparan contra el área utilizable que esta tabla permite.\n• El tamaño comercial es un nombre, no una medida: el EMT de 1/2 in en realidad mide 0.622 in por dentro y 0.304 sq in en total, con 0.122 sq in utilizables al 40 por ciento.\n• El tipo de canalización importa tanto como el tamaño comercial: el PVC Schedule 40 de 1/2 in es un poco más pequeño por dentro (0.285 sq in en total, 0.114 al 40 por ciento), así que una respuesta de EMT nunca se traslada al PVC.\n• El PVC Schedule 80, el PVC de pared gruesa que se usa donde la tubería está sujeta a daño físico, es más pequeño por dentro que el Schedule 40 en cada tamaño. La tubería metálica flexible (FMC) también tiene su propia fila: cerca del EMT en los tamaños pequeños, pero nunca la misma fila.\nUn llenado que pasa en Schedule 40 o EMT puede fallar en Schedule 80, así que cuando la canalización cambia, vuelva a hacer la división con la fila nueva.",
       "prev_id": "C9-Table2",
       "related_ids": [
@@ -1104,9 +1110,7 @@
         "Capítulo 9, Tabla 1",
         "Capítulo 9, Tabla 5"
       ],
-      "uncertain": [
-        "El área total del EMT de 1/2 in se lleva como 0.304 sq in; una fuente secundaria mostró 0.305. El valor del 40% (0.122 sq in) coincide entre fuentes — no cambie 0.304 sin volver a verificar la tabla impresa."
-      ],
+      "uncertain": [],
       "rich_sources": [],
       "rich": 1
     },
@@ -3241,6 +3245,18 @@
               "0.12"
             ],
             [
+              "2/0 AWG",
+              "0.043",
+              "0.054",
+              "0.10"
+            ],
+            [
+              "3/0 AWG",
+              "0.042",
+              "0.052",
+              "0.077"
+            ],
+            [
               "4/0 AWG",
               "0.041",
               "0.051",
@@ -3297,11 +3313,19 @@
               "0.13"
             ],
             [
+              "2/0 AWG",
+              "0.11"
+            ],
+            [
+              "3/0 AWG",
+              "0.088"
+            ],
+            [
               "4/0 AWG",
-              "—"
+              "0.074"
             ]
           ],
-          "note": "La Z efectiva de 4/0 no se lleva en esta página — léala en la Tabla 9 impresa."
+          "note": "Conductores de cobre en tubería de PVC, de 14 AWG a 4/0. Los conductores de aluminio y la tubería de acero se leen en la Tabla 9 impresa."
         }
       ],
       "figures": [
@@ -3393,7 +3417,7 @@
       "sharma_rule_ids": [],
       "verified": true,
       "prev_id": "C9-Table9",
-      "next_id": "C9-ANNEXD",
+      "next_id": "C9-Table12",
       "why_it_exists": "El cableado Clase 2 recibe libertades que ningún circuito de potencia recibe — métodos de cableado más ligeros y separación relajada — porque la fuente no puede entregar energía suficiente para iniciar un incendio o dar una descarga peligrosa. Ese trato solo se sostiene si la fuente se mantiene de verdad dentro de la tabla. Una fuente que puede pasar su fila es un circuito de potencia con etiqueta Clase 2, cableado con libertades Clase 2 que nunca ganó.",
       "exam_trap": "La trampa es creer las palabras de la cubierta. «Clase 2» es una conclusión a la que las tablas llegan sobre una fuente, no una descripción del cable ni del marco del transformador. La versión del examen: una fuente que no es inherentemente limitada todavía no es una fuente Clase 2 hasta que se combina con una protección contra sobrecorriente dimensionada desde la tabla — la protección es parte de la fuente.",
       "tables": [
@@ -3531,6 +3555,106 @@
       "rich": 1
     },
     {
+      "id": "C9-Table12",
+      "chapter": 9,
+      "article": "9",
+      "section": "Tables 12(A) and 12(B)",
+      "title": "Tablas 12(A) y 12(B) — cuánta energía puede entregar una fuente PLFA de alarma de incendios",
+      "plain_explanation": "Las Tablas 12(A) y 12(B) son los números detrás de las palabras «potencia limitada» para los circuitos de alarma de incendios. Limitan lo que una fuente de poder PLFA puede entregar — voltaje máximo del circuito, corriente máxima y volt-amperes máximos — con una tabla para fuentes de ca y otra para fuentes de cc. Cada tabla divide las fuentes en dos: fuentes inherentemente limitadas, cuya construcción las mantiene dentro de los límites bajo cualquier carga o falla, y fuentes que no son inherentemente limitadas y por lo tanto dependen de una protección contra sobrecorriente dimensionada según la tabla. El Artículo 760 le envía aquí: la fuente de poder dentro de una unidad de control de alarma de incendios es una fuente PLFA listada, marcada de forma durable como tal, y su placa se verifica contra estas tablas, no se acepta de buena fe.\n• El techo de placa bajo el que vive toda fuente PLFA: 100 VA máximo.\n• Una fuente PLFA inherentemente limitada que opera sobre 30 V se limita a 150 dividido por el voltaje máximo, en amperios — un margen distinto y mayor que la cifra Clase 2 de la Tabla 11. No intercambie las dos tablas.\n• A 20 V una placa PLFA puede mostrar hasta 5.0 A; el techo de corriente baja a medida que sube el voltaje.",
+      "on_the_job": "La salida de poder auxiliar de un panel de alarma de incendios es una fuente PLFA con sus VA de placa. Cuando los aparatos de notificación de un trabajo superan esa placa, la solución es una fuente de poder de expansión listada — otra fuente PLFA con su propia placa — no un fusible más grande ni una fuente mayor sin listar. Lea la placa antes de conectar los conductores: con 100 VA o menos la fuente puede quedar dentro de estas tablas; fuera de su fila, el circuito ya no es el circuito de potencia limitada para el que se eligieron sus métodos de cableado.",
+      "sharma_note": "",
+      "florida_note": "",
+      "figure_idea": "Table skeleton: ac and dc tables, inherently limited vs overcurrent-protected columns.",
+      "related_ids": [
+        "C7-760.121",
+        "C9-Table11",
+        "C9-ART-9"
+      ],
+      "sharma_rule_ids": [],
+      "verified": false,
+      "prev_id": "C9-Table11",
+      "next_id": "C9-ANNEXD",
+      "why_it_exists": "El cableado PLFA recibe libertades que el cableado de potencia no tiene, porque la fuente no puede entregar energía suficiente para encender lo que toca ni para sostener una falla peligrosa. Ese trato solo se sostiene mientras la fuente se mantiene dentro de su fila de la tabla. Una fuente que puede pasar de su fila es un circuito de potencia con etiqueta de alarma de incendios, cableado con libertades PLFA que nunca se ganó.",
+      "exam_trap": "La trampa es intercambiar tablas: la cifra de 0.005 A sobre 30 volts pertenece a las fuentes Clase 2 de la Tabla 11. La corriente inherentemente limitada de una fuente PLFA sobre 30 V es 150/Vmax según la Tabla 12 — mismo capítulo, otro circuito, otro número. La segunda trampa refleja la Tabla 11: una fuente que no es inherentemente limitada solo es fuente PLFA junto con la protección contra sobrecorriente dimensionada según la tabla — la protección es parte de la fuente.",
+      "tables": [
+        {
+          "caption": "Las revisiones que deciden una fuente PLFA",
+          "headers": [
+            "Revisión",
+            "Fuente PLFA"
+          ],
+          "rows": [
+            [
+              "Capacidad de placa, máx.",
+              "100 VA"
+            ],
+            [
+              "Inherentemente limitada",
+              "Por construcción"
+            ],
+            [
+              "No inherentemente limitada",
+              "Fuente + OCP"
+            ],
+            [
+              "Corriente sobre 30 V, inherentemente limitada",
+              "150/Vmax"
+            ],
+            [
+              "VA máx., no inherentemente limitada",
+              "250 VA"
+            ]
+          ],
+          "note": "Valores mostrados para fuentes de ca, Tabla 12(A); las fuentes de cc leen la Tabla 12(B). OCP = protección contra sobrecorriente dimensionada según la tabla."
+        }
+      ],
+      "figures": [],
+      "inspection_fails": [
+        "Una fuente de poder de alarma de incendios sin marcado PLFA, o con una placa fuera de la fila de la Tabla 12 para su voltaje.",
+        "Carga de notificación crecida más allá de los VA de placa de la fuente del panel sin añadir una fuente de expansión listada.",
+        "Los límites Clase 2 de la Tabla 11 aplicados a un circuito de alarma de incendios — tabla equivocada, límites equivocados."
+      ],
+      "page_quiz": [
+        {
+          "question": "La capacidad de placa de una fuente PLFA no puede exceder:",
+          "choices": [
+            "250 VA",
+            "100 VA",
+            "1000 VA",
+            "Sin límite, si lleva fusible"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Las Tablas 12(A) y 12(B) limitan la capacidad de placa a 100 VA en todo rango de voltaje, para fuentes de ca y de cc por igual."
+        },
+        {
+          "question": "Una fuente PLFA inherentemente limitada que opera sobre 30 V se limita en corriente a:",
+          "choices": [
+            "0.005 A",
+            "5.0 A",
+            "150/Vmax",
+            "100/Vmax"
+          ],
+          "answer_index": 2,
+          "explain_plain": "La columna de inherentemente limitada de la Tabla 12 lee 150/Vmax sobre 30 V. La cifra de 0.005 A es el límite Clase 2 de la Tabla 11 — otra tabla."
+        }
+      ],
+      "code_refs": [
+        "Table 12(A)",
+        "Table 12(B)",
+        "760.121"
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "rich": 1,
+      "rich_sources": [
+        {
+          "claim": "Tables 12(A) and 12(B) cap a PLFA source's nameplate rating at 100 VA in every voltage range; an inherently limited PLFA source over 30 V is limited to 150/Vmax; a not-inherently-limited source's VA max is 250 VA",
+          "source": "NEC Chapter 9 tables, Tables 12(A)/(B) reproduction consulted in the 2026-12-01 audit; table presence in the 2020 edition confirmed in the 2020 front matter",
+          "url": "https://www.lorisweb.com/CMGT235/DIS26/Chapter%209%20NEC%202017.pdf"
+        }
+      ],
+      "uncertain": []
+    },
+    {
       "article": "9",
       "chapter": 9,
       "figure_idea": "Un diagrama de flujo desde la lista de cargas de una casa, a través de los factores de demanda, hasta un tamaño de acometida, con una señal que apunta de vuelta al Capítulo 2 y a 220.82.",
@@ -3538,8 +3662,8 @@
       "id": "C9-ANNEXD",
       "next_id": "C9-ANNEXI",
       "on_the_job": "Trabaje un ejemplo de Sharma fresco desde la casa real, en el orden del anexo. Cargas generales primero, con el método opcional de 220.82(B): una casa de 2,000 sq ft toma 2,000 × 3 VA = 6,000 VA por área de piso, más dos circuitos de aparatos pequeños a 1,500 VA cada uno y el circuito de lavandería a 1,500 VA — 10,500 VA antes de la demanda. Los primeros 10 kVA cuentan al 100 por ciento y los 500 VA restantes al 40 por ciento, así que la demanda de cargas generales es 10,200 VA; la calefacción y el aire acondicionado se seleccionan después por separado bajo 220.82(C), solo la selección mayor. Guarde la aritmética con el estimado para que Mike pueda volver a correrla. Si su total y el patrón del anexo no coinciden, los datos están mal en alguna parte, no el patrón.",
-      "plain_explanation": "El Anexo D muestra los artículos de cálculo de carga trabajados de principio a fin en edificios de ejemplo: sume las cargas que los artículos nombran, aplique los factores de demanda que los artículos permiten y llegue a un tamaño de acometida o alimentador. El anexo de 2020 trabaja ocho familias de ejemplos:\n• D1 — una vivienda unifamiliar por el método estándar, con y sin aire acondicionado.\n• D2 — una vivienda unifamiliar por el método opcional de 220.82, incluyendo una versión con bomba de calor y calor de respaldo.\n• D3 — un edificio de tienda.\n• D4 y D5 — viviendas multifamiliares; D5 se sirve a 208Y/120 volts, trifásica.\n• D6 — demanda máxima para cargas de estufas según la Tabla 220.55.\n• D7 — conductores de acometida de vivienda dimensionados con 310.12.\n• D8 — conductores y protección de motores bajo el Artículo 430.\nEste libro enseña ese método y le dirige al trabajo real en el Capítulo 2 — en especial el cálculo opcional de vivienda de 220.82 — en vez de copiar un ejemplo del anexo. Un ejemplo de Sharma debe calcularse fresco desde la casa real, etiquetarse como ejemplo de Sharma y revisarse; un ejemplo del anexo es un patrón a seguir, no un número para tomar prestado para otro edificio.",
-      "prev_id": "C9-Table11",
+      "plain_explanation": "El Anexo D muestra los artículos de cálculo de carga trabajados de principio a fin en edificios de ejemplo: sume las cargas que los artículos nombran, aplique los factores de demanda que los artículos permiten y llegue a un tamaño de acometida o alimentador. El anexo de 2020 trabaja estas familias de ejemplos:\n• D1 — una vivienda unifamiliar por el método estándar, con y sin aire acondicionado.\n• D2 — una vivienda unifamiliar por el método opcional de 220.82, incluyendo una versión con bomba de calor y calor de respaldo.\n• D3 — un edificio de tienda.\n• D4 y D5 — viviendas multifamiliares; D5 se sirve a 208Y/120 volts, trifásica.\n• D6 — demanda máxima para cargas de estufas según la Tabla 220.55.\n• D7 — conductores de acometida de vivienda dimensionados con 310.12.\n• D8 — conductores y protección de motores bajo el Artículo 430.\n• El anexo continúa después de D8: D9 y D10 trabajan la ampacidad de alimentadores de elevadores para control de campo de generador y para variadores de velocidad ajustable, y D11 trabaja una casa móvil bajo el Artículo 550. Esos tres se nombran aquí, no se trabajan en esta página.\nEste libro enseña ese método y le dirige al trabajo real en el Capítulo 2 — en especial el cálculo opcional de vivienda de 220.82 — en vez de copiar un ejemplo del anexo. Un ejemplo de Sharma debe calcularse fresco desde la casa real, etiquetarse como ejemplo de Sharma y revisarse; un ejemplo del anexo es un patrón a seguir, no un número para tomar prestado para otro edificio.",
+      "prev_id": "C9-Table12",
       "related_ids": [
         "220.82",
         "C9-L-045",
@@ -3862,7 +3986,7 @@
       "id": "C9-ANNEXES-INFORMATIVE",
       "next_id": null,
       "on_the_job": "Cuando alguien le cita un anexo en un trabajo, haga la pregunta decisiva: ¿eso está en una sección obligatoria, o en un anexo o una nota? Ambos pueden ser buena práctica; solo uno puede exigirse tal como está escrito, y saber cuál es le evita discutir el punto equivocado con un inspector.\n\nEjemplo: un inspector del condado de Marion revisa un rough-in con el Anexo C abierto en su teléfono. El atajo es una buena verificación, pero una corrección tiene que citar la Tabla 1 y la Tabla 4 — el anexo no puede sostenerla solo.",
-      "plain_explanation": "Los anexos están detrás de los capítulos obligatorios como explicación, ejemplos y datos de referencia. Un anexo es solo informativo: a menos que una ordenanza de adopción lo adopte específicamente, su contenido no es un requisito que un inspector pueda citar como puede citar la sección numerada de un artículo. Ese es el mismo estado que las cifras de caída de voltaje del 3 y el 5 por ciento llevan como Notas Informativas.\n• Lo que un anexo sí puede hacer: explicar una regla, desarrollar un ejemplo o llevar datos de referencia que la cuadrilla puede usar.\n• Lo que no puede hacer: añadir un requisito, ni quitar uno.\nEste capítulo cubre los anexos que el trabajo de Sharma realmente toca: el C para verificaciones de llenado con conductores del mismo tamaño, el D para ejemplos de cálculo y el I para torque. El Anexo B tiene su propia página (C9-ANNEXB), escrita de la misma manera: qué es, cuándo se usa, y sin tablas de ampacidad reproducidas. La Tabla 5A y las Tablas 11(A)/(B) también tienen ahora sus propias páginas.\nSiguen fuera de este libro: la Tabla 10 (trenzado), la Tabla 12 (límites de fuentes de poder PLFA) y las letras de anexo no listadas como cubiertas — no se confirmaron contra el libro impreso de 2020, y este libro no inventa un anexo.\nLos anexos informativos de 2020 van de la A a la J: A normas de seguridad de productos, B cálculo de ampacidad, C tablas de llenado del mismo tamaño, D ejemplos, E tipos de construcción, F sistemas de poder de operaciones críticas, G SCADA, H administración y aplicación, I tablas de torque de UL 486A-B, y J normas ADA. No hay Anexo K en el libro de 2020.",
+      "plain_explanation": "Los anexos están detrás de los capítulos obligatorios como explicación, ejemplos y datos de referencia. Un anexo es solo informativo: a menos que una ordenanza de adopción lo adopte específicamente, su contenido no es un requisito que un inspector pueda citar como puede citar la sección numerada de un artículo. Ese es el mismo estado que las cifras de caída de voltaje del 3 y el 5 por ciento llevan como Notas Informativas.\n• Lo que un anexo sí puede hacer: explicar una regla, desarrollar un ejemplo o llevar datos de referencia que la cuadrilla puede usar.\n• Lo que no puede hacer: añadir un requisito, ni quitar uno.\nEste capítulo cubre los anexos que el trabajo de Sharma realmente toca: el C para verificaciones de llenado con conductores del mismo tamaño, el D para ejemplos de cálculo y el I para torque. El Anexo B tiene su propia página (C9-ANNEXB), escrita de la misma manera: qué es, cuándo se usa, y sin tablas de ampacidad reproducidas. La Tabla 5A, las Tablas 11(A)/(B) y las Tablas 12(A)/(B) también tienen ahora sus propias páginas.\nSiguen fuera de este libro: la Tabla 10 (trenzado) y las letras de anexo no listadas como cubiertas — no se confirmaron contra el libro impreso de 2020, y este libro no inventa un anexo.\nLos anexos informativos de 2020 van de la A a la J: A normas de seguridad de productos, B cálculo de ampacidad, C tablas de llenado del mismo tamaño, D ejemplos, E tipos de construcción, F sistemas de poder de operaciones críticas, G SCADA, H administración y aplicación, I tablas de torque de UL 486A-B, y J normas ADA. No hay Anexo K en el libro de 2020.",
       "prev_id": "C9-ANNEXI",
       "related_ids": [
         "C9-L-049",
@@ -4176,6 +4300,12 @@
       "children": [],
       "id": "C9-Table11",
       "title": "Tablas 11(A) y 11(B) — cuánta energía puede entregar una fuente Clase 2 o Clase 3"
+    },
+    {
+      "article": "9",
+      "children": [],
+      "id": "C9-Table12",
+      "title": "Tablas 12(A) y 12(B) — cuánta energía puede entregar una fuente PLFA de alarma de incendios"
     },
     {
       "article": "9",

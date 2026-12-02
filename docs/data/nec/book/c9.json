@@ -56,6 +56,12 @@
       ]
     },
     {
+      "ids": [
+        "C9-Table12"
+      ],
+      "term": "PLFA power source limits, Tables 12(A) and 12(B)"
+    },
+    {
       "term": "Compact conductors, dimensions and areas (Table 5A)",
       "ids": [
         "C9-Table5A",
@@ -755,12 +761,12 @@
       "chapter": 9,
       "figure_idea": "One row of the table highlighted, with arrows from trade size to inside diameter to the 40 percent column.",
       "flags": [
-        "Ch9-T4 EMT 1/2 in total area carried as 0.304 sq in; one secondary source showed 0.305. 40% value 0.122 sq in is consistent. Flagged in v1 README item 6 — not silently fixed."
+        "RESOLVED in the 2026-12-01 audit: Ch9-T4 EMT 1/2 in total area 0.304 sq in confirmed against the printed Chapter 9 table; the 0.305 shown by one secondary source was that source's error. v1 README item 6 closed."
       ],
       "florida_note": "",
       "id": "C9-Table4",
       "next_id": "C9-Table5",
-      "on_the_job": "Read the row for the exact raceway you are installing, then take the column that matches your conductor count from Table 1. Flag carried from v1: the 1/2 in EMT total area is carried as 0.304 sq in; one secondary source showed 0.305, but the 40 percent value of 0.122 sq in agrees across sources. Do not change 0.304 without re-checking the printed table.",
+      "on_the_job": "Read the row for the exact raceway you are installing, then take the column that matches your conductor count from Table 1. Audit-checked 2026-12-01 against the printed Chapter 9 table: the 1/2 in EMT total area is 0.304 sq in and its 40 percent value is 0.122 sq in — the 0.305 carried by one secondary source was that source's error.",
       "plain_explanation": "Table 4 gives, for each raceway type and trade size, the inside diameter, the total inside area, and the usable area at each Table 1 percentage. It is the denominator of every fill check: conductor areas from Table 5 are added up, then compared against the usable area this table allows.\n• Trade size is a name, not a measurement: 1/2 in EMT is actually 0.622 in inside and 0.304 sq in total, with 0.122 sq in usable at 40 percent.\n• Raceway type matters as much as trade size: 1/2 in PVC Schedule 40 is a little smaller inside (0.285 sq in total, 0.114 at 40 percent), so an EMT answer does not carry over to PVC.\n• PVC Schedule 80, the thick-wall PVC used where conduit is subject to physical damage, runs smaller inside than Schedule 40 at every size. Flexible metal conduit (FMC) is its own row too — close to EMT at the small sizes, but never the same row.\nA fill that passes in Schedule 40 or EMT can fail in Schedule 80, so when the raceway changes, rerun the division with the new row.",
       "prev_id": "C9-Table2",
       "related_ids": [
@@ -1104,9 +1110,7 @@
         "Chapter 9, Table 1",
         "Chapter 9, Table 5"
       ],
-      "uncertain": [
-        "1/2 in EMT total area is carried as 0.304 sq in; one secondary source showed 0.305. The 40% value (0.122 sq in) agrees across sources — do not change 0.304 without re-checking the printed table."
-      ],
+      "uncertain": [],
       "rich_sources": [],
       "rich": 1
     },
@@ -3241,6 +3245,18 @@
               "0.12"
             ],
             [
+              "2/0 AWG",
+              "0.043",
+              "0.054",
+              "0.10"
+            ],
+            [
+              "3/0 AWG",
+              "0.042",
+              "0.052",
+              "0.077"
+            ],
+            [
               "4/0 AWG",
               "0.041",
               "0.051",
@@ -3297,11 +3313,19 @@
               "0.13"
             ],
             [
+              "2/0 AWG",
+              "0.11"
+            ],
+            [
+              "3/0 AWG",
+              "0.088"
+            ],
+            [
               "4/0 AWG",
-              "—"
+              "0.074"
             ]
           ],
-          "note": "The 4/0 effective Z is not carried on this page — read it in the printed Table 9."
+          "note": "Copper conductors in PVC conduit, 14 AWG through 4/0. Aluminum conductors and steel conduit read in the printed Table 9."
         }
       ],
       "figures": [
@@ -3393,7 +3417,7 @@
       "sharma_rule_ids": [],
       "verified": true,
       "prev_id": "C9-Table9",
-      "next_id": "C9-ANNEXD",
+      "next_id": "C9-Table12",
       "why_it_exists": "Class 2 wiring gets freedoms no power circuit gets — lighter wiring methods and relaxed separation — because the source cannot deliver enough energy to start a fire or give a dangerous shock. That bargain only holds if the source truly stays inside the table. A supply that can push past its row is a power circuit wearing a Class 2 label, wired with Class 2 freedoms it never earned.",
       "exam_trap": "The trap is believing the words on the jacket. 'Class 2' is a conclusion the tables reach about a source, not a description of the cable or the transformer frame. The exam version: a source that is not inherently limited is still not a Class 2 source until it is paired with overcurrent protection sized from the table — the protection is part of the source.",
       "tables": [
@@ -3531,6 +3555,106 @@
       "rich": 1
     },
     {
+      "id": "C9-Table12",
+      "chapter": 9,
+      "article": "9",
+      "section": "Tables 12(A) and 12(B)",
+      "title": "Tables 12(A) and 12(B) — how much power a PLFA fire alarm source may deliver",
+      "plain_explanation": "Tables 12(A) and 12(B) are the numbers behind the words 'power-limited' for fire alarm circuits. They cap what a PLFA power source may deliver — maximum circuit voltage, maximum current, and maximum volt-amperes — with one table for ac sources and one for dc sources. Each table splits sources two ways: inherently limited sources, whose construction keeps them inside the limits under any load or fault, and sources that are not inherently limited and therefore rely on overcurrent protection sized from the table. Article 760 sends you here: the power supply inside a fire alarm control unit is a listed PLFA source, durably marked as one, and its nameplate is checked against these tables, not taken on faith.\n• The nameplate ceiling every PLFA source lives under: 100 VA maximum.\n• An inherently limited PLFA source running over 30 V is held to 150 divided by the maximum voltage, in amperes — a different and larger allowance than the Class 2 figure in Table 11. Do not swap the two tables.\n• At 20 V a PLFA nameplate may show up to 5.0 A; the current ceiling falls as the voltage rises.",
+      "on_the_job": "The auxiliary power output on a fire alarm panel is a PLFA source with a nameplate VA. When the notification appliances on a job outgrow that nameplate, the fix is a listed expansion power supply — another PLFA source with its own nameplate — not a larger fuse and not a bigger unlisted supply. Read the nameplate before you land the conductors: at 100 VA or less the supply can sit inside these tables; past its row, the circuit is no longer the power-limited circuit its wiring methods were chosen for.",
+      "sharma_note": "",
+      "florida_note": "",
+      "figure_idea": "Table skeleton: ac and dc tables, inherently limited vs overcurrent-protected columns.",
+      "related_ids": [
+        "C7-760.121",
+        "C9-Table11",
+        "C9-ART-9"
+      ],
+      "sharma_rule_ids": [],
+      "verified": false,
+      "prev_id": "C9-Table11",
+      "next_id": "C9-ANNEXD",
+      "why_it_exists": "PLFA wiring gets freedoms power wiring does not, because the source cannot deliver enough energy to ignite what it touches or to sustain a dangerous fault. That bargain only holds while the source stays inside its table row. A supply that can push past the row is a power circuit wearing a fire alarm label, wired with PLFA freedoms it never earned.",
+      "exam_trap": "The trap is swapping tables: the 0.005 A over-30-volt figure belongs to Class 2 sources in Table 11. A PLFA source's inherently limited current over 30 V is 150/Vmax from Table 12 — same chapter, different circuit, different number. The second trap mirrors Table 11: a source that is not inherently limited is only a PLFA source when paired with overcurrent protection sized from the table — the protection is part of the source.",
+      "tables": [
+        {
+          "caption": "The checks that decide a PLFA source",
+          "headers": [
+            "Check",
+            "PLFA source"
+          ],
+          "rows": [
+            [
+              "Nameplate rating, max",
+              "100 VA"
+            ],
+            [
+              "Inherently limited",
+              "By construction"
+            ],
+            [
+              "Not inherently limited",
+              "Source + OCP"
+            ],
+            [
+              "Current over 30 V, inherently limited",
+              "150/Vmax"
+            ],
+            [
+              "VA max, not inherently limited",
+              "250 VA"
+            ]
+          ],
+          "note": "Values shown for ac sources, Table 12(A); dc sources read Table 12(B). OCP = overcurrent protection sized from the table."
+        }
+      ],
+      "figures": [],
+      "inspection_fails": [
+        "A fire alarm power supply with no PLFA marking, or a nameplate past the Table 12 row for its voltage.",
+        "Notification load grown past the panel supply's nameplate VA with no listed expansion supply added.",
+        "Table 11's Class 2 limits applied to a fire alarm circuit — wrong table, wrong limits."
+      ],
+      "page_quiz": [
+        {
+          "question": "A PLFA power source's nameplate rating may not exceed:",
+          "choices": [
+            "250 VA",
+            "100 VA",
+            "1000 VA",
+            "No limit, if it is fused"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Tables 12(A) and 12(B) cap the nameplate rating at 100 VA in every voltage range, for ac and dc sources alike."
+        },
+        {
+          "question": "An inherently limited PLFA source operating over 30 V is current-limited to:",
+          "choices": [
+            "0.005 A",
+            "5.0 A",
+            "150/Vmax",
+            "100/Vmax"
+          ],
+          "answer_index": 2,
+          "explain_plain": "Table 12's inherently limited column reads 150/Vmax over 30 V. The 0.005 A figure is Table 11's Class 2 limit — a different table."
+        }
+      ],
+      "code_refs": [
+        "Table 12(A)",
+        "Table 12(B)",
+        "760.121"
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "rich": 1,
+      "rich_sources": [
+        {
+          "claim": "Tables 12(A) and 12(B) cap a PLFA source's nameplate rating at 100 VA in every voltage range; an inherently limited PLFA source over 30 V is limited to 150/Vmax; a not-inherently-limited source's VA max is 250 VA",
+          "source": "NEC Chapter 9 tables, Tables 12(A)/(B) reproduction consulted in the 2026-12-01 audit; table presence in the 2020 edition confirmed in the 2020 front matter",
+          "url": "https://www.lorisweb.com/CMGT235/DIS26/Chapter%209%20NEC%202017.pdf"
+        }
+      ],
+      "uncertain": []
+    },
+    {
       "article": "9",
       "chapter": 9,
       "figure_idea": "A flowchart from a house's load list through demand factors to a service size, with a signpost pointing back to Chapter 2 and 220.82.",
@@ -3538,8 +3662,8 @@
       "id": "C9-ANNEXD",
       "next_id": "C9-ANNEXI",
       "on_the_job": "Work a Sharma example fresh from the actual house, in the annex's order. General loads first, on the optional method of 220.82(B): a 2,000 sq ft house takes 2,000 × 3 VA = 6,000 VA for floor area, plus two small-appliance circuits at 1,500 VA each and the laundry circuit at 1,500 VA — 10,500 VA before demand. The first 10 kVA counts at 100 percent and the remaining 500 VA at 40 percent, so the general-load demand is 10,200 VA; heating and cooling are then selected separately under 220.82(C), largest selection only. Keep the arithmetic with the estimate so Mike can re-run it. If your total and the annex pattern disagree, the inputs are wrong somewhere, not the pattern.",
-      "plain_explanation": "Annex D shows the load-calculation articles worked end to end on example buildings: add the loads the articles name, apply the demand factors the articles allow, and arrive at a service or feeder size. The 2020 annex works eight example families:\n• D1 — a one-family dwelling by the standard method, with and without air conditioning.\n• D2 — a one-family dwelling by the optional method of 220.82, including a heat-pump version with backup heat.\n• D3 — a store building.\n• D4 and D5 — multifamily dwellings; D5 is served at 208Y/120 volts, three-phase.\n• D6 — maximum demand for range loads from Table 220.55.\n• D7 — dwelling service conductors sized with 310.12.\n• D8 — motor conductors and protection under Article 430.\nThis book teaches that method and points you to the real work in Chapter 2 — especially the optional dwelling calculation of 220.82 — rather than copying an annex example. A Sharma example must be computed fresh from the actual house, labeled as a Sharma example, and checked; an annex example is a pattern to follow, not a number to borrow for a different building.",
-      "prev_id": "C9-Table11",
+      "plain_explanation": "Annex D shows the load-calculation articles worked end to end on example buildings: add the loads the articles name, apply the demand factors the articles allow, and arrive at a service or feeder size. The 2020 annex works these example families:\n• D1 — a one-family dwelling by the standard method, with and without air conditioning.\n• D2 — a one-family dwelling by the optional method of 220.82, including a heat-pump version with backup heat.\n• D3 — a store building.\n• D4 and D5 — multifamily dwellings; D5 is served at 208Y/120 volts, three-phase.\n• D6 — maximum demand for range loads from Table 220.55.\n• D7 — dwelling service conductors sized with 310.12.\n• D8 — motor conductors and protection under Article 430.\n• The annex continues past D8: D9 and D10 work feeder ampacity for elevator generator field control and for adjustable-speed drives, and D11 works a mobile home under Article 550. Those three are named here, not worked on this page.\nThis book teaches that method and points you to the real work in Chapter 2 — especially the optional dwelling calculation of 220.82 — rather than copying an annex example. A Sharma example must be computed fresh from the actual house, labeled as a Sharma example, and checked; an annex example is a pattern to follow, not a number to borrow for a different building.",
+      "prev_id": "C9-Table12",
       "related_ids": [
         "220.82",
         "C9-L-045",
@@ -3862,7 +3986,7 @@
       "id": "C9-ANNEXES-INFORMATIVE",
       "next_id": null,
       "on_the_job": "When someone quotes an annex at you on a job, ask the deciding question: is that in a mandatory section, or in an annex or a note? Both can be good practice; only one can be enforced as written, and knowing which keeps you from arguing the wrong point with an inspector.\n\nExample: a Marion County inspector walks a rough-in with Annex C open on his phone. The shortcut is a fine check, but a correction has to cite Table 1 and Table 4 — the annex cannot carry it.",
-      "plain_explanation": "The annexes sit behind the mandatory chapters as explanation, examples, and reference data. An annex is informative only: unless an adopting ordinance specifically adopts it, its content is not a requirement an inspector can cite the way a numbered article section can be cited. That is the same status the 3 percent and 5 percent voltage-drop figures carry as Informational Notes.\n• What an annex can do: explain a rule, work an example, or carry reference data a crew can use.\n• What it cannot do: add a requirement, or take one away.\nThis chapter covers the annexes Sharma work actually touches: C for same-size fill checks, D for calculation examples, and I for torque. Annex B has its own page (C9-ANNEXB), scoped the same way — what it is, when it is used, and no reproduced ampacity tables. Table 5A and Tables 11(A)/(B) now have their own pages too.\nStill held back: Table 10 (stranding), Table 12 (PLFA power source limits), and the annex letters not listed as covered — not confirmed against the printed 2020 book, and this book does not invent an annex.\nThe 2020 informative annexes run A through J: A product safety standards, B ampacity calculation, C same-size fill tables, D examples, E types of construction, F critical operations power systems, G SCADA, H administration and enforcement, I torque tables from UL 486A-B, and J ADA standards. There is no Annex K in the 2020 book.",
+      "plain_explanation": "The annexes sit behind the mandatory chapters as explanation, examples, and reference data. An annex is informative only: unless an adopting ordinance specifically adopts it, its content is not a requirement an inspector can cite the way a numbered article section can be cited. That is the same status the 3 percent and 5 percent voltage-drop figures carry as Informational Notes.\n• What an annex can do: explain a rule, work an example, or carry reference data a crew can use.\n• What it cannot do: add a requirement, or take one away.\nThis chapter covers the annexes Sharma work actually touches: C for same-size fill checks, D for calculation examples, and I for torque. Annex B has its own page (C9-ANNEXB), scoped the same way — what it is, when it is used, and no reproduced ampacity tables. Table 5A, Tables 11(A)/(B), and Tables 12(A)/(B) now have their own pages too.\nStill held back: Table 10 (stranding) and the annex letters not listed as covered — not confirmed against the printed 2020 book, and this book does not invent an annex.\nThe 2020 informative annexes run A through J: A product safety standards, B ampacity calculation, C same-size fill tables, D examples, E types of construction, F critical operations power systems, G SCADA, H administration and enforcement, I torque tables from UL 486A-B, and J ADA standards. There is no Annex K in the 2020 book.",
       "prev_id": "C9-ANNEXI",
       "related_ids": [
         "C9-L-049",
@@ -4176,6 +4300,12 @@
       "children": [],
       "id": "C9-Table11",
       "title": "Tables 11(A) and 11(B) — how much power a Class 2 or Class 3 source may deliver"
+    },
+    {
+      "article": "9",
+      "children": [],
+      "id": "C9-Table12",
+      "title": "Tables 12(A) and 12(B) — how much power a PLFA fire alarm source may deliver"
     },
     {
       "article": "9",
