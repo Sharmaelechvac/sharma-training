@@ -5250,7 +5250,7 @@
       "article": "410",
       "section": "410.10(D)",
       "title": "Luminaires in the bathtub and shower zone",
-      "plain_explanation": "Section 410.10(D) controls luminaires inside the bathtub and shower zone — the space measured 3 ft horizontally and 8 ft vertically from the top of the tub rim or the shower threshold.\n• Inside the zone, a luminaire must be listed for damp locations, and for wet locations where it is subject to shower spray.\n• Some types are not permitted in the zone at all, including hanging luminaires, pendants, and ceiling-suspended fans.\n• A luminaire outside the zone is not governed by this subsection, even if it is in the same bathroom.",
+      "plain_explanation": "Section 410.10(D) controls luminaires inside the bathtub and shower zone — the space measured 3 ft horizontally and 8 ft vertically from the top of the tub rim or the shower threshold.\n• Inside the zone, a luminaire must be listed for damp locations, and for wet locations where it is subject to shower spray.\n• Some types are not permitted in the zone at all: no part of a cord-connected luminaire, a chain-, cable-, or cord-suspended luminaire, lighting track, a pendant, or a ceiling-suspended (paddle) fan may sit inside the zone.\n• A luminaire outside the zone is not governed by this subsection, even if it is in the same bathroom.",
       "on_the_job": "Mark the zone on the plan at rough-in and check every bath fixture against it, including the shower light and any fan/light combo. Confirm the damp or wet marking on the fixture label matches where it actually sits, and keep the label information in the job file. Watch the fan/light combo centered over a tub-shower: the fan makes the fixture a ceiling-suspended fan — a type the zone prohibits — even when its light half is wet-listed. The whole fixture has to be a type the zone allows, in the listing the location requires.",
       "sharma_note": "Sharma note: the architect's specified shower light is the fixture of record — install the listed wet-location model specified, not a damp-only substitute from stock.",
       "figure_idea": "",
@@ -5380,7 +5380,7 @@
       "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-410.10(D)",
-      "next_id": "C4-410.116",
+      "next_id": "C4-410.68",
       "why_it_exists": "A closet is a box full of fuel: clothes, blankets, and boxes stacked toward the ceiling. A hot or bare lamp touching fabric, or a broken lamp dropping hot parts onto clothes, starts a fire behind a closed door where nobody sees it. The clearances keep the heat off the stored material, and the enclosed-source rule keeps lamp parts off it too.",
       "exam_trap": "The trap answer measures the 12 inches from the wall. Clearances run from the nearest point of the closet storage space — the paper volume in 410.2 — whether or not clothes are hanging there yet. Second trap pick: a pendant is fine if its lamp is enclosed. It is not; pendants are prohibited outright.",
       "inspection_fails": [
@@ -5514,6 +5514,94 @@
       "rich": 1
     },
     {
+      "id": "C4-410.68",
+      "chapter": 4,
+      "article": "410",
+      "section": "410.68",
+      "title": "Conductors within 3 in. of a ballast or driver (410.68)",
+      "plain_explanation": "Section 410.68 protects branch-circuit and feeder wiring from ballast heat. Conductors that run within 3 in. of a ballast, LED driver, power supply, or transformer inside a luminaire or an electrical discharge sign are permitted only if they are one of the conductor types the section names — RHH, THHN, THW, THW-2, THWN, THWN-2, XHH, XHHW, or XHHW-2 — or are marked as suitable for a temperature of not less than 90°C.\n• The 3 in. is measured from the heat source, not from the fixture housing: a whip that drapes across the driver is inside the rule even if the fixture is large.\n• Ordinary THHN branch wiring is on the list, which is why a THHN whip into a fixture passes; the conductors inside NM cable are not one of the named types, so NM does not enter the 3-inch zone — it lands in a junction box outside the fixture instead.\n• Factory wiring inside a listed luminaire is the manufacturer's listing, not this section; 410.68 governs the field-installed feeder and branch-circuit conductors.",
+      "on_the_job": "On an LED retrofit, check the whip before the fixture goes up: THHN conductors in flex from the ceiling box to the driver compartment are fine — THHN is a named type. The fail to hunt for is the old NM tail someone draped over the original ballast and left in place during the retrofit; it sits inside 3 in. of the new driver and its insulation is not rated for that spot. Re-land it in a box outside the fixture and whip in with THHN.",
+      "sharma_note": "",
+      "figure_idea": "Troffer cross-section with a 3-inch halo around the driver: THHN whip routed clear, NM tail stopped at a box outside the fixture.",
+      "related_ids": [
+        "C4-410.116",
+        "C4-410.130(G)"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "sharma_rule_ids": [],
+      "prev_id": "C4-410.16",
+      "next_id": "C4-410.116",
+      "rich": 1,
+      "why_it_exists": "A ballast or driver runs hot for the life of the fixture, and insulation ages by heat: years of cooking at a temperature the insulation was never rated for leaves it brittle and cracked, inside a metal fixture, on a circuit nobody opens until something fails. The 3-inch rule keeps wiring that was never built for that heat out of the hot zone, or forces the wiring that enters it to be rated for it.",
+      "inspection_fails": [
+        "NM cable landed inside a luminaire within 3 in. of the ballast or LED driver (410.68).",
+        "Branch-circuit conductors draped across a replacement driver during an LED retrofit.",
+        "Conductors inside the 3-inch zone that are none of the types named in 410.68 and carry no 90°C marking."
+      ],
+      "exam_trap": "The trap pick is that THHN fails the rule because \"the fixture is hot.\" THHN is one of the types 410.68 names — it passes. The fail is the conductor that is not on the list and not marked for 90°C, classically the NM tail landed inside the fixture.",
+      "tables": [
+        {
+          "caption": "410.68 — wiring inside the 3-inch zone",
+          "headers": [
+            "Conductor",
+            "Within 3 in. of ballast/driver?"
+          ],
+          "rows": [
+            [
+              "THHN, THW-2, THWN-2",
+              "Permitted — named types"
+            ],
+            [
+              "RHH, XHH, XHHW, XHHW-2",
+              "Permitted — named types"
+            ],
+            [
+              "Marked suitable for 90°C or more",
+              "Permitted"
+            ],
+            [
+              "NM cable conductors",
+              "Not permitted — land in a box outside the fixture"
+            ]
+          ]
+        }
+      ],
+      "figures": [],
+      "page_quiz": [
+        {
+          "question": "Branch-circuit conductors run within 3 in. of an LED driver must be…",
+          "choices": [
+            "Any building wire",
+            "One of the types named in 410.68, or marked for at least 90°C",
+            "Fused at the fixture",
+            "In metal raceway only"
+          ],
+          "answer_index": 1,
+          "explain_plain": "410.68 names RHH, THHN, THW, THW-2, THWN, THWN-2, XHH, XHHW, XHHW-2 — or a conductor marked suitable for 90°C or more.",
+          "nec_ref": "410.68"
+        },
+        {
+          "question": "An NM cable tail lands inside a troffer, 2 in. from the driver. Compliant?",
+          "choices": [
+            "Yes — NM is 90°C rated",
+            "Yes, if taped",
+            "No — NM conductors are not a type named in 410.68",
+            "Only in dwellings"
+          ],
+          "answer_index": 2,
+          "explain_plain": "The conductors inside NM cable are not among the types 410.68 names; land the NM in a box outside the fixture and whip in with a named type such as THHN.",
+          "nec_ref": "410.68"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "410.68"
+      ],
+      "uncertain": [],
+      "rich_sources": []
+    },
+    {
       "id": "C4-410.116",
       "chapter": 4,
       "article": "410",
@@ -5530,8 +5618,8 @@
       "florida_note": "",
       "verified": true,
       "sharma_rule_ids": [],
-      "prev_id": "C4-410.16",
-      "next_id": "C4-ART-411",
+      "prev_id": "C4-410.68",
+      "next_id": "C4-410.130(G)",
       "why_it_exists": "A recessed can is a heat source sealed inside a wood-framed ceiling. Insulation that belongs everywhere else in a Florida attic traps that heat against framing and wiring. The clearances keep an air path around a non-IC fixture, and thermal protection is the backstop that kills the light before the heat does damage. An IC rating moves the protection into the fixture itself, so the ceiling can be insulated tight without cooking the can.",
       "exam_trap": "The trap: \"All modern LED cans are IC rated, so insulation can touch any of them.\" The IC rating belongs to the specific fixture and is printed on its label — plenty of cans are non-IC. The reverse trap cuts the other way: a non-IC fixture is not banned from an insulated ceiling. It just has to keep its clearances.",
       "inspection_fails": [
@@ -5652,12 +5740,112 @@
       "rich": 1
     },
     {
+      "id": "C4-410.130(G)",
+      "chapter": 4,
+      "article": "410",
+      "section": "410.130(G)",
+      "title": "Ballast disconnect — fluorescent luminaires (410.130(G))",
+      "plain_explanation": "Section 410.130(G) requires a disconnecting means for fluorescent luminaires in indoor locations other than dwellings and associated accessory structures, where the luminaire uses double-ended lamps (tubes) and contains a ballast that can be serviced in place.\n• The disconnect opens all conductors supplying the ballast, including the grounded conductor, so a ballast swap is done on a dead fixture.\n• It is located with the luminaire: an internal disconnect inside the fixture, or an external one on or within sight of the luminaire, so the person changing the ballast controls it. The orange two-piece plug sold for this job (Ideal PowerPlug and similar) is the common form.\n• Double-ended lamps only: the rule targets tube fixtures whose ballasts are serviced in place — the classic commercial troffer and strip light.\n• Exception in daily use: a cord-and-plug-connected luminaire with an accessible plug does not need the separate disconnect — the plug is the disconnect.",
+      "on_the_job": "Ballast swap in an occupied office: the troffer's PowerPlug-style disconnect is pulled apart, the fixture goes dead at the ballast, and the swap happens without killing the whole row of lights or working the ballast hot. On a Sharma service call, if a covered fixture has no disconnect, the ballast change is the moment to add one — the plug kit goes in with the new ballast, and the next service starts dead by design.",
+      "sharma_note": "",
+      "figure_idea": "Troffer with the orange disconnect plug pulled apart beside the ballast, all ballast leads shown open.",
+      "related_ids": [
+        "C4-410.68",
+        "C4-410.116"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "sharma_rule_ids": [],
+      "prev_id": "C4-410.116",
+      "next_id": "C4-ART-411",
+      "rich": 1,
+      "why_it_exists": "Ballasts were changed for decades by opening one wire nut at a time on a live fixture, often on a 277 V lighting circuit, on a ladder, with the rest of the row still lit. The disconnect gives the servicer a local, positive way to kill every conductor at the ballast — including the neutral, which on a multiwire circuit can still bite — before a hand goes inside the fixture.",
+      "inspection_fails": [
+        "Fluorescent tube luminaire in a commercial space with an in-place-serviceable ballast and no disconnecting means (410.130(G)).",
+        "Disconnect that opens only the ungrounded conductor, leaving the grounded conductor connected to the ballast.",
+        "Ballast replaced on a covered luminaire without adding the required disconnect."
+      ],
+      "exam_trap": "The trap is scope: 410.130(G) does not apply in dwellings, and it does not apply to every light — it targets indoor fluorescent luminaires with double-ended lamps and ballasts that can be serviced in place. A cord-and-plug luminaire with an accessible plug is excepted; the plug is the disconnect.",
+      "tables": [
+        {
+          "caption": "410.130(G) at a glance",
+          "headers": [
+            "Item",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Where",
+              "Indoors, other than dwellings and accessory structures"
+            ],
+            [
+              "Which fixtures",
+              "Fluorescent, double-ended lamps, ballast serviceable in place"
+            ],
+            [
+              "What it opens",
+              "All conductors to the ballast, grounded conductor included"
+            ],
+            [
+              "Common form",
+              "Plug-style disconnect (e.g., PowerPlug) inside the fixture"
+            ],
+            [
+              "Exception",
+              "Cord-and-plug luminaire with an accessible plug"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c4/C4-410.130G-photo-powerplug.jpg",
+          "alt": "An orange Ideal PowerPlug Model 102 luminaire disconnect, the two-piece plug used as the ballast disconnect in fluorescent fixtures.",
+          "caption": "The ballast disconnect in its common form: the two-piece plug opens every conductor at the ballast for a dead-fixture ballast swap, per 410.130(G). Photo: Ideal Industries via RS Components.",
+          "w": 1000,
+          "h": 1000
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "410.130(G) requires a disconnecting means for which luminaires?",
+          "choices": [
+            "Every luminaire in a dwelling",
+            "Indoor fluorescent luminaires with double-ended lamps and in-place-serviceable ballasts, outside dwellings",
+            "All LED luminaires",
+            "Only emergency luminaires"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Scope is indoor locations other than dwellings, fluorescent tube fixtures whose ballasts can be serviced in place.",
+          "nec_ref": "410.130(G)"
+        },
+        {
+          "question": "The ballast disconnect must open…",
+          "choices": [
+            "Only the hot conductor",
+            "Only the neutral",
+            "All conductors supplying the ballast, including the grounded conductor",
+            "The branch circuit at the panel"
+          ],
+          "answer_index": 2,
+          "explain_plain": "410.130(G) requires the disconnect to open all conductors of the ballast circuit, grounded conductor included.",
+          "nec_ref": "410.130(G)"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "410.130(G)"
+      ],
+      "uncertain": [],
+      "rich_sources": []
+    },
+    {
       "id": "C4-ART-411",
       "chapter": 4,
       "article": "411",
       "section": "411",
       "title": "Lighting systems operating at 30 volts or less — article intro",
-      "plain_explanation": "Article 411 covers lighting systems operating at 30 volts AC or 60 volts DC or less — and only 15 volts AC or 30 volts DC where contact with water is likely. It covers the listed system as a package: the power supply, the fixtures, and the secondary wiring between them.\n• Listed system: the system is installed as a listed assembly — a complete listed system, or one assembled from listed parts (411.4). Loose parts gathered in the field do not make an Article 411 system.\n• Power supply: the listed power source limits the secondary circuit — the article caps secondary output at 25 amperes.\n• Secondary wiring: the conductors on the load side of the power supply follow Article 411's own rules, not ordinary branch-circuit wiring rules.\n• Locations: bare-conductor systems are not concealed and do not run through walls, floors or ceilings unless the specific listed system permits it, and the secondary wiring stays out of the pool zone — not within 10 ft of pools, spas, fountains or similar locations unless Article 680 permits it (411.5).\nSharma meets this article mainly in landscape-style and specialty accent lighting inside a project.",
+      "plain_explanation": "Article 411 covers lighting systems operating at 30 volts AC or 60 volts DC or less — and only 15 volts AC or 30 volts DC where contact with water is likely. It covers the listed system as a package: the power supply, the fixtures, and the secondary wiring between them.\n• Listed system: the system is installed as a listed assembly — a complete listed system, or one assembled from listed parts (411.4). Loose parts gathered in the field do not make an Article 411 system.\n• Power supply: the listed power source limits the secondary circuit — 411.3 caps each power-supply output circuit at 25 amperes under any load condition.\n• Secondary wiring: the conductors on the load side of the power supply follow Article 411's own rules, not ordinary branch-circuit wiring rules.\n• Locations: bare-conductor systems are not concealed and do not run through walls, floors or ceilings unless the specific listed system permits it, and the secondary wiring stays out of the pool zone — not within 10 ft of pools, spas, fountains or similar locations unless Article 680 permits it (411.5).\n• Supply: the system is fed from a branch circuit rated not over 20 amperes (Article 411).\n• Secondary grounding: the secondary circuit is not grounded — the power supply isolates it from the primary (411.6).\nSharma meets this article mainly in landscape-style and specialty accent lighting inside a project.",
       "on_the_job": "A Lake Nona lanai job: the owner wants 24 V DC LED accent lighting around a covered patio that sits near the pool. Spec the listed system — the manufacturer's listed driver, cable and fixtures as one family. The driver is rated 100 W at 24 V DC; the tape and puck runs total 72 W, inside the rating. Route the secondary so the nearest fixture stays 12 ft from the pool water — outside the 10 ft limit in 411.5 — and keep the driver accessible in the garage, not buried in the soffit.",
       "sharma_note": "",
       "figure_idea": "",
@@ -5665,7 +5853,7 @@
       "florida_note": "",
       "verified": true,
       "sharma_rule_ids": [],
-      "prev_id": "C4-410.116",
+      "prev_id": "C4-410.130(G)",
       "next_id": "C4-411.4",
       "why_it_exists": "Thirty volts sounds harmless, so these systems get treated like doorbell wire. But a secondary that can deliver up to 25 amperes will heat a bad splice or an undersized conductor until something chars. The listing is the protection: the power supply, cable and fixtures were tested together, with the supply limiting what a fault can draw. Field-assembled parts have no tested limit.",
       "inspection_fails": [
@@ -5703,12 +5891,22 @@
             [
               "Secondary output",
               "25 A max",
-              "Article 411"
+              "411.3"
             ],
             [
               "Pool locations",
               "Keep 10 ft away unless Art. 680 permits",
               "411.5"
+            ],
+            [
+              "Supply branch circuit",
+              "20 A max",
+              "Article 411"
+            ],
+            [
+              "Secondary circuit",
+              "Not grounded — isolating supply",
+              "411.6"
             ]
           ]
         }
@@ -5790,12 +5988,12 @@
       ],
       "code_refs": [
         "411.1",
+        "411.3",
         "411.4",
-        "411.5"
+        "411.5",
+        "411.6"
       ],
-      "uncertain": [
-        "The 25 A secondary cap is stated at article level, as the book's verified 411.4/411.5 page states it; the exact subsection in a printed 2020 book was not confirmed."
-      ],
+      "uncertain": [],
       "rich_sources": [],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "rich": 1
@@ -5806,7 +6004,7 @@
       "article": "411",
       "section": "411.4",
       "title": "Low-voltage lighting systems — where they may and may not go (Article 411)",
-      "plain_explanation": "Article 411 covers lighting systems operating at not more than 30 volts AC or 60 volts DC (411.1) — the listed low-voltage systems behind a lot of LED tape, under-cabinet, and accent work. Section 411.4 itself is the listing rule:\n• The system must be listed as a complete system, or assembled from listed parts. A loose power supply and a roll of tape bought online is not an Article 411 system.\n• The power source limits the secondary circuit: the article caps secondary output at 25 amperes.\n• Where contact with water is likely, the limits drop to 15 volts AC or 30 volts DC (411.1).\nThe location limits live in 411.5:\n• Bare-conductor systems are not concealed and do not run through walls, floors, or ceilings unless the specific listed system permits it.\n• Secondary wiring is not concealed or extended through a building wall, floor, or ceiling unless it is wired with a Chapter 3 method, or with Class 2 wiring where the power supply is Class 2.\n• The system stays at least 10 ft from pools, spas, fountains, and similar locations unless Article 680 permits it.",
+      "plain_explanation": "Article 411 covers lighting systems operating at not more than 30 volts AC or 60 volts DC (411.1) — the listed low-voltage systems behind a lot of LED tape, under-cabinet, and accent work. Section 411.4 itself is the listing rule:\n• The system must be listed as a complete system, or assembled from listed parts. A loose power supply and a roll of tape bought online is not an Article 411 system.\n• The power source limits the secondary circuit: 411.3 caps each power-supply output circuit at 25 amperes under any load condition.\n• Where contact with water is likely, the limits drop to 15 volts AC or 30 volts DC (411.1).\nThe location limits live in 411.5:\n• Bare-conductor systems are not concealed and do not run through walls, floors, or ceilings unless the specific listed system permits it.\n• Secondary wiring is not concealed or extended through a building wall, floor, or ceiling unless it is wired with a Chapter 3 method, or with Class 2 wiring where the power supply is Class 2.\n• The system stays at least 10 ft from pools, spas, fountains, and similar locations unless Article 680 permits it.\n• The secondary circuit is not grounded — the listed power supply isolates the low-voltage side (411.6).",
       "on_the_job": "Spec the listed system — power supply, cable, and fixtures from one listed family — and keep the driver accessible. Inspectors ask whose system it is; 'the homeowner bought it online' is not an answer. On the Lake Nona lanai job the pattern held: a listed 24 V DC driver rated 100 W feeding tape and puck runs totaling 72 W, inside the rating with room to spare, and the secondary routed so the nearest fixture stays 12 ft from the pool water — outside the 10 ft limit in 411.5. The driver went in an accessible spot, not buried behind the tile.",
       "sharma_note": "",
       "figure_idea": "System diagram: listed power unit to secondary cable to fixtures, with the 30 V and 25 A limits marked on the secondary side.",
@@ -5851,7 +6049,7 @@
             [
               "Secondary output",
               "25 A max",
-              "Art. 411"
+              "411.3"
             ],
             [
               "Pool, spa, fountain clearance",
@@ -5944,13 +6142,12 @@
       ],
       "code_refs": [
         "411.1",
+        "411.3",
         "411.4",
         "411.5",
         "Article 680"
       ],
-      "uncertain": [
-        "The 25 A secondary cap is stated at article level on this page and on the article page; the exact printed-2020 subsection carrying the cap was not confirmed. Check in print before citing a narrower paragraph."
-      ],
+      "uncertain": [],
       "rich_sources": [],
       "rich": 1
     },
@@ -6598,7 +6795,7 @@
       "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-422.11",
-      "next_id": "C4-422.16(B)(4)",
+      "next_id": "C4-422.16(B)(1)",
       "why_it_exists": "A storage heater does not sip power. After showers or a full tank draw, the elements run flat-out for a long stretch to recover the tank, exactly like a continuous load. A circuit sized at exactly the nameplate amps would run its breaker and terminations at the edge for hours. The 125 percent factor is the continuous-load margin that keeps the circuit cool over those long runs.",
       "exam_trap": "The trap is sizing to the nameplate alone: 4,500 W ÷ 240 V = 18.75 A, so a 20 A breaker on 12 AWG. Wrong — 422.13 treats the heater as a continuous load, so the circuit minimum is 18.75 × 1.25 = 23.4 A, and the job lands on a 30 A breaker with 10 AWG copper.",
       "inspection_fails": [
@@ -6696,6 +6893,109 @@
       "rich": 1
     },
     {
+      "id": "C4-422.16(B)(1)",
+      "chapter": 4,
+      "article": "422",
+      "section": "422.16(B)(1)",
+      "title": "Cord-and-plug for built-in dishwashers and trash compactors (422.16(B)(1))",
+      "plain_explanation": "Section 422.16(B)(1) permits a built-in dishwasher or trash compactor to be cord-and-plug connected instead of hard-wired, under conditions:\n• The receptacle is located in the space adjacent to the space the appliance occupies — for a dishwasher, the sink cabinet next door, not the dishwasher's own cavity. The plug stays reachable after the machine is in.\n• The receptacle remains accessible.\n• The dishwasher cord is not less than 3 ft and not more than 4 ft long, measured from the face of the attachment plug to the back plane of the appliance.\n• The cord is one identified for the purpose — the appliance maker's cord kit or instructions govern — and ends in a grounding-type attachment plug; the plug and receptacle serve as the appliance's disconnecting means.\n• The dishwasher circuit still needs its GFCI protection (210.8(D)) and its branch-circuit sizing under 422.10 — cord connection changes the connection method, not the circuit rules.",
+      "on_the_job": "Sharma rough-in standard for a dishwasher: the receptacle goes in the sink-base cabinet beside the dishwasher space, on the dishwasher circuit, GFCI-protected, and the cord kit is on the trim list. The two fails this prevents: a receptacle buried directly behind the dishwasher where the plug can never be reached, and a hard-wired machine with no local disconnect story at all. Photograph the receptacle location at rough-in; at trim, the cord length (3 to 4 ft) is checked against the actual run, not assumed.",
+      "sharma_note": "",
+      "figure_idea": "Sink-base cabinet elevation: dishwasher space on the left, receptacle in the adjacent cabinet, cord shown at 3–4 ft with the plug reachable.",
+      "related_ids": [
+        "C4-422.16(B)(4)",
+        "C4-422.5",
+        "C4-422.10"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "sharma_rule_ids": [],
+      "prev_id": "C4-422.13",
+      "next_id": "C4-422.16(B)(4)",
+      "rich": 1,
+      "why_it_exists": "A built-in dishwasher has to come out for service, and the person pulling it needs a way to make it dead that does not depend on finding the right breaker in a strange panel. The cord and plug in the next cabinet are that disconnect — but only if the plug can actually be reached, which is why the receptacle is banished from behind the machine.",
+      "inspection_fails": [
+        "Receptacle installed directly behind the dishwasher, unreachable once the machine is in (422.16(B)(1)).",
+        "Dishwasher cord shorter than 3 ft or longer than 4 ft.",
+        "Cord-and-plug dishwasher on a circuit with no GFCI protection (210.8(D)).",
+        "Non-grounding attachment plug on a cord-connected appliance that is not listed double-insulated."
+      ],
+      "exam_trap": "The trap is the receptacle location: \"behind the appliance, like a refrigerator\" is wrong for a dishwasher. 422.16(B)(1) puts the receptacle in the adjacent space so the plug — the disconnect — stays reachable. Second trap: cord length is a range, 3 ft minimum and 4 ft maximum, not just a maximum.",
+      "tables": [
+        {
+          "caption": "422.16(B)(1) conditions",
+          "headers": [
+            "Item",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Receptacle",
+              "In the space adjacent to the appliance — never behind it"
+            ],
+            [
+              "Receptacle access",
+              "Accessible after the appliance is installed"
+            ],
+            [
+              "Dishwasher cord",
+              "3 ft min to 4 ft max, plug face to rear plane of the appliance"
+            ],
+            [
+              "Plug",
+              "Grounding type (unless listed double-insulated)"
+            ],
+            [
+              "Circuit",
+              "GFCI protection still applies — 210.8(D)"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c4/C4-422.16B1-photo-dishwasher-receptacle.jpg",
+          "alt": "A sink-base cabinet beside a dishwasher, with a GFCI receptacle on the cabinet's back wall and the dishwasher's cord plugged into it.",
+          "caption": "The 422.16(B)(1) layout in a real kitchen: receptacle in the sink cabinet next to the dishwasher — reachable, with the plug serving as the disconnect. Photo: Faith Electric.",
+          "w": 1600,
+          "h": 900
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "For a cord-and-plug built-in dishwasher, where does 422.16(B)(1) put the receptacle?",
+          "choices": [
+            "Directly behind the dishwasher",
+            "In the space adjacent to the appliance space",
+            "In the cabinet above the counter",
+            "Anywhere on the same wall"
+          ],
+          "answer_index": 1,
+          "explain_plain": "The receptacle goes in the adjacent space (the sink cabinet), so the plug stays reachable as the disconnect.",
+          "nec_ref": "422.16(B)(1)"
+        },
+        {
+          "question": "A dishwasher cord under 422.16(B)(1) must measure…",
+          "choices": [
+            "18 in. max",
+            "3 ft min to 4 ft max",
+            "6 ft max",
+            "No length rule"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Dishwasher cords run 3 ft minimum to 4 ft maximum, plug face to the rear plane of the appliance.",
+          "nec_ref": "422.16(B)(1)"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "422.16(B)(1)",
+        "210.8(D)"
+      ],
+      "uncertain": [],
+      "rich_sources": []
+    },
+    {
       "id": "C4-422.16(B)(4)",
       "chapter": 4,
       "article": "422",
@@ -6716,7 +7016,7 @@
       "sharma_rule_ids": [
         "S-06"
       ],
-      "prev_id": "C4-422.13",
+      "prev_id": "C4-422.16(B)(1)",
       "next_id": "C4-422.31",
       "why_it_exists": "Hoods live over a hot cooktop in grease-laden air, and they come down for cleaning and service more than almost any other fixed appliance. The cord makes that practical. The conditions keep the cord itself from becoming the hazard: short enough to stay off the burners, grounded, protected from damage, and on its own circuit so the hood is not sharing a loaded kitchen circuit.",
       "inspection_fails": [
@@ -7469,9 +7769,7 @@
         "210.19(A)(1)",
         "210.20(A)"
       ],
-      "uncertain": [
-        "Confirm the exact 2020 wording of 424.4(B) versus the 2017 'considered continuous load' sentence."
-      ],
+      "uncertain": [],
       "rich_sources": [],
       "rich": 1
     },
@@ -9189,7 +9487,7 @@
       "article": "430",
       "section": "430.102",
       "title": "The motor disconnect must be within sight",
-      "plain_explanation": "Section 430.102 places the disconnecting means for a motor and its controller within sight from the equipment it disconnects. 'In sight' is the Article 100 meaning: visible, and not more than 50 ft away.\n• Stand at the motor: you must be able to see its disconnect.\n• Where the disconnect cannot be within sight, it must be capable of being locked in the open position under the conditions the article allows.\nA breaker in a panel across the building, with no lockable arrangement, does not give a servicer control of the machine in front of them.",
+      "plain_explanation": "Section 430.102 places the disconnecting means for a motor and its controller within sight from the equipment it disconnects. 'In sight' is the Article 100 meaning: visible, and not more than 50 ft away.\n• Stand at the motor: you must be able to see its disconnect.\n• Where the disconnect cannot be within sight, it must be capable of being locked in the open position under the conditions the article allows.\n• 430.102(B) adds the second sight line: the motor's own disconnect must be in sight from the motor and the driven machinery, so the person standing at the machine controls it — with a limited exception for industrial installations where maintenance and supervision conditions ensure only qualified persons service the equipment and the controller disconnect is capable of being locked open.\nA breaker in a panel across the building, with no lockable arrangement, does not give a servicer control of the machine in front of them.",
       "on_the_job": "Stand at the motor and point at its disconnect before you call the job done. If you cannot see it, either move it, add the local disconnect, or confirm the lockable arrangement the article permits and document it. On a Sharma service call at a Kissimmee house, the air-handler blower's only disconnect was the breaker in the garage panel — about 70 ft away and around two corners. That fails the within-sight test, so a local disconnect went in 8 ft from the air handler, in plain view of anyone working on it. The same within-sight habit is what 440.14 demands for HVAC equipment.",
       "sharma_note": "",
       "figure_idea": "",
@@ -10730,7 +11028,7 @@
       "article": "440",
       "section": "440.22",
       "title": "Short-circuit and ground-fault protection for a compressor circuit",
-      "plain_explanation": "Section 440.22 sizes the branch-circuit short-circuit and ground-fault protection for a hermetic motor-compressor circuit. It ties the device to the equipment's rated-load current or branch-circuit selection current, whichever is greater; on a listed unit, the marked MOCP on the nameplate is the number the installer works to. As with motors generally, this device is allowed to be larger than the conductor's plain ampacity, because the equipment's own overload protection does the running protection and the breaker must ride through compressor starting current. That allowance only exists inside Article 440's system — never borrow it for a general circuit.\n• The arithmetic behind the nameplate MOCP, from 440.22(A): not more than 175 percent of the rated-load or branch-circuit selection current.\n• If a device at 175 percent will not carry the starting current, the rating may be increased, but not above 225 percent.\n• 440.22(A) also sets a floor: the device may not be less than 125 percent of the rated-load current.\n• Worked example: a compressor with a 20 A rated-load current takes protection at 20 × 1.75 = 35 A; if 35 A will not start it, the ceiling is 20 × 2.25 = 45 A. On listed equipment the manufacturer's printed MOCP already reflects this math, so the plate still governs — this arithmetic is for the compressor-only case and for checking a plate that looks wrong.\n• 440.22(B) covers equipment with more than one motor or other loads.",
+      "plain_explanation": "Section 440.22 sizes the branch-circuit short-circuit and ground-fault protection for a hermetic motor-compressor circuit. It ties the device to the equipment's rated-load current or branch-circuit selection current, whichever is greater; on a listed unit, the marked MOCP on the nameplate is the number the installer works to. As with motors generally, this device is allowed to be larger than the conductor's plain ampacity, because the equipment's own overload protection does the running protection and the breaker must ride through compressor starting current. That allowance only exists inside Article 440's system — never borrow it for a general circuit.\n• The arithmetic behind the nameplate MOCP, from 440.22(A): not more than 175 percent of the rated-load or branch-circuit selection current.\n• If a device at 175 percent will not carry the starting current, the rating may be increased, but not above 225 percent.\n• 440.22(A) sets no minimum-percentage floor: the device must be able to carry the starting current, and the 175/225 percent numbers are ceilings. The 125 percent figure in Article 440 belongs to conductor sizing in 440.32 — it is not a breaker minimum.\n• Worked example: a compressor with a 20 A rated-load current takes protection at 20 × 1.75 = 35 A; if 35 A will not start it, the ceiling is 20 × 2.25 = 45 A. On listed equipment the manufacturer's printed MOCP already reflects this math, so the plate still governs — this arithmetic is for the compressor-only case and for checking a plate that looks wrong.\n• 440.22(B) covers equipment with more than one motor or other loads.",
       "on_the_job": "If a condenser trips a breaker sized at or below its MOCP, the fault is in the equipment or the circuit, not in the arithmetic: measure starting and running current and inspect the contactor and conductors before anyone proposes a larger breaker. A breaker above the nameplate MOCP is never the fix. On a Sharma change-out, the new unit's plate is photographed at set time, and the existing breaker is checked against the new MOCP before the disconnect is closed.",
       "sharma_note": "",
       "figure_idea": "",
@@ -10746,24 +11044,19 @@
       "exam_trap": "The trap is reaching for a bigger breaker when a condenser trips — 'go up one size and see.' If the breaker is already at the nameplate MOCP, a larger one violates 440.22 and hides the real fault. The other trap pick: sizing the device at 175% of the MCA. The percentages run off rated-load or branch-circuit selection current, not MCA.",
       "inspection_fails": [
         "Breaker larger than the nameplate MOCP on a listed condenser (440.22).",
-        "Device below 125% of rated-load current, tripping on every compressor start (440.22(A)).",
+        "Device sized from the MCA instead of the rated-load current — the percentages in 440.22(A) run off RLC or BCSC.",
         "Protection raised past 225% of rated-load current because the unit 'would not start.'",
         "Article 440 percentages borrowed for a general-purpose circuit outside Article 440."
       ],
       "tables": [
         {
-          "caption": "440.22(A) — the three numbers",
+          "caption": "440.22(A) — the two ceilings",
           "headers": [
             "Point",
             "% of RLC / BCSC",
             "20 A example"
           ],
           "rows": [
-            [
-              "Floor — never below",
-              "125%",
-              "25 A"
-            ],
             [
               "Standard maximum",
               "175%",
@@ -10775,7 +11068,7 @@
               "45 A"
             ]
           ],
-          "note": "On listed equipment, work to the nameplate MOCP; this arithmetic checks the plate or covers the compressor-only case."
+          "note": "No floor: 440.22(A) sets ceilings only; the 125% number is 440.32 conductor sizing, not a breaker minimum. On listed equipment, work to the nameplate MOCP; this arithmetic checks the plate or covers the compressor-only case."
         }
       ],
       "figures": [
@@ -10872,7 +11165,7 @@
       "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-440.22",
-      "next_id": "C4-440.60",
+      "next_id": "C4-440.33",
       "rich": 1,
       "why_it_exists": "A compressor runs for hours at a stretch through a Florida summer, and its current does not politely stop at the nameplate value on a hot roof or a low-voltage afternoon. The 125 percent margin keeps the conductors from living at their temperature limit for the whole cooling season — which is what cooks insulation, loosens terminations and starts nuisance trips that turn into callbacks.",
       "inspection_fails": [
@@ -10964,6 +11257,97 @@
       "rich_sources": []
     },
     {
+      "id": "C4-440.33",
+      "chapter": 4,
+      "article": "440",
+      "section": "440.33",
+      "title": "Conductors for several motor-compressors (440.33)",
+      "plain_explanation": "Section 440.33 sizes the conductors when one circuit supplies two or more hermetic motor-compressors, or a motor-compressor group with other loads. The ampacity of the conductors is not less than:\n• 125 percent of the largest motor-compressor's rated-load current or branch-circuit selection current, whichever is greater, plus\n• 100 percent of the rated-load (or branch-circuit selection) current of each of the other motor-compressors, plus\n• the other loads on the circuit, taken under the rules that govern them — other motors under 430.24's method, non-motor loads at their rated current.\nIt is the Article 440 twin of the 430.24 multi-motor rule: only the largest machine earns the 125 percent factor. Worked example: two condensing units share a feeder, rated-load currents 28 A and 22 A. Conductor ampacity: 28 × 1.25 = 35 A, plus 22 A, equals 57 A minimum — before any other loads on the same circuit are added.",
+      "on_the_job": "This is the math behind a pair of condensers or a multi-head system fed from one circuit, and behind checking an engineer's feeder on a small commercial job. Photograph both nameplates, take the larger RLC at 125 percent, add the rest at 100 percent, and write the sum on the job record next to the conductor size actually pulled. If the two units were ever split onto separate circuits later, each goes back to 440.32's single-machine rule.",
+      "sharma_note": "",
+      "figure_idea": "Two-condenser feeder worksheet: larger RLC × 1.25, plus the second at 100%, summed against the conductor ampacity line.",
+      "related_ids": [
+        "C4-440.32",
+        "C4-440.22"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "sharma_rule_ids": [],
+      "prev_id": "C4-440.32",
+      "next_id": "C4-440.60",
+      "rich": 1,
+      "why_it_exists": "Only one machine on the circuit needs the continuous-duty margin in the Code's judgment — the largest. Sizing every compressor at 125 percent oversizes copper the load will never use; sizing none of them at 125 percent leaves the biggest machine's conductors without their margin. 440.33 splits the difference the same way 430.24 does for ordinary motors.",
+      "inspection_fails": [
+        "Every compressor on a shared circuit sized at 125 percent and the feeder still short of the 440.33 sum because other loads were never added.",
+        "Largest compressor taken at 100 percent — the 125 percent factor dropped entirely.",
+        "Shared-circuit conductors sized from the sum of the nameplate MCAs instead of rated-load currents (440.33)."
+      ],
+      "exam_trap": "The trap is applying 125 percent to every machine — or to none. 440.33 gives the factor to the largest motor-compressor only; the rest ride at 100 percent. The second trap is working from MCA: the section runs on rated-load or branch-circuit selection current.",
+      "tables": [
+        {
+          "caption": "440.33 — the sum",
+          "headers": [
+            "Load",
+            "Factor"
+          ],
+          "rows": [
+            [
+              "Largest motor-compressor (RLC or BCSC, greater)",
+              "125%"
+            ],
+            [
+              "Each other motor-compressor",
+              "100%"
+            ],
+            [
+              "Other motors",
+              "Per 430.24"
+            ],
+            [
+              "Other loads",
+              "At rated current"
+            ]
+          ],
+          "note": "Worked example: 28 A and 22 A compressors → 35 + 22 = 57 A minimum conductor ampacity."
+        }
+      ],
+      "figures": [],
+      "page_quiz": [
+        {
+          "question": "Two motor-compressors, 28 A and 22 A RLC, share one circuit. Minimum conductor ampacity under 440.33?",
+          "choices": [
+            "50 A",
+            "57 A",
+            "62.5 A",
+            "35 A"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Largest at 125%: 28 × 1.25 = 35 A; the other at 100%: +22 A; total 57 A.",
+          "nec_ref": "440.33"
+        },
+        {
+          "question": "In 440.33, the 125 percent factor applies to…",
+          "choices": [
+            "Every motor-compressor",
+            "The largest motor-compressor only",
+            "The smallest motor-compressor",
+            "The sum of all loads"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Only the largest machine gets 125 percent; the others are added at 100 percent.",
+          "nec_ref": "440.33"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "440.33",
+        "440.32",
+        "430.24"
+      ],
+      "uncertain": [],
+      "rich_sources": []
+    },
+    {
       "id": "C4-440.60",
       "chapter": 4,
       "article": "440",
@@ -10980,7 +11364,7 @@
       "florida_note": "",
       "verified": true,
       "sharma_rule_ids": [],
-      "prev_id": "C4-440.32",
+      "prev_id": "C4-440.33",
       "next_id": "C4-ART-445",
       "why_it_exists": "A room unit is a motor load that runs for hours, plugged into whatever circuit is nearby. On a shared circuit it can hold half the capacity all afternoon, heating wiring that was roughed for lights and chargers. The plug protection exists because these cords get pinched in windows, aged and wet; LCDI, AFCI or HDCI in the plug catches cord damage before it starts a fire.",
       "exam_trap": "The trap: 'The unit draws 12 A and the breaker is 20 A, so it complies.' On a circuit shared with lighting or other receptacles the cap is 50 percent of the rating — 10 A on a 20 A circuit — so the 12 A unit fails. The 80 percent figure only applies when the unit is alone on its own branch circuit.",
@@ -11295,7 +11679,7 @@
       "article": "445",
       "section": "445.6",
       "title": "Stationary generators must be listed (2020 addition)",
-      "plain_explanation": "Section 445.6, added in the 2020 edition, requires stationary generators operating at 600 volts or less to be listed. Before this edition a generator could arrive on a job with no listing requirement stated in Article 445 itself; now the machine's listing is a code item, checked the same way as any other equipment's. The listing carries the installation instructions that 110.3(B) makes enforceable, including clearances, exhaust, and the shutdown arrangement in 445.18.",
+      "plain_explanation": "Section 445.6, added in the 2020 edition, requires stationary generators operating at 600 volts or less to be listed. Before this edition a generator could arrive on a job with no listing requirement stated in Article 445 itself; now the machine's listing is a code item, checked the same way as any other equipment's. The listing carries the installation instructions that 110.3(B) makes enforceable, including clearances, exhaust, and the shutdown arrangement in 445.18. The one exception: a one-of-a-kind or custom-manufactured generator is permitted to be field labeled by a field evaluation body instead. The section's informational note points to UL 2200, the standard for stationary engine generator assemblies, as the listing benchmark.",
       "on_the_job": "At quote stage for a standby generator, confirm the exact model is listed and get its installation manual into the job file before the pad is poured. An unlisted or grey-market unit is a stop, not a discount. On a Sharma house job that means the quote names the exact listed model, the manual's clearance and exhaust pages go in the job file, and the outdoor shutdown arrangement (445.18) is planned from the manual — not improvised at trim-out.",
       "sharma_note": "",
       "figure_idea": "",
@@ -11307,7 +11691,7 @@
       "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-ART-445",
-      "next_id": "C4-445.12",
+      "next_id": "C4-445.11",
       "nec2023_change": [
         {
           "section": "445.6",
@@ -11423,6 +11807,108 @@
       "rich": 1
     },
     {
+      "id": "C4-445.11",
+      "chapter": 4,
+      "article": "445",
+      "section": "445.11",
+      "title": "The generator nameplate (445.11)",
+      "plain_explanation": "Section 445.11 requires every generator to carry a nameplate giving:\n• The manufacturer's name\n• The rated frequency\n• The number of phases\n• The rating in kilowatts or kilovolt-amperes\n• The power factor\n• The volts and amperes corresponding to the rating\nThat plate is the working document for the whole Article 445 installation: the amperes on it feed the 445.13 conductor math (115 percent of nameplate current), and the rating frames the 445.12 overload-protection check. A generator with no legible nameplate has no verifiable rating — and no basis for sizing anything connected to it.",
+      "on_the_job": "Photograph the nameplate at the site survey, before the quote: manufacturer, kW/kVA, volts, amps, phases, frequency, power factor. On the Generac plate in the figure, the line that does the work is \"60 kW, 120/240 V, 250 A, 1 phase\" — 250 A is the number the 445.13 conductor sizing starts from. If the plate is missing, painted over, or for a different machine than the one on the pad, that is a stop-and-report item, not a detail to work around.",
+      "sharma_note": "",
+      "figure_idea": "Nameplate card with the six 445.11 items checked off against a real plate.",
+      "related_ids": [
+        "C4-445.6",
+        "C4-445.12",
+        "C4-445.13"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "sharma_rule_ids": [],
+      "prev_id": "C4-445.6",
+      "next_id": "C4-445.12",
+      "rich": 1,
+      "why_it_exists": "A generator is sized, wired, and protected from its nameplate, not from its paint. The plate is the manufacturer's certified statement of what the machine is; every downstream number — conductor ampacity, overload protection, transfer-switch rating — traces back to it. 445.11 fixes the minimum information that statement must carry.",
+      "inspection_fails": [
+        "Generator installed with no nameplate, or a plate too damaged to read (445.11).",
+        "Conductors sized from the sales brochure kW instead of the nameplate amperes.",
+        "Nameplate amperes never recorded, so the 445.13 calculation cannot be checked."
+      ],
+      "exam_trap": "The trap is sizing generator conductors from kilowatts and a voltage guess. 445.13 runs on the nameplate current, and 445.11 is what guarantees the plate carries it — along with frequency, phases, kW or kVA, power factor, and volts.",
+      "tables": [
+        {
+          "caption": "445.11 — what the plate must state",
+          "headers": [
+            "Item",
+            "On the plate"
+          ],
+          "rows": [
+            [
+              "Manufacturer",
+              "Name"
+            ],
+            [
+              "Rating",
+              "Kilowatts or kilovolt-amperes"
+            ],
+            [
+              "Electrical",
+              "Volts and amperes for the rating"
+            ],
+            [
+              "System",
+              "Frequency and number of phases"
+            ],
+            [
+              "Power factor",
+              "Stated pf"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c4/C4-445.11-photo-generac-nameplate.jpg",
+          "alt": "A Generac SG60 generator nameplate showing model, serial, 60 kW and 60 kVA, 60 Hz, 1.0 power factor, 120/240 volts, 250 amperes, single phase, and an ETL listing mark.",
+          "caption": "A 445.11 nameplate carrying every required item — maker, kW/kVA, frequency, phases, power factor, volts and amperes — with the listing mark below. Photo: Global Power Supply.",
+          "w": 800,
+          "h": 600
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "Which of these must the 445.11 nameplate state?",
+          "choices": [
+            "Fuel consumption",
+            "Volts and amperes corresponding to the rating",
+            "The installing contractor",
+            "Oil capacity"
+          ],
+          "answer_index": 1,
+          "explain_plain": "445.11 requires manufacturer, frequency, phases, kW or kVA rating, power factor, and the volts and amperes for the rating.",
+          "nec_ref": "445.11"
+        },
+        {
+          "question": "Generator conductor sizing under 445.13 starts from…",
+          "choices": [
+            "The kW rating alone",
+            "The service size",
+            "The nameplate current",
+            "The transfer switch rating"
+          ],
+          "answer_index": 2,
+          "explain_plain": "445.13 sizes conductors at not less than 115 percent of the generator's nameplate current rating.",
+          "nec_ref": "445.13"
+        }
+      ],
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "code_refs": [
+        "445.11",
+        "445.13"
+      ],
+      "uncertain": [],
+      "rich_sources": []
+    },
+    {
       "id": "C4-445.12",
       "chapter": 4,
       "article": "445",
@@ -11439,7 +11925,7 @@
       "florida_note": "",
       "verified": true,
       "sharma_rule_ids": [],
-      "prev_id": "C4-445.6",
+      "prev_id": "C4-445.11",
       "next_id": "C4-445.13",
       "rich": 1,
       "why_it_exists": "During an outage the generator is the only source the building has, and it will try to feed whatever is connected — including a fault — until something opens or something burns. A generator's windings are not sized to carry fault or overload current while it waits for help. Overload protection at the machine is what lets the backup survive the emergency it was bought for.",
@@ -13171,7 +13657,7 @@
       "article": "480",
       "section": "480.7",
       "title": "Battery disconnects — DC is its own problem",
-      "plain_explanation": "Section 480.7 sets the disconnecting methods for battery circuits, reorganized and expanded in the 2020 edition as battery requirements were gathered back into Article 480 from Article 706. What it requires:\n• A disconnecting means for all ungrounded conductors derived from a stationary battery system with a voltage over 60 volts DC (480.7(A))\n• The disconnect must be readily accessible and located within sight of the battery system (480.7(A))\n• Where remote controls operate the disconnect from out of sight, it must be capable of being locked in the open position, with a label showing where the controls are (480.7(B))\n• A marking at the disconnect giving the nominal voltage and the maximum available short-circuit current, with the date it was calculated (480.7(D))\nThe field point that matters most: interrupting DC is harder than interrupting AC, because DC has no natural current zero to help an arc die. A switching device must be rated for the DC voltage and current it will actually break; an AC-only device is not assumed suitable, whatever its amp rating says.",
+      "plain_explanation": "Section 480.7 sets the disconnecting methods for battery circuits, reorganized and expanded in the 2020 edition as battery requirements were gathered back into Article 480 from Article 706. What it requires:\n• A disconnecting means for all ungrounded conductors derived from a stationary battery system with a voltage over 60 volts DC (480.7(A))\n• The disconnect must be readily accessible and located within sight of the battery system (480.7(A))\n• For one- and two-family dwellings, the disconnecting means or its remote control must also be located at a readily accessible location outside the building for emergency use, labeled \"EMERGENCY DISCONNECT\" (480.7(B)) — new in 2020, the battery companion to 230.85 and 445.18(D)\n• Battery circuits over 240 volts DC nominal that are subject to field servicing must have provisions to disconnect the series-connected strings into segments of not more than 240 volts for maintenance (480.7(C))\n• Where remote controls operate the disconnect from out of sight, it must be capable of being locked in the open position, and the location of the controls field-marked on the disconnect (480.7(D))\n• A field marking at the disconnect giving the nominal voltage and the maximum available short-circuit current, with the date that current was calculated (480.7)\nThe field point that matters most: interrupting DC is harder than interrupting AC, because DC has no natural current zero to help an arc die. A switching device must be rated for the DC voltage and current it will actually break; an AC-only device is not assumed suitable, whatever its amp rating says.",
       "on_the_job": "Read the DC rating on any battery disconnect, fuse holder, or breaker before it goes in, and confirm polarity markings on polarized DC devices. If the rating plate does not mention DC, the device does not go on a battery circuit. Worked case: a small commercial UPS string of ten 12 V batteries is 120 V DC nominal — well over the 60 V line — so the string gets its own DC-rated disconnect within sight of the bank, and the label at the disconnect states 120 V nominal and the available short-circuit current from the battery calculation, dated.",
       "sharma_note": "",
       "figure_idea": "",
@@ -13190,8 +13676,9 @@
         "AC-only switch or breaker installed as the battery disconnect; no DC rating on the device.",
         "No disconnecting means for the ungrounded conductors of a battery system over 60 V DC.",
         "Disconnect out of sight of the battery system, or not readily accessible.",
-        "Remote-controlled disconnect that cannot be locked open, with no label showing where the controls are (480.7(B)).",
-        "No marking of nominal voltage and available short-circuit current at the disconnect (480.7(D))."
+        "Remote-controlled disconnect that cannot be locked open, with no label showing where the controls are (480.7(D)).",
+        "No marking of nominal voltage and available short-circuit current at the disconnect (480.7).",
+        "Dwelling battery system with no outdoor disconnect or remote control labeled \"EMERGENCY DISCONNECT\" (480.7(B))."
       ],
       "tables": [
         {
@@ -13220,6 +13707,14 @@
             [
               "Label",
               "Nominal voltage + available short-circuit current, dated"
+            ],
+            [
+              "Dwellings",
+              "Outdoor emergency disconnect labeled EMERGENCY DISCONNECT — 480.7(B)"
+            ],
+            [
+              "Series strings over 240 V DC",
+              "Splittable into segments of 240 V max for servicing — 480.7(C)"
             ]
           ]
         }
@@ -13776,9 +14271,19 @@
           "title": "Luminaires in clothes closets — permitted types and clearances"
         },
         {
+          "id": "C4-410.68",
+          "section": "410.68",
+          "title": "Conductors within 3 in. of a ballast or driver"
+        },
+        {
           "id": "C4-410.116",
           "section": "410.116",
           "title": "Recessed luminaires — insulation contact and thermal protection"
+        },
+        {
+          "id": "C4-410.130(G)",
+          "section": "410.130(G)",
+          "title": "Ballast disconnect — fluorescent luminaires"
         }
       ]
     },
@@ -13818,6 +14323,11 @@
           "id": "C4-422.13",
           "section": "422.13",
           "title": "Storage water heaters — treat the load as continuous for circuit sizing"
+        },
+        {
+          "id": "C4-422.16(B)(1)",
+          "section": "422.16(B)(1)",
+          "title": "Cord-and-plug for built-in dishwashers and trash compactors"
         },
         {
           "id": "C4-422.16(B)(4)",
@@ -13969,6 +14479,11 @@
           "title": "Conductor sizing for a single motor-compressor"
         },
         {
+          "id": "C4-440.33",
+          "section": "440.33",
+          "title": "Conductors for several motor-compressors"
+        },
+        {
           "id": "C4-440.60",
           "section": "440.60",
           "title": "Room air conditioners (440.60–440.65)"
@@ -13984,6 +14499,11 @@
           "id": "C4-445.6",
           "section": "445.6",
           "title": "Stationary generators must be listed (2020 addition)"
+        },
+        {
+          "id": "C4-445.11",
+          "section": "445.11",
+          "title": "The generator nameplate"
         },
         {
           "id": "C4-445.12",
@@ -14127,6 +14647,18 @@
       ]
     },
     {
+      "term": "Ballast disconnect, fluorescent luminaires",
+      "ids": [
+        "C4-410.130(G)"
+      ]
+    },
+    {
+      "term": "Ballast, conductors within 3 in.",
+      "ids": [
+        "C4-410.68"
+      ]
+    },
+    {
       "term": "Batteries, storage",
       "ids": [
         "C4-ART-480"
@@ -14216,6 +14748,12 @@
       ]
     },
     {
+      "term": "Dishwasher, cord-and-plug connection",
+      "ids": [
+        "C4-422.16(B)(1)"
+      ]
+    },
+    {
       "term": "Drives (VFD), conductor sizing",
       "ids": [
         "C4-430.122"
@@ -14276,6 +14814,12 @@
       "term": "Generator, listing (2020)",
       "ids": [
         "C4-445.6"
+      ]
+    },
+    {
+      "term": "Generator, nameplate",
+      "ids": [
+        "C4-445.11"
       ]
     },
     {
@@ -14377,6 +14921,12 @@
       "ids": [
         "C4-430.6",
         "C4-L-025"
+      ]
+    },
+    {
+      "term": "Motor-compressors, several on one circuit",
+      "ids": [
+        "C4-440.33"
       ]
     },
     {
