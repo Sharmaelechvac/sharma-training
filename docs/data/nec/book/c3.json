@@ -1225,7 +1225,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-300.7",
-      "next_id": "C3-300.14",
+      "next_id": "C3-300.13(B)",
       "chapter": 3,
       "edition_note": "NEC 2023 CHANGE:\n• 300.11: Class 3 control cable can now be supported by the power raceway for the equipment it controls. In 2020, only Class 2 cable got that allowance. A raceway carrying power to equipment can hold up Class 2 or 3 control cable that serves only that same equipment (300.11(C)(2)).\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "why_it_exists": "A run that is not supported sags onto sharp edges, pulls sideways on terminations and works its connections loose over years of thermal cycling. In a fire, the ceiling grid is expected to fail — anything tied to it falls into the egress path and onto firefighters. Supporting from structure keeps the electrical system where it was inspected, for the life of the building.",
@@ -1350,6 +1350,98 @@
       "rich": 1
     },
     {
+      "id": "C3-300.13(B)",
+      "article": "300",
+      "section": "300.13(B)",
+      "title": "Continuity at devices — pigtail the multiwire neutral",
+      "plain_explanation": "On a multiwire branch circuit — two hots sharing one neutral — the neutral's continuity may not depend on a device. That is the rule of 300.13(B): where removing a receptacle or lampholder would interrupt the grounded conductor, the neutrals are spliced together in the box and the device is fed by a short pigtail from that splice.\n• The splice lives in the box, not on the device: neutrals wirenutted together, one pigtail to the device's silver terminal.\n• Pull the device for replacement and the neutral path downstream stays whole.\n• The same thinking covers the equipment grounds in the box (250.148): removing a device must not interrupt grounding continuity either, so grounds are spliced with a pigtail the same way.\n• Ordinary two-wire circuits are not under this rule: opening a hot, or a two-wire neutral, at a device swap is an inconvenience, not the hazard this section targets.",
+      "on_the_job": "Sharma houses run multiwire circuits where one 12/3 home run feeds two kitchen or bath circuits on a shared neutral. At every device box on that run, the white conductors are spliced with a wire nut and a white pigtail lands on the receptacle. Six months later, when a receptacle is swapped, the splice stays in the box and the second circuit never loses its neutral. Skip the pigtail — feed the neutral in one device screw and out the other — and pulling that device opens the neutral for everything downstream.",
+      "sharma_note": "",
+      "figure_idea": "Device box on a multiwire circuit: neutrals spliced under a wire nut with a white pigtail to the receptacle; the device shown halfway out of the box with the splice undisturbed.",
+      "related_ids": [
+        "C3-300.11",
+        "C3-300.14",
+        "C3-300.15"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-300.11",
+      "next_id": "C3-300.14",
+      "chapter": 3,
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "why_it_exists": "Open the shared neutral of a loaded multiwire circuit and the two 120 V circuits stop being two 120 V circuits: they become one 240 V series loop across whatever is plugged in on both sides. The light-load side can see far more than 120 V — electronics cook, lamps flare, and the failure looks like a power-company surge instead of a missing pigtail. Keeping the neutral's continuity in a splice, independent of any device, removes the hazard at the one moment it happens: device replacement.",
+      "inspection_fails": [
+        "Shared neutral run through a receptacle's terminals on a multiwire circuit — continuity depends on the device (300.13(B)).",
+        "Device removed on a multiwire circuit and the downstream neutral left open — the splice was never made in the box.",
+        "Grounding continuity broken by device removal — grounds landed only on the device instead of spliced with a pigtail (250.148)."
+      ],
+      "exam_trap": "The trap answer pigtails everything, or nothing. 300.13(B) names one conductor: the grounded (neutral) conductor of a multiwire branch circuit. Its continuity must not depend on device connections. The hots, and the neutral of an ordinary two-wire circuit, may land on device screws — the Code does not require pigtails there.",
+      "tables": [
+        {
+          "caption": "Where the splice must live",
+          "headers": [
+            "Conductor",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Multiwire neutral at a device",
+              "Spliced in the box; pigtail to the device"
+            ],
+            [
+              "Equipment grounds in the box",
+              "Spliced so device removal keeps continuity (250.148)"
+            ],
+            [
+              "Hots, and two-wire neutrals",
+              "May land on device terminals"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-300.13-diagram-pigtail.jpg",
+          "alt": "Published diagram of a receptacle box: hot and neutral conductors spliced under wire nuts, with a pigtail from the splice to the device.",
+          "caption": "Splice the run in the box and pigtail the device: on a multiwire circuit the neutral splice — shown here under its wire nut — is what keeps the neutral whole when the receptacle comes out. Diagram: The Family Handyman.",
+          "w": 1200,
+          "h": 1200
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "On a multiwire branch circuit, the neutral at a receptacle box must be:",
+          "choices": [
+            "Landed in one screw and out the other",
+            "Spliced in the box, with a pigtail to the device",
+            "Run through the device's backstab ports",
+            "Switched with the hots"
+          ],
+          "answer_index": 1,
+          "explain_plain": "300.13(B): the grounded conductor's continuity must not depend on a device connection, so the neutrals are spliced and the device gets a pigtail.",
+          "nec_ref": "300.13(B)"
+        },
+        {
+          "question": "The hazard 300.13(B) prevents is:",
+          "choices": [
+            "A tripped breaker when a device is replaced",
+            "An open shared neutral putting the two circuits in series across 240 V",
+            "A lost equipment ground at one receptacle",
+            "Backfeeding through the neutral"
+          ],
+          "answer_index": 1,
+          "explain_plain": "With the shared neutral open, the two 120 V loads sit in series across 240 V and the voltages divide by load — the light side can see well over 120 V.",
+          "nec_ref": "300.13(B)"
+        }
+      ],
+      "code_refs": [
+        "300.13(B)",
+        "250.148"
+      ],
+      "rich": 1,
+      "unverified_reason": "New page added in the 2026-12-01 Chapter 3 audit against the NEC 2020 text; queued for Mike Holt verification."
+    },
+    {
       "id": "C3-300.14",
       "article": "300",
       "section": "300.14",
@@ -1365,7 +1457,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C3-300.11",
+      "prev_id": "C3-300.13(B)",
       "next_id": "C3-300.15",
       "chapter": 3,
       "nec2023_change": [
@@ -1634,7 +1726,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-300.15",
-      "next_id": "C3-300.21",
+      "next_id": "C3-300.19",
       "chapter": 3,
       "sharma_rule_ids": [],
       "why_it_exists": "The pull is the roughest hour of a conductor's life. A burr, a missing coupling or a sharp box edge skins insulation under pulling tension, and the damage hides inside the finished run until it becomes a ground fault or an arc. A complete, reamed raceway is the only one that cannot hurt the wire.",
@@ -1742,6 +1834,122 @@
       "rich": 1
     },
     {
+      "id": "C3-300.19",
+      "article": "300",
+      "section": "300.19",
+      "title": "Supporting conductors in vertical raceways",
+      "plain_explanation": "Conductors hanging in a tall vertical raceway carry their own weight, and past a certain rise that weight has to be carried by cable supports instead of by the terminations at the top. 300.19(A) sets the maximum unsupported length by conductor size and metal, in Table 300.19(A):\n• One cable support goes at the top of the vertical run, or as close to the top as practical.\n• Intermediate supports are added so no unsupported stretch exceeds the table value for that conductor.\n• The support is a listed cable support — a wedging plug or segmented insert that grips the conductors inside a fitting at the pull point — installed so it carries the weight without damaging the insulation.\n• Short rises under the table value need no support: a two-story house feeder riser never reaches even the first row's limit.",
+      "on_the_job": "Worked example, straight from the table: a ten-story riser with 4/0 copper conductors rises about 110 ft. Table 300.19(A) caps an unsupported 4/0 copper stretch at 80 ft, so the run gets a cable support at the top and one intermediate support near the middle — no stretch of conductor hangs more than 80 ft of its own weight. On Sharma's work this shows up on mid-rise commercial risers, not houses: the support fitting is ordered with the pull, because it has to sit in the raceway at the pull point before the wire goes in.",
+      "sharma_note": "",
+      "figure_idea": "Cutaway of a vertical raceway riser: cable support fitting at the top pull point, a second at mid-rise, with the Table 300.19(A) maximum stretch dimensioned between them.",
+      "related_ids": [
+        "C3-300.18",
+        "C3-300.11",
+        "C3-ART-300"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-300.18",
+      "next_id": "C3-300.21",
+      "chapter": 3,
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "why_it_exists": "Copper is heavy, and it creeps. A long unsupported vertical run hangs its whole weight on the top terminations and on the insulation where the conductors bend into the gear — over years the conductor stretches, the insulation thins at the bend points, and the terminations work under a constant pull they were never meant to carry. The table's intervals keep each stretch's weight on a fitting built to grip it.",
+      "inspection_fails": [
+        "Vertical riser longer than the Table 300.19(A) value with no cable support at the top.",
+        "One support at the top of a 110 ft 4/0 copper riser and none in between — the unsupported stretch still exceeds 80 ft.",
+        "Conductors supported by their terminations, or by tape and tie wire, instead of a listed cable support."
+      ],
+      "exam_trap": "Two traps. First, reading the wrong metal column: aluminum and copper-clad aluminum are allowed much longer unsupported stretches than copper in the middle sizes — 200 ft against 100 ft for 6 AWG through 1/0 — so the columns are not interchangeable. Second, treating the table value as the total rise allowed: the limit is per unsupported stretch, and intermediate supports reset it.",
+      "tables": [
+        {
+          "caption": "Table 300.19(A) — maximum unsupported length",
+          "headers": [
+            "Conductor size",
+            "Aluminum or copper-clad aluminum",
+            "Copper"
+          ],
+          "rows": [
+            [
+              "18 AWG through 8 AWG",
+              "100 ft",
+              "100 ft"
+            ],
+            [
+              "6 AWG through 1/0 AWG",
+              "200 ft",
+              "100 ft"
+            ],
+            [
+              "2/0 AWG through 4/0 AWG",
+              "180 ft",
+              "80 ft"
+            ],
+            [
+              "Over 4/0 through 350 kcmil",
+              "135 ft",
+              "60 ft"
+            ],
+            [
+              "Over 350 through 500 kcmil",
+              "120 ft",
+              "50 ft"
+            ],
+            [
+              "Over 500 through 750 kcmil",
+              "95 ft",
+              "40 ft"
+            ],
+            [
+              "Over 750 kcmil",
+              "85 ft",
+              "35 ft"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-300.19-photo-cable-supports.jpg",
+          "alt": "Photograph of cable support fittings for vertical raceways: threaded bodies with multi-hole insulating inserts and a wedging plug.",
+          "caption": "The fitting that carries the riser: a cable support grips the conductors inside the raceway fitting — wedging plug and insulating insert — so the weight never hangs on the terminations. Photo: O-Z/Gedney (Emerson).",
+          "w": 425,
+          "h": 425
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "A vertical raceway holds 500 kcmil copper conductors. The longest unsupported stretch Table 300.19(A) allows is:",
+          "choices": [
+            "35 ft",
+            "40 ft",
+            "50 ft",
+            "60 ft"
+          ],
+          "answer_index": 2,
+          "explain_plain": "Over 350 through 500 kcmil copper: 50 ft. One support at the top, plus intermediates so no stretch runs longer.",
+          "nec_ref": "Table 300.19(A)"
+        },
+        {
+          "question": "Cable supports in a vertical raceway are required:",
+          "choices": [
+            "Every 25 ft regardless of size",
+            "At the top of the run, with intermediates as needed to hold unsupported lengths to Table 300.19(A)",
+            "Only where the raceway changes direction",
+            "Only for aluminum conductors"
+          ],
+          "answer_index": 1,
+          "explain_plain": "300.19(A): one support at the top or as close as practical, and intermediate supports so supported lengths stay within the table.",
+          "nec_ref": "300.19(A)"
+        }
+      ],
+      "code_refs": [
+        "300.19(A)",
+        "Table 300.19(A)"
+      ],
+      "rich": 1,
+      "unverified_reason": "New page added in the 2026-12-01 Chapter 3 audit against the NEC 2020 text; queued for Mike Holt verification."
+    },
+    {
       "id": "C3-300.21",
       "article": "300",
       "section": "300.21",
@@ -1755,7 +1963,7 @@
       ],
       "florida_note": "Firestop systems are assembly-specific; Florida inspectors on rated multi-family and commercial work check them by listing, not by color.",
       "verified": true,
-      "prev_id": "C3-300.18",
+      "prev_id": "C3-300.19",
       "next_id": "C3-300.22",
       "chapter": 3,
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
@@ -2311,7 +2519,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-ART-310",
-      "next_id": "C3-310.12",
+      "next_id": "C3-310.10(H)",
       "chapter": 3,
       "sharma_rule_ids": [
         "S-10"
@@ -2419,6 +2627,114 @@
       "rich": 1
     },
     {
+      "id": "C3-310.10(H)",
+      "article": "310",
+      "section": "310.10(H)",
+      "title": "Conductors in parallel",
+      "plain_explanation": "Big services and feeders are built from parallel sets: two or more conductors per phase, joined at both ends, sharing the load. 310.10(H) allows it only under a strict matching discipline:\n• Size floor: paralleled conductors must be 1/0 AWG or larger (310.10(H)(1)). Narrow exceptions exist — control-power conductors in the same raceway, each able to carry the whole load, are the common one.\n• The five matches (310.10(H)(2)): within each phase, neutral or grounded set, every conductor is the same length, the same material, the same circular-mil size, the same insulation type, and terminated in the same manner.\n• Separate raceways or cables (310.10(H)(3)): each carries the same number of conductors with the same electrical characteristics — and each raceway carries a full set: one conductor of every phase, the neutral where used, and the equipment ground (300.3(B)(1)).\n• Adjustment (310.10(H)(4)): every conductor of a parallel set counts as a current-carrying conductor under 310.15(C)(1).\n• Grounds (310.10(H)(5)): a wire equipment grounding conductor goes in every raceway, sized from Table 250.122 for the full overcurrent device ahead of the whole set — the grounds themselves do not have to be 1/0. Bonding jumpers follow 250.102 (310.10(H)(6)).",
+      "on_the_job": "A 400 A commercial feeder as two parallel sets of 3/0 copper: each 3/0 is a 200 A conductor at 75 °C, and two sets make 400 A. Each of the two conduits carries a full set — A, B, C and neutral — cut to the same length off the same reel, landed the same way at both ends, and each conduit carries its own 3 AWG copper equipment ground, the Table 250.122 size for a 400 A device. Cut one set a few feet shorter to use up a reel end and that set takes more than its half of the load for the life of the job.",
+      "sharma_note": "Do not confuse this with Sharma's residential 400 A layout: two 200 A panels, each fed by its own separate 200 A service run — two services side by side, not one conductor set in parallel.",
+      "figure_idea": "Two conduits side by side, each carrying a full set (A, B, C, N) of the same size and length, landed on common lugs; a callout on the equipment ground in each conduit.",
+      "related_ids": [
+        "C3-310.3",
+        "C3-310.12",
+        "C3-310.16",
+        "C3-300.3"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-310.3",
+      "next_id": "C3-310.12",
+      "chapter": 3,
+      "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
+      "why_it_exists": "Paralleled conductors share current the way parallel resistors do: the path with the least resistance takes the most current. A shorter, better-terminated leg quietly carries more than its share, overheats and ages early — while its twin loafing beside it keeps the total looking fine on a clamp meter at the lugs. The five matches exist so the split stays even, and the full-size ground in every raceway exists so a fault in any one raceway has its own low-impedance path home.",
+      "inspection_fails": [
+        "Parallel sets of different lengths landed on the same lugs — the short set carries the load (310.10(H)(2)).",
+        "Equipment grounding conductor in only one raceway of a parallel run (310.10(H)(5), 250.122(F)).",
+        "One phase's conductors split unevenly between raceways, so a raceway holds no full set (300.3(B)(1)).",
+        "Conductors smaller than 1/0 AWG paralleled as a feeder (310.10(H)(1))."
+      ],
+      "exam_trap": "Three traps. First, size: two 2 AWG conductors in parallel for a feeder is a violation — the floor is 1/0 AWG. Second, the grounds: each raceway of a parallel run gets a full Table 250.122 equipment ground — not one ground in one raceway, and not a ground divided by the number of sets. Third, mixing: one copper set and one aluminum set, or sets of different lengths, fails the matching rules even when the total circular mils add up.",
+      "tables": [
+        {
+          "caption": "The parallel checklist — 310.10(H)",
+          "headers": [
+            "Requirement",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Minimum size",
+              "1/0 AWG and larger"
+            ],
+            [
+              "Within each set",
+              "Same length, material, size, insulation, termination"
+            ],
+            [
+              "Separate raceways",
+              "Same characteristics; a full set in every raceway"
+            ],
+            [
+              "Ampacity adjustment",
+              "Each conductor counts (310.15(C)(1))"
+            ],
+            [
+              "Equipment ground",
+              "Full Table 250.122 size in every raceway"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-310.10H-photo-parallel-switchgear.jpg",
+          "alt": "Photograph inside a switchgear section: four parallel conductors landed on each labeled phase bus — A, B, C and N — entering through separate conduits below.",
+          "caption": "Parallel sets landed: each phase bus takes four matched conductors, taped by phase, one set per conduit below — same size, same length, same terminations, with a full equipment ground in every run. Photo: Burlingame Brothers.",
+          "w": 810,
+          "h": 1080
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "The smallest conductor size permitted in parallel for a feeder is:",
+          "choices": [
+            "2 AWG",
+            "1 AWG",
+            "1/0 AWG",
+            "3/0 AWG"
+          ],
+          "answer_index": 2,
+          "explain_plain": "310.10(H)(1) permits conductors in parallel only in sizes 1/0 AWG and larger, outside narrow exceptions.",
+          "nec_ref": "310.10(H)(1)"
+        },
+        {
+          "question": "A 400 A feeder runs as two parallel sets in two raceways. The equipment grounding conductor is:",
+          "choices": [
+            "One 3 AWG copper, in either raceway",
+            "A 3 AWG copper in each raceway, sized for the full 400 A device",
+            "Two grounds whose sizes add up to the Table 250.122 size",
+            "Not required where the raceways are metallic"
+          ],
+          "answer_index": 1,
+          "explain_plain": "310.10(H)(5) with 250.122(F): each raceway gets its own equipment ground sized from Table 250.122 for the overcurrent device protecting the whole set — 3 AWG copper at 400 A.",
+          "nec_ref": "310.10(H)(5)"
+        }
+      ],
+      "code_refs": [
+        "310.10(H)(1)",
+        "310.10(H)(2)",
+        "310.10(H)(3)",
+        "310.10(H)(4)",
+        "310.10(H)(5)",
+        "310.10(H)(6)",
+        "300.3(B)(1)",
+        "250.122(F)"
+      ],
+      "rich": 1,
+      "unverified_reason": "New page added in the 2026-12-01 Chapter 3 audit against the NEC 2020 text; queued for Mike Holt verification."
+    },
+    {
       "id": "C3-310.12",
       "article": "310",
       "section": "310.12",
@@ -2437,7 +2753,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C3-310.3",
+      "prev_id": "C3-310.10(H)",
       "next_id": "C3-310.15",
       "chapter": 3,
       "why_it_exists": "A whole house never runs everything at once — cooking, cooling, laundry and water heating cycle on and off. Decades of demand data sit behind the 83%: a whole dwelling load is predictable in a way a single feeder is not. That is why the discount exists only where the conductor carries the entire load, where the diversity is real.",
@@ -4157,8 +4473,12 @@
               "30.3 cu in"
             ],
             [
-              "4-11/16 in square × 1-1/2 in deep",
+              "4-11/16 in square × 1-1/4 in deep",
               "25.5 cu in"
+            ],
+            [
+              "4-11/16 in square × 1-1/2 in deep",
+              "29.5 cu in"
             ],
             [
               "4-11/16 in square × 2-1/8 in deep",
@@ -4186,6 +4506,14 @@
           ],
           "rows": [
             [
+              "18 AWG",
+              "1.50 cu in"
+            ],
+            [
+              "16 AWG",
+              "1.75 cu in"
+            ],
+            [
               "14 AWG",
               "2.00 cu in"
             ],
@@ -4196,6 +4524,14 @@
             [
               "10 AWG",
               "2.50 cu in"
+            ],
+            [
+              "8 AWG",
+              "3.00 cu in"
+            ],
+            [
+              "6 AWG",
+              "5.00 cu in"
             ]
           ]
         },
@@ -4554,6 +4890,14 @@
           ],
           "rows": [
             [
+              "18 AWG",
+              "1.50 cu in"
+            ],
+            [
+              "16 AWG",
+              "1.75 cu in"
+            ],
+            [
               "14 AWG",
               "2.00 cu in"
             ],
@@ -4564,6 +4908,14 @@
             [
               "10 AWG",
               "2.50 cu in"
+            ],
+            [
+              "8 AWG",
+              "3.00 cu in"
+            ],
+            [
+              "6 AWG",
+              "5.00 cu in"
             ]
           ]
         }
@@ -6403,7 +6755,7 @@
       "article": "330",
       "section": "330.30",
       "title": "Securing and supporting MC cable",
-      "plain_explanation": "MC cable is secured within 12 in of each box, cabinet, or fitting, and supported at intervals of not more than 6 ft. The exceptions carry the field cases:\n• Fished through existing walls or ceilings — no securing required where the cable cannot be reached\n• A length of not more than 6 ft from the last point of support to a luminaire or other equipment within an accessible ceiling — the ceiling whip\n• Short lengths at terminals where flexibility is needed for equipment that moves or vibrates\n• Flexibility after installation — not more than 3 ft from the last point of support or securing where flexibility is needed (330.30(D)(2))\nOutside those cases, a long unsupported drape of MC across a ceiling is a violation even if it happens to be resting on the grid. The 12 in securing distance applies to cables with four or fewer conductors no larger than 10 AWG; the 6 ft support interval applies to all MC.",
+      "plain_explanation": "MC cable is secured within 12 in of each box, cabinet, or fitting, and supported at intervals of not more than 6 ft. The exceptions carry the field cases:\n• Fished through existing walls or ceilings — no securing required where the cable cannot be reached\n• A length of not more than 6 ft from the last point of support to a luminaire or other equipment within an accessible ceiling (330.30(D)(2)) — the ceiling whip\n• Short lengths at terminals where flexibility is needed for equipment that moves or vibrates\n• Flexibility after installation — not more than 3 ft from the last point of support or securing where flexibility is needed (330.30(D)(3))\nOutside those cases, a long unsupported drape of MC across a ceiling is a violation even if it happens to be resting on the grid. The 12 in securing distance applies to cables with four or fewer conductors no larger than 10 AWG; the 6 ft support interval applies to all MC.",
       "on_the_job": "On a Sharma tenant build-out in Orlando — 20 A Siemens circuits in MC over a lay-in ceiling — the run leaves the panel, straps within 12 in of the connector, then supports at 6 ft or less down the corridor. The drop to each lay-in fixture is a whip of not more than 6 ft, and that 6 ft is measured from the last real support — not from wherever the cable happened to leave the bundle. Strap MC like you mean it, with straps that fit the cable: a loose strap is not a support.",
       "sharma_note": "",
       "figure_idea": "MC run above a ceiling: strap at 12 in from the box, supports dimensioned at 6 ft, and a 6 ft whip dropping to a lay-in fixture.",
@@ -6449,7 +6801,7 @@
             ],
             [
               "Flexibility at equipment",
-              "3 ft max from the last support or securing (330.30(D)(2))"
+              "3 ft max from the last support or securing (330.30(D)(3))"
             ],
             [
               "Fished in existing walls or ceilings",
@@ -6475,8 +6827,8 @@
         },
         {
           "src": "fig/c3/C3-330.30-sub-exceptions.svg",
-          "alt": "330.30 — MC exceptions: fished runs, short flexible lengths at terminals, and 3 ft of flexibility after installation under 330.30(D)(2).",
-          "caption": "330.30 — MC exceptions: fished runs, short flexible lengths at terminals, and 3 ft of flexibility after installation under 330.30(D)(2).",
+          "alt": "330.30 — MC exceptions: fished runs, short flexible lengths at terminals, and 3 ft of flexibility after installation under 330.30(D)(3).",
+          "caption": "330.30 — MC exceptions: fished runs, short flexible lengths at terminals, and 3 ft of flexibility after installation under 330.30(D)(3).",
           "w": 900,
           "h": 714
         }
@@ -6521,7 +6873,7 @@
       ],
       "code_refs": [
         "330.30",
-        "330.30(D)(2)"
+        "330.30(D)(3)"
       ],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "rich": 1
@@ -8649,7 +9001,7 @@
       "article": "342",
       "section": "342",
       "title": "Intermediate metal conduit — IMC",
-      "plain_explanation": "IMC is the middle-weight steel raceway: thinner wall than rigid metal conduit, heavier and stronger than EMT, threaded like RMC and usable in most of the same places, including many wet and exposed locations with the right fittings. Sharma meets it mainly on commercial and service work where EMT is not tough enough and full rigid is not needed.\nThe support numbers (342.30): IMC must be fastened within 3 ft of each box, cabinet, conduit body, or other termination. For straight runs, Table 344.30(B)(2) (applied through 342.30(B)(2)) spaces supports by size:\n• 1/2 in and 3/4 in — every 10 ft\n• 1 in — every 12 ft\n• 1-1/4 in and 1-1/2 in — every 14 ft\n• 2 in — every 16 ft\n• 3 in and larger — every 20 ft\nThe 3 ft fastening distance may be increased to 5 ft where structural members do not readily permit fastening within 3 ft.",
+      "plain_explanation": "IMC is the middle-weight steel raceway: thinner wall than rigid metal conduit, heavier and stronger than EMT, threaded like RMC and usable in most of the same places, including many wet and exposed locations with the right fittings. Sharma meets it mainly on commercial and service work where EMT is not tough enough and full rigid is not needed.\nThe support numbers (342.30): IMC must be fastened within 3 ft of each box, cabinet, conduit body, or other termination. For straight runs, Table 344.30(B)(2) (applied through 342.30(B)(2)) spaces supports by size:\n• 1/2 in and 3/4 in — every 10 ft\n• 1 in — every 12 ft\n• 1-1/4 in and 1-1/2 in — every 14 ft\n• 2 in and 2-1/2 in — every 16 ft\n• 3 in and larger — every 20 ft\nThe 3 ft fastening distance may be increased to 5 ft where structural members do not readily permit fastening within 3 ft.",
       "on_the_job": "On a Sharma warehouse job in Lakeland, a 2 in IMC run crosses the ceiling: fastened within 3 ft of the panel and of each box, then supported every 16 ft — the 2 in row of the table. One trade size note that matters in the field: IMC and RMC have nearly the same outside diameter and use the same threads and fittings, but IMC's thinner wall gives it a larger inside area, so its Chapter 9, Table 4 fill values are its own — do not use the RMC row for an IMC run. Link to Chapter 9 for the actual numbers; do not re-derive them here.",
       "sharma_note": "",
       "figure_idea": "Three short raceway stubs side by side — EMT, IMC, RMC — wall thickness shown in cross-section.",
@@ -8707,7 +9059,7 @@
               "Every 14 ft"
             ],
             [
-              "2 in",
+              "2 in and 2-1/2 in",
               "Every 16 ft"
             ],
             [
@@ -13525,7 +13877,7 @@
           "rows": [
             [
               "Medium-voltage cable",
-              "328"
+              "311"
             ],
             [
               "Metal-clad cable, Type MC",
@@ -13986,6 +14338,11 @@
           "title": "Securing and supporting — general"
         },
         {
+          "id": "C3-300.13(B)",
+          "section": "300.13(B)",
+          "title": "Continuity at devices — pigtail the multiwire neutral"
+        },
+        {
           "id": "C3-300.14",
           "section": "300.14",
           "title": "Free conductor length at boxes"
@@ -13999,6 +14356,11 @@
           "id": "C3-300.18",
           "section": "300.18",
           "title": "Finish the raceway before the wire goes in"
+        },
+        {
+          "id": "C3-300.19",
+          "section": "300.19",
+          "title": "Supporting conductors in vertical raceways"
         },
         {
           "id": "C3-300.21",
@@ -14026,6 +14388,11 @@
           "id": "C3-310.3",
           "section": "310.3",
           "title": "Conductor minimums — size, material, stranding"
+        },
+        {
+          "id": "C3-310.10(H)",
+          "section": "310.10(H)",
+          "title": "Conductors in parallel"
         },
         {
           "id": "C3-310.12",
@@ -14563,6 +14930,30 @@
       ]
     },
     {
+      "term": "Cable supports, vertical raceway",
+      "ids": [
+        "C3-300.19"
+      ]
+    },
+    {
+      "term": "Conductors in parallel",
+      "ids": [
+        "C3-310.10(H)"
+      ]
+    },
+    {
+      "term": "Multiwire branch circuit, neutral continuity",
+      "ids": [
+        "C3-300.13(B)"
+      ]
+    },
+    {
+      "term": "Parallel conductors",
+      "ids": [
+        "C3-310.10(H)"
+      ]
+    },
+    {
       "term": "Parallel to framing members, 1-1/4 in setback",
       "ids": [
         "C3-300.4(D)"
@@ -14797,6 +15188,12 @@
       ]
     },
     {
+      "term": "Pigtail, neutral splice",
+      "ids": [
+        "C3-300.13(B)"
+      ]
+    },
+    {
       "term": "Plenums and ducts, wiring in",
       "ids": [
         "C3-300.22"
@@ -14850,6 +15247,12 @@
       "term": "UF cable, direct burial",
       "ids": [
         "C3-ART-340"
+      ]
+    },
+    {
+      "term": "Vertical raceway conductor supports",
+      "ids": [
+        "C3-300.19"
       ]
     },
     {

@@ -1225,7 +1225,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-300.7",
-      "next_id": "C3-300.14",
+      "next_id": "C3-300.13(B)",
       "chapter": 3,
       "edition_note": "CAMBIO NEC 2023:\n• 300.11: El cable de control Clase 3 ahora puede soportarse en la canalización de potencia del equipo que controla. En 2020, solo el cable Clase 2 tenía esa permisión. Una canalización que lleva potencia a un equipo puede sostener cable de control Clase 2 o 3 que sirva solo a ese mismo equipo (300.11(C)(2)).\nEl FBC 9.ª Ed. adopta el NEC 2023 para los permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se rigen por la regla del NEC 2020 anterior.",
       "why_it_exists": "Un tramo sin soporte se comba sobre bordes afilados, tira de lado de las terminaciones y afloja sus conexiones con los años de ciclos térmicos. En un incendio, se espera que la estructura del techo falle — todo lo amarrado a ella cae en la vía de salida y sobre los bomberos. Soportar desde la estructura mantiene el sistema eléctrico donde fue inspeccionado, por la vida del edificio.",
@@ -1350,6 +1350,98 @@
       "rich": 1
     },
     {
+      "id": "C3-300.13(B)",
+      "article": "300",
+      "section": "300.13(B)",
+      "title": "Continuidad en los dispositivos — coleta al neutro multiconductor",
+      "plain_explanation": "En un circuito ramal multiconductor — dos fases compartiendo un neutro — la continuidad del neutro no puede depender de un dispositivo. Esa es la regla de 300.13(B): donde quitar un receptáculo o un portalámparas interrumpiría el conductor puesto a tierra, los neutros se empalman dentro de la caja y el dispositivo se alimenta con una coleta corta desde ese empalme.\n• El empalme vive en la caja, no en el dispositivo: neutros unidos con conector de torsión, una coleta al terminal plateado del dispositivo.\n• Al sacar el dispositivo para reemplazarlo, el camino del neutro aguas abajo queda entero.\n• El mismo criterio cubre las tierras de equipo en la caja (250.148): quitar un dispositivo tampoco debe interrumpir la continuidad de puesta a tierra, así que las tierras se empalman con coleta de la misma manera.\n• Los circuitos ordinarios de dos hilos no están bajo esta regla: abrir una fase, o el neutro de dos hilos, al cambiar un dispositivo es una molestia, no el peligro al que apunta esta sección.",
+      "on_the_job": "Las casas Sharma llevan circuitos multiconductores donde una sola corrida 12/3 alimenta dos circuitos de cocina o baño con un neutro compartido. En cada caja de dispositivo de esa corrida, los conductores blancos se empalman con un conector de torsión y una coleta blanca llega al receptáculo. Seis meses después, cuando se cambia un receptáculo, el empalme se queda en la caja y el segundo circuito nunca pierde su neutro. Si se salta la coleta — neutro que entra por un tornillo del dispositivo y sale por el otro — al sacar ese dispositivo el neutro queda abierto para todo lo que sigue.",
+      "sharma_note": "",
+      "figure_idea": "Caja de dispositivo en un circuito multiconductor: neutros empalmados bajo un conector de torsión con una coleta blanca al receptáculo; el dispositivo mostrado a medio sacar de la caja con el empalme intacto.",
+      "related_ids": [
+        "C3-300.11",
+        "C3-300.14",
+        "C3-300.15"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-300.11",
+      "next_id": "C3-300.14",
+      "chapter": 3,
+      "edition_note": "No se encontró ningún cambio de la NEC 2023 para esta página en las fuentes públicas de cambios 2023 revisadas.\nEl FBC 9.ª ed. adopta la NEC 2023 para permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se quedan con la regla NEC 2020 de arriba.",
+      "why_it_exists": "Abrir el neutro compartido de un circuito multiconductor cargado convierte los dos circuitos de 120 V en un solo lazo en serie de 240 V a través de lo que esté conectado en ambos lados. El lado de menor carga puede ver mucho más de 120 V — la electrónica se quema, las lámparas se disparan, y la falla parece una sobretensión de la compañía eléctrica en vez de una coleta faltante. Mantener la continuidad del neutro en un empalme, independiente de cualquier dispositivo, elimina el peligro en el único momento en que ocurre: el reemplazo del dispositivo.",
+      "inspection_fails": [
+        "Neutro compartido pasado por los terminales de un receptáculo en un circuito multiconductor — la continuidad depende del dispositivo (300.13(B)).",
+        "Dispositivo retirado en un circuito multiconductor y el neutro aguas abajo dejado abierto — el empalme nunca se hizo en la caja.",
+        "Continuidad de puesta a tierra rota al retirar un dispositivo — tierras conectadas solo al dispositivo en vez de empalmadas con coleta (250.148)."
+      ],
+      "exam_trap": "La respuesta trampa hace coletas a todo, o a nada. 300.13(B) nombra un solo conductor: el conductor puesto a tierra (neutro) de un circuito ramal multiconductor. Su continuidad no debe depender de las conexiones del dispositivo. Las fases, y el neutro de un circuito ordinario de dos hilos, sí pueden llegar a los tornillos del dispositivo — el Código no exige coletas ahí.",
+      "tables": [
+        {
+          "caption": "Dónde debe vivir el empalme",
+          "headers": [
+            "Conductor",
+            "Regla"
+          ],
+          "rows": [
+            [
+              "Neutro multiconductor en un dispositivo",
+              "Empalmado en la caja; coleta al dispositivo"
+            ],
+            [
+              "Tierras de equipo en la caja",
+              "Empalmadas para que retirar el dispositivo mantenga la continuidad (250.148)"
+            ],
+            [
+              "Fases y neutros de dos hilos",
+              "Pueden llegar a los terminales del dispositivo"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-300.13-diagram-pigtail.jpg",
+          "alt": "Diagrama publicado de una caja de receptáculo: conductores de fase y neutro empalmados bajo conectores de torsión, con una coleta del empalme al dispositivo.",
+          "caption": "Empalme la corrida en la caja y lleve la coleta al dispositivo: en un circuito multiconductor el empalme del neutro — mostrado aquí bajo su conector de torsión — es lo que mantiene el neutro entero cuando sale el receptáculo. Diagrama: The Family Handyman.",
+          "w": 1200,
+          "h": 1200
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "En un circuito ramal multiconductor, el neutro en una caja de receptáculo debe:",
+          "choices": [
+            "Entrar por un tornillo y salir por el otro",
+            "Empalmarse en la caja, con una coleta al dispositivo",
+            "Pasar por los puertos traseros del dispositivo",
+            "Interrumpirse junto con las fases"
+          ],
+          "answer_index": 1,
+          "explain_plain": "300.13(B): la continuidad del conductor puesto a tierra no debe depender de la conexión de un dispositivo, así que los neutros se empalman y el dispositivo recibe una coleta.",
+          "nec_ref": "300.13(B)"
+        },
+        {
+          "question": "El peligro que previene 300.13(B) es:",
+          "choices": [
+            "Un breaker disparado al reemplazar un dispositivo",
+            "Un neutro compartido abierto que pone los dos circuitos en serie a 240 V",
+            "Una tierra de equipo perdida en un receptáculo",
+            "Retroalimentación por el neutro"
+          ],
+          "answer_index": 1,
+          "explain_plain": "Con el neutro compartido abierto, las dos cargas de 120 V quedan en serie a 240 V y los voltajes se reparten por carga — el lado ligero puede ver mucho más de 120 V.",
+          "nec_ref": "300.13(B)"
+        }
+      ],
+      "code_refs": [
+        "300.13(B)",
+        "250.148"
+      ],
+      "rich": 1,
+      "unverified_reason": "Página nueva agregada en la auditoría del Capítulo 3 del 2026-12-01 contra el texto NEC 2020; en cola para la verificación de Mike Holt."
+    },
+    {
       "id": "C3-300.14",
       "article": "300",
       "section": "300.14",
@@ -1365,7 +1457,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C3-300.11",
+      "prev_id": "C3-300.13(B)",
       "next_id": "C3-300.15",
       "chapter": 3,
       "nec2023_change": [
@@ -1634,7 +1726,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-300.15",
-      "next_id": "C3-300.21",
+      "next_id": "C3-300.19",
       "chapter": 3,
       "sharma_rule_ids": [],
       "why_it_exists": "El jalón es la hora más dura en la vida de un conductor. Una rebaba, un acople faltante o un borde afilado de caja pela el aislamiento bajo la tensión del jalón, y el daño queda escondido dentro del tramo terminado hasta que se convierte en una falla a tierra o un arco. Una canalización completa y escariada es la única que no puede dañar el cable.",
@@ -1742,6 +1834,122 @@
       "rich": 1
     },
     {
+      "id": "C3-300.19",
+      "article": "300",
+      "section": "300.19",
+      "title": "Soporte de conductores en canalizaciones verticales",
+      "plain_explanation": "Los conductores colgados en una canalización vertical alta cargan su propio peso, y pasado cierto tramo ese peso lo deben cargar soportes de cable en vez de las terminaciones de arriba. 300.19(A) fija la longitud máxima sin soporte según el tamaño y el metal del conductor, en la Tabla 300.19(A):\n• Un soporte de cable va en la parte superior de la corrida vertical, o tan cerca de arriba como sea práctico.\n• Se agregan soportes intermedios para que ningún tramo sin soporte supere el valor de la tabla para ese conductor.\n• El soporte es un soporte de cable listado — un tapón de cuña o un inserto segmentado que agarra los conductores dentro de un accesorio en el punto de halado — instalado de modo que cargue el peso sin dañar el aislamiento.\n• Las subidas cortas por debajo del valor de la tabla no necesitan soporte: el alimentador de una casa de dos pisos nunca llega ni al límite de la primera fila.",
+      "on_the_job": "Ejemplo trabajado, directo de la tabla: una subida de diez pisos con conductores de cobre 4/0 sube unos 110 ft. La Tabla 300.19(A) limita un tramo de cobre 4/0 sin soporte a 80 ft, así que la corrida lleva un soporte de cable arriba y uno intermedio cerca del medio — ningún tramo de conductor cuelga más de 80 ft de su propio peso. En el trabajo de Sharma esto aparece en subidas comerciales de mediana altura, no en casas: el accesorio de soporte se pide junto con el halado, porque debe quedar en la canalización en el punto de halado antes de que entre el cable.",
+      "sharma_note": "",
+      "figure_idea": "Corte de una canalización vertical: accesorio de soporte de cable en el punto de halado superior, un segundo a media altura, con la longitud máxima de la Tabla 300.19(A) dimensionada entre ellos.",
+      "related_ids": [
+        "C3-300.18",
+        "C3-300.11",
+        "C3-ART-300"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-300.18",
+      "next_id": "C3-300.21",
+      "chapter": 3,
+      "edition_note": "No se encontró ningún cambio de la NEC 2023 para esta página en las fuentes públicas de cambios 2023 revisadas.\nEl FBC 9.ª ed. adopta la NEC 2023 para permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se quedan con la regla NEC 2020 de arriba.",
+      "why_it_exists": "El cobre es pesado y fluye con el tiempo. Una corrida vertical larga sin soporte cuelga todo su peso de las terminaciones superiores y del aislamiento donde los conductores se doblan hacia el equipo — con los años el conductor se estira, el aislamiento se adelgaza en los puntos de doblez, y las terminaciones trabajan bajo una tracción constante para la que nunca fueron hechas. Los intervalos de la tabla mantienen el peso de cada tramo sobre un accesorio construido para agarrarlo.",
+      "inspection_fails": [
+        "Subida vertical más larga que el valor de la Tabla 300.19(A) sin ningún soporte de cable arriba.",
+        "Un soporte arriba en una subida de cobre 4/0 de 110 ft y ninguno en el medio — el tramo sin soporte sigue pasando de 80 ft.",
+        "Conductores apoyados en sus terminaciones, o con cinta y amarres, en vez de un soporte de cable listado."
+      ],
+      "exam_trap": "Dos trampas. Primera, leer la columna del metal equivocado: el aluminio y el aluminio revestido de cobre permiten tramos sin soporte mucho más largos que el cobre en los tamaños medios — 200 ft contra 100 ft para 6 AWG a 1/0 — así que las columnas no son intercambiables. Segunda, tratar el valor de la tabla como la subida total permitida: el límite es por tramo sin soporte, y los soportes intermedios lo reinician.",
+      "tables": [
+        {
+          "caption": "Tabla 300.19(A) — longitud máxima sin soporte",
+          "headers": [
+            "Tamaño del conductor",
+            "Aluminio o aluminio revestido de cobre",
+            "Cobre"
+          ],
+          "rows": [
+            [
+              "18 AWG a 8 AWG",
+              "100 ft",
+              "100 ft"
+            ],
+            [
+              "6 AWG a 1/0 AWG",
+              "200 ft",
+              "100 ft"
+            ],
+            [
+              "2/0 AWG a 4/0 AWG",
+              "180 ft",
+              "80 ft"
+            ],
+            [
+              "Más de 4/0 a 350 kcmil",
+              "135 ft",
+              "60 ft"
+            ],
+            [
+              "Más de 350 a 500 kcmil",
+              "120 ft",
+              "50 ft"
+            ],
+            [
+              "Más de 500 a 750 kcmil",
+              "95 ft",
+              "40 ft"
+            ],
+            [
+              "Más de 750 kcmil",
+              "85 ft",
+              "35 ft"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-300.19-photo-cable-supports.jpg",
+          "alt": "Fotografía de accesorios de soporte de cable para canalizaciones verticales: cuerpos roscados con insertos aislantes de varios orificios y un tapón de cuña.",
+          "caption": "El accesorio que carga la subida: un soporte de cable agarra los conductores dentro del accesorio de la canalización — tapón de cuña e inserto aislante — para que el peso nunca cuelgue de las terminaciones. Foto: O-Z/Gedney (Emerson).",
+          "w": 425,
+          "h": 425
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "Una canalización vertical lleva conductores de cobre de 500 kcmil. El tramo sin soporte más largo que permite la Tabla 300.19(A) es:",
+          "choices": [
+            "35 ft",
+            "40 ft",
+            "50 ft",
+            "60 ft"
+          ],
+          "answer_index": 2,
+          "explain_plain": "Más de 350 a 500 kcmil en cobre: 50 ft. Un soporte arriba, más los intermedios para que ningún tramo corra más largo.",
+          "nec_ref": "Table 300.19(A)"
+        },
+        {
+          "question": "Los soportes de cable en una canalización vertical se requieren:",
+          "choices": [
+            "Cada 25 ft sin importar el tamaño",
+            "Arriba de la corrida, con intermedios según haga falta para mantener las longitudes sin soporte dentro de la Tabla 300.19(A)",
+            "Solo donde la canalización cambia de dirección",
+            "Solo para conductores de aluminio"
+          ],
+          "answer_index": 1,
+          "explain_plain": "300.19(A): un soporte arriba o tan cerca como sea práctico, y soportes intermedios para que las longitudes apoyadas se queden dentro de la tabla.",
+          "nec_ref": "300.19(A)"
+        }
+      ],
+      "code_refs": [
+        "300.19(A)",
+        "Table 300.19(A)"
+      ],
+      "rich": 1,
+      "unverified_reason": "Página nueva agregada en la auditoría del Capítulo 3 del 2026-12-01 contra el texto NEC 2020; en cola para la verificación de Mike Holt."
+    },
+    {
       "id": "C3-300.21",
       "article": "300",
       "section": "300.21",
@@ -1755,7 +1963,7 @@
       ],
       "florida_note": "Los sistemas cortafuego son específicos para cada conjunto; los inspectores de Florida en trabajo multifamiliar y comercial con clasificación los revisan por su listado, no por el color.",
       "verified": true,
-      "prev_id": "C3-300.18",
+      "prev_id": "C3-300.19",
       "next_id": "C3-300.22",
       "chapter": 3,
       "edition_note": "CAMBIO NEC 2023:\nNo se encontró ningún cambio del NEC 2023 para esta página en las fuentes públicas de cambios de 2023 revisadas.\nEl FBC 9.ª Ed. adopta el NEC 2023 para los permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se rigen por la regla del NEC 2020 anterior.",
@@ -2311,7 +2519,7 @@
       "florida_note": "",
       "verified": true,
       "prev_id": "C3-ART-310",
-      "next_id": "C3-310.12",
+      "next_id": "C3-310.10(H)",
       "chapter": 3,
       "sharma_rule_ids": [
         "S-10"
@@ -2419,6 +2627,114 @@
       "rich": 1
     },
     {
+      "id": "C3-310.10(H)",
+      "article": "310",
+      "section": "310.10(H)",
+      "title": "Conductores en paralelo",
+      "plain_explanation": "Los servicios y alimentadores grandes se construyen con conjuntos en paralelo: dos o más conductores por fase, unidos en ambos extremos, compartiendo la carga. 310.10(H) lo permite solo bajo una disciplina estricta de igualdad:\n• Tamaño mínimo: los conductores en paralelo deben ser 1/0 AWG o mayores (310.10(H)(1)). Existen excepciones estrechas — los conductores de potencia de control en la misma canalización, cada uno capaz de cargar toda la carga, son la común.\n• Las cinco igualdades (310.10(H)(2)): dentro de cada conjunto de fase, neutro o puesto a tierra, todo conductor tiene la misma longitud, el mismo material, el mismo tamaño en circular mils, el mismo tipo de aislamiento, y termina de la misma manera.\n• Canalizaciones o cables separados (310.10(H)(3)): cada uno lleva el mismo número de conductores con las mismas características eléctricas — y cada canalización lleva un conjunto completo: un conductor de cada fase, el neutro donde se use, y la tierra de equipo (300.3(B)(1)).\n• Ajuste (310.10(H)(4)): cada conductor de un conjunto en paralelo cuenta como conductor portador de corriente bajo 310.15(C)(1).\n• Tierras (310.10(H)(5)): un conductor de puesta a tierra de equipo va en cada canalización, dimensionado desde la Tabla 250.122 para el dispositivo de sobrecorriente completo que protege todo el conjunto — las tierras en sí no tienen que ser 1/0. Los puentes de unión siguen 250.102 (310.10(H)(6)).",
+      "on_the_job": "Un alimentador comercial de 400 A como dos conjuntos en paralelo de cobre 3/0: cada 3/0 es un conductor de 200 A a 75 °C, y dos conjuntos hacen 400 A. Cada uno de los dos conduits lleva un conjunto completo — A, B, C y neutro — cortado a la misma longitud del mismo rollo, conectado de la misma manera en ambos extremos, y cada conduit lleva su propia tierra de equipo de cobre 3 AWG, el tamaño de la Tabla 250.122 para un dispositivo de 400 A. Corte un conjunto unos pies más corto para aprovechar el final de un rollo y ese conjunto cargará más de su mitad de la carga por la vida entera del trabajo.",
+      "sharma_note": "No confunda esto con el esquema residencial de 400 A de Sharma: dos paneles de 200 A, cada uno alimentado por su propia acometida separada de 200 A — dos servicios lado a lado, no un conjunto de conductores en paralelo.",
+      "figure_idea": "Dos conduits lado a lado, cada uno con un conjunto completo (A, B, C, N) del mismo tamaño y longitud, llegando a terminales comunes; una nota sobre la tierra de equipo en cada conduit.",
+      "related_ids": [
+        "C3-310.3",
+        "C3-310.12",
+        "C3-310.16",
+        "C3-300.3"
+      ],
+      "florida_note": "",
+      "verified": false,
+      "prev_id": "C3-310.3",
+      "next_id": "C3-310.12",
+      "chapter": 3,
+      "edition_note": "No se encontró ningún cambio de la NEC 2023 para esta página en las fuentes públicas de cambios 2023 revisadas.\nEl FBC 9.ª ed. adopta la NEC 2023 para permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se quedan con la regla NEC 2020 de arriba.",
+      "why_it_exists": "Los conductores en paralelo comparten la corriente como las resistencias en paralelo: el camino de menor resistencia toma la mayor corriente. Un tramo más corto y mejor terminado carga en silencio más de su parte, se sobrecalienta y envejece temprano — mientras su gemelo, holgazaneando al lado, hace que el total se vea bien en la pinza amperimétrica en los terminales. Las cinco igualdades existen para que el reparto se quede parejo, y la tierra de tamaño completo en cada canalización existe para que una falla en cualquier canalización tenga su propio camino de baja impedancia de regreso.",
+      "inspection_fails": [
+        "Conjuntos en paralelo de longitudes distintas conectados a los mismos terminales — el conjunto corto carga la carga (310.10(H)(2)).",
+        "Conductor de puesta a tierra de equipo en una sola canalización de una corrida en paralelo (310.10(H)(5), 250.122(F)).",
+        "Conductores de una fase repartidos de forma desigual entre canalizaciones, de modo que una canalización no lleva un conjunto completo (300.3(B)(1)).",
+        "Conductores menores de 1/0 AWG en paralelo como alimentador (310.10(H)(1))."
+      ],
+      "exam_trap": "Tres trampas. Primera, el tamaño: dos conductores 2 AWG en paralelo para un alimentador es una violación — el mínimo es 1/0 AWG. Segunda, las tierras: cada canalización de una corrida en paralelo recibe una tierra de equipo completa de la Tabla 250.122 — no una sola tierra en una canalización, ni una tierra dividida entre el número de conjuntos. Tercera, mezclar: un conjunto de cobre y uno de aluminio, o conjuntos de longitudes distintas, no cumplen las reglas de igualdad aunque el total de circular mils sume.",
+      "tables": [
+        {
+          "caption": "La lista de verificación del paralelo — 310.10(H)",
+          "headers": [
+            "Requisito",
+            "Regla"
+          ],
+          "rows": [
+            [
+              "Tamaño mínimo",
+              "1/0 AWG y mayores"
+            ],
+            [
+              "Dentro de cada conjunto",
+              "Misma longitud, material, tamaño, aislamiento y terminación"
+            ],
+            [
+              "Canalizaciones separadas",
+              "Mismas características; un conjunto completo en cada canalización"
+            ],
+            [
+              "Ajuste de ampacidad",
+              "Cada conductor cuenta (310.15(C)(1))"
+            ],
+            [
+              "Tierra de equipo",
+              "Tamaño completo de la Tabla 250.122 en cada canalización"
+            ]
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "src": "fig/c3/C3-310.10H-photo-parallel-switchgear.jpg",
+          "alt": "Fotografía dentro de una sección de switchgear: cuatro conductores en paralelo conectados a cada barra de fase rotulada — A, B, C y N — entrando por conduits separados abajo.",
+          "caption": "Conjuntos en paralelo conectados: cada barra de fase toma cuatro conductores iguales, marcados por fase, un conjunto por conduit abajo — mismo tamaño, misma longitud, mismas terminaciones, con una tierra de equipo completa en cada corrida. Foto: Burlingame Brothers.",
+          "w": 810,
+          "h": 1080
+        }
+      ],
+      "page_quiz": [
+        {
+          "question": "El tamaño de conductor más pequeño permitido en paralelo para un alimentador es:",
+          "choices": [
+            "2 AWG",
+            "1 AWG",
+            "1/0 AWG",
+            "3/0 AWG"
+          ],
+          "answer_index": 2,
+          "explain_plain": "310.10(H)(1) permite conductores en paralelo solo en tamaños 1/0 AWG y mayores, fuera de excepciones estrechas.",
+          "nec_ref": "310.10(H)(1)"
+        },
+        {
+          "question": "Un alimentador de 400 A corre como dos conjuntos en paralelo en dos canalizaciones. El conductor de puesta a tierra de equipo es:",
+          "choices": [
+            "Un cobre 3 AWG, en cualquiera de las canalizaciones",
+            "Un cobre 3 AWG en cada canalización, dimensionado para el dispositivo completo de 400 A",
+            "Dos tierras cuyos tamaños sumen el tamaño de la Tabla 250.122",
+            "No se requiere donde las canalizaciones son metálicas"
+          ],
+          "answer_index": 1,
+          "explain_plain": "310.10(H)(5) con 250.122(F): cada canalización recibe su propia tierra de equipo dimensionada desde la Tabla 250.122 para el dispositivo que protege todo el conjunto — cobre 3 AWG a 400 A.",
+          "nec_ref": "310.10(H)(5)"
+        }
+      ],
+      "code_refs": [
+        "310.10(H)(1)",
+        "310.10(H)(2)",
+        "310.10(H)(3)",
+        "310.10(H)(4)",
+        "310.10(H)(5)",
+        "310.10(H)(6)",
+        "300.3(B)(1)",
+        "250.122(F)"
+      ],
+      "rich": 1,
+      "unverified_reason": "Página nueva agregada en la auditoría del Capítulo 3 del 2026-12-01 contra el texto NEC 2020; en cola para la verificación de Mike Holt."
+    },
+    {
       "id": "C3-310.12",
       "article": "310",
       "section": "310.12",
@@ -2437,7 +2753,7 @@
       ],
       "florida_note": "",
       "verified": true,
-      "prev_id": "C3-310.3",
+      "prev_id": "C3-310.10(H)",
       "next_id": "C3-310.15",
       "chapter": 3,
       "why_it_exists": "Una casa completa nunca funciona con todo encendido a la vez — la cocina, el aire acondicionado, la lavandería y el calentador de agua entran y salen por ciclos. Décadas de datos de demanda respaldan el 83%: la carga de una vivienda completa es predecible de una manera que un solo alimentador no lo es. Por eso el descuento existe solo donde el conductor lleva la carga completa, donde la diversidad es real.",
@@ -4157,8 +4473,12 @@
               "30.3 cu in"
             ],
             [
-              "Cuadrada de 4-11/16 in × 1-1/2 in de prof.",
+              "Cuadrada de 4-11/16 in × 1-1/4 in de prof.",
               "25.5 cu in"
+            ],
+            [
+              "Cuadrada de 4-11/16 in × 1-1/2 in de prof.",
+              "29.5 cu in"
             ],
             [
               "Cuadrada de 4-11/16 in × 2-1/8 in de prof.",
@@ -4186,6 +4506,14 @@
           ],
           "rows": [
             [
+              "18 AWG",
+              "1.50 cu in"
+            ],
+            [
+              "16 AWG",
+              "1.75 cu in"
+            ],
+            [
               "14 AWG",
               "2.00 cu in"
             ],
@@ -4196,6 +4524,14 @@
             [
               "10 AWG",
               "2.50 cu in"
+            ],
+            [
+              "8 AWG",
+              "3.00 cu in"
+            ],
+            [
+              "6 AWG",
+              "5.00 cu in"
             ]
           ]
         },
@@ -4554,6 +4890,14 @@
           ],
           "rows": [
             [
+              "18 AWG",
+              "1.50 cu in"
+            ],
+            [
+              "16 AWG",
+              "1.75 cu in"
+            ],
+            [
               "14 AWG",
               "2.00 cu in"
             ],
@@ -4564,6 +4908,14 @@
             [
               "10 AWG",
               "2.50 cu in"
+            ],
+            [
+              "8 AWG",
+              "3.00 cu in"
+            ],
+            [
+              "6 AWG",
+              "5.00 cu in"
             ]
           ]
         }
@@ -6403,7 +6755,7 @@
       "article": "330",
       "section": "330.30",
       "title": "Soporte y fijación del cable MC",
-      "plain_explanation": "El cable MC se asegura a no más de 12 in de cada caja, gabinete o accesorio, y se apoya a intervalos de no más de 6 ft. Las excepciones cubren los casos de campo:\n• Tendido por pesca a través de paredes o techos existentes — no se requiere asegurarlo donde no se puede alcanzar el cable\n• Un tramo de no más de 6 ft desde el último punto de apoyo hasta una luminaria u otro equipo dentro de un techo accesible — el látigo de techo\n• Tramos cortos en las terminales donde se necesita flexibilidad para equipos que se mueven o vibran\n• Flexibilidad después de la instalación — no más de 3 ft desde el último punto de apoyo o aseguramiento donde se necesita flexibilidad (330.30(D)(2))\nFuera de esos casos, un tramo largo de MC sin apoyo, colgando sobre un techo, es una violación aunque quede apoyado sobre la rejilla. La distancia de aseguramiento de 12 in aplica a cables de cuatro conductores o menos, no mayores de 10 AWG; el intervalo de apoyo de 6 ft aplica a todo el MC.",
+      "plain_explanation": "El cable MC se asegura a no más de 12 in de cada caja, gabinete o accesorio, y se apoya a intervalos de no más de 6 ft. Las excepciones cubren los casos de campo:\n• Tendido por pesca a través de paredes o techos existentes — no se requiere asegurarlo donde no se puede alcanzar el cable\n• Un tramo de no más de 6 ft desde el último punto de apoyo hasta una luminaria u otro equipo dentro de un techo accesible (330.30(D)(2)) — el látigo de techo\n• Tramos cortos en las terminales donde se necesita flexibilidad para equipos que se mueven o vibran\n• Flexibilidad después de la instalación — no más de 3 ft desde el último punto de apoyo o aseguramiento donde se necesita flexibilidad (330.30(D)(3))\nFuera de esos casos, un tramo largo de MC sin apoyo, colgando sobre un techo, es una violación aunque quede apoyado sobre la rejilla. La distancia de aseguramiento de 12 in aplica a cables de cuatro conductores o menos, no mayores de 10 AWG; el intervalo de apoyo de 6 ft aplica a todo el MC.",
       "on_the_job": "En una remodelación comercial de Sharma en Orlando — circuitos de 20 A Siemens en MC sobre un techo suspendido — el tendido sale del panel, se amarra a no más de 12 in del conector y luego se apoya a 6 ft o menos por el pasillo. La bajada a cada luminaria empotrada es un látigo de no más de 6 ft, y esos 6 ft se miden desde el último apoyo real — no desde donde el cable salió del mazo. Amarre el MC como se debe, con amarres que ajusten al cable: un amarre flojo no es un apoyo.",
       "sharma_note": "",
       "figure_idea": "Tramo de MC sobre un techo: abrazadera a 12 in de la caja, soportes dimensionados a 6 ft y un látigo de 6 ft bajando a una luminaria empotrada.",
@@ -6449,7 +6801,7 @@
             ],
             [
               "Flexibilidad en el equipo",
-              "3 ft máximo desde el último apoyo o aseguramiento (330.30(D)(2))"
+              "3 ft máximo desde el último apoyo o aseguramiento (330.30(D)(3))"
             ],
             [
               "Pescado en paredes o techos existentes",
@@ -6475,8 +6827,8 @@
         },
         {
           "src": "fig/c3/C3-330.30-sub-exceptions.svg",
-          "alt": "330.30 — Excepciones del MC: corridas pescadas, tramos cortos flexibles en terminales, y 3 ft de flexibilidad tras la instalación bajo 330.30(D)(2).",
-          "caption": "330.30 — Excepciones del MC: corridas pescadas, tramos cortos flexibles en terminales, y 3 ft de flexibilidad tras la instalación bajo 330.30(D)(2).",
+          "alt": "330.30 — Excepciones del MC: corridas pescadas, tramos cortos flexibles en terminales, y 3 ft de flexibilidad tras la instalación bajo 330.30(D)(3).",
+          "caption": "330.30 — Excepciones del MC: corridas pescadas, tramos cortos flexibles en terminales, y 3 ft de flexibilidad tras la instalación bajo 330.30(D)(3).",
           "w": 900,
           "h": 714
         }
@@ -6521,7 +6873,7 @@
       ],
       "code_refs": [
         "330.30",
-        "330.30(D)(2)"
+        "330.30(D)(3)"
       ],
       "edition_note": "CAMBIO NEC 2023:\nNo se encontró ningún cambio del NEC 2023 para esta página en las fuentes públicas de cambios de 2023 revisadas.\nEl FBC 9.ª Ed. adopta el NEC 2023 para los permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se rigen por la regla del NEC 2020 anterior.",
       "rich": 1
@@ -8649,7 +9001,7 @@
       "article": "342",
       "section": "342",
       "title": "Tubo conduit metálico intermedio — IMC",
-      "plain_explanation": "El IMC es el raceway de acero de peso intermedio: pared más delgada que el conduit metálico rígido, más pesado y fuerte que el EMT, roscado como el RMC y utilizable en la mayoría de los mismos lugares, incluidos muchos lugares húmedos y expuestos con los accesorios correctos. Sharma lo encuentra sobre todo en trabajo comercial y de acometidas donde el EMT no es suficientemente resistente y el rígido completo no hace falta.\nLos números de apoyo (342.30): el IMC debe fijarse a no más de 3 ft de cada caja, gabinete, cuerpo de conduit u otra terminación. Para tendidos rectos, la Tabla 344.30(B)(2) (aplicada a través de 342.30(B)(2)) espacia los apoyos por tamaño:\n• 1/2 in y 3/4 in — cada 10 ft\n• 1 in — cada 12 ft\n• 1-1/4 in y 1-1/2 in — cada 14 ft\n• 2 in — cada 16 ft\n• 3 in y mayores — cada 20 ft\nLa distancia de fijación de 3 ft puede aumentarse a 5 ft donde los miembros estructurales no permitan fácilmente fijar a menos de 3 ft.",
+      "plain_explanation": "El IMC es el raceway de acero de peso intermedio: pared más delgada que el conduit metálico rígido, más pesado y fuerte que el EMT, roscado como el RMC y utilizable en la mayoría de los mismos lugares, incluidos muchos lugares húmedos y expuestos con los accesorios correctos. Sharma lo encuentra sobre todo en trabajo comercial y de acometidas donde el EMT no es suficientemente resistente y el rígido completo no hace falta.\nLos números de apoyo (342.30): el IMC debe fijarse a no más de 3 ft de cada caja, gabinete, cuerpo de conduit u otra terminación. Para tendidos rectos, la Tabla 344.30(B)(2) (aplicada a través de 342.30(B)(2)) espacia los apoyos por tamaño:\n• 1/2 in y 3/4 in — cada 10 ft\n• 1 in — cada 12 ft\n• 1-1/4 in y 1-1/2 in — cada 14 ft\n• 2 in y 2-1/2 in — cada 16 ft\n• 3 in y mayores — cada 20 ft\nLa distancia de fijación de 3 ft puede aumentarse a 5 ft donde los miembros estructurales no permitan fácilmente fijar a menos de 3 ft.",
       "on_the_job": "En un trabajo de bodega de Sharma en Lakeland, un tendido de IMC de 2 in cruza el techo: fijado a no más de 3 ft del panel y de cada caja, y luego apoyado cada 16 ft — la fila de 2 in de la tabla. Una nota de tamaño comercial que importa en el campo: el IMC y el RMC tienen casi el mismo diámetro exterior y usan las mismas roscas y accesorios, pero la pared más delgada del IMC le da un área interior mayor, así que sus valores de llenado de la Tabla 4 del Capítulo 9 son propios — no use la fila del RMC para un tendido de IMC. Enlace al Capítulo 9 para los números reales; no los vuelva a derivar aquí.",
       "sharma_note": "",
       "figure_idea": "Tres trozos cortos de canalización lado a lado — EMT, IMC, RMC — con el espesor de pared mostrado en corte transversal.",
@@ -8707,7 +9059,7 @@
               "Cada 14 ft"
             ],
             [
-              "2 in",
+              "2 in y 2-1/2 in",
               "Cada 16 ft"
             ],
             [
@@ -13525,7 +13877,7 @@
           "rows": [
             [
               "Cable de media tensión",
-              "328"
+              "311"
             ],
             [
               "Cable con armadura metálica, Tipo MC",
@@ -13986,6 +14338,11 @@
           "title": "Sujeción y soporte — general"
         },
         {
+          "id": "C3-300.13(B)",
+          "section": "300.13(B)",
+          "title": "Continuidad en los dispositivos — coleta al neutro multiconductor"
+        },
+        {
           "id": "C3-300.14",
           "section": "300.14",
           "title": "Largo libre de conductor en las cajas"
@@ -13999,6 +14356,11 @@
           "id": "C3-300.18",
           "section": "300.18",
           "title": "Termine la canalización antes de meter el cable"
+        },
+        {
+          "id": "C3-300.19",
+          "section": "300.19",
+          "title": "Soporte de conductores en canalizaciones verticales"
         },
         {
           "id": "C3-300.21",
@@ -14026,6 +14388,11 @@
           "id": "C3-310.3",
           "section": "310.3",
           "title": "Mínimos del conductor — tamaño, material, trenzado"
+        },
+        {
+          "id": "C3-310.10(H)",
+          "section": "310.10(H)",
+          "title": "Conductores en paralelo"
         },
         {
           "id": "C3-310.12",
@@ -14563,6 +14930,24 @@
       ]
     },
     {
+      "term": "Circuito ramal multiconductor, continuidad del neutro",
+      "ids": [
+        "C3-300.13(B)"
+      ]
+    },
+    {
+      "term": "Coleta, empalme del neutro",
+      "ids": [
+        "C3-300.13(B)"
+      ]
+    },
+    {
+      "term": "Conductores en paralelo",
+      "ids": [
+        "C3-310.10(H)"
+      ]
+    },
+    {
       "term": "Parallel to framing members, 1-1/4 in setback",
       "ids": [
         "C3-300.4(D)"
@@ -14832,6 +15217,18 @@
       "ids": [
         "C3-ART-338",
         "C3-338.10(B)(4)"
+      ]
+    },
+    {
+      "term": "Soportes de cable, canalización vertical",
+      "ids": [
+        "C3-300.19"
+      ]
+    },
+    {
+      "term": "Soportes de conductores en canalizaciones verticales",
+      "ids": [
+        "C3-300.19"
       ]
     },
     {
