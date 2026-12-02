@@ -119,8 +119,12 @@ function courseRootHtml() {
       `<a class="tr-card" href="#/course/page/${p.id}"><span class="tr-card__t">${$esc(p.title)}</span><span class="tr-card__s">${$esc(p.blurb)}</span></a>`).join("");
     return `<div class="tr-sec">${$esc(g.title)}</div>${cards}`;
   }).join("");
+  const pp = JSON.parse(localStorage.getItem("training-path-progress") || "{}");
+  const pdone = Object.keys(pp).length;
+  const pathCard = `<div class="tr-sec">${t("New here?")}</div><a class="tr-card" href="#/path"><span class="tr-card__t">${t("New Hire Path")}</span><span class="tr-card__s">${pdone ? tf("{d} of 60 days done", { d: pdone }) : t("12 weeks · 60 days · about an hour a day")}</span><span class="tr-card__m">${t("Lesson, two Field Book topics, and a doubled quiz every day")}</span></a>`;
   return `<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Rough-In Course")}</h1><p class="sk-note">${t("For helpers and apprentices — Sharma residential new construction")}</p></div></div>
   ${askCard}
+  ${pathCard}
   <p class="tr-reviewed">${$esc(REVIEWED)}</p>
   <div class="tr-sec">${t("Training modules")}</div>${mods}
   <div class="tr-sec">${t("Residential rough-in, step by step")}</div>${groups}
@@ -731,6 +735,23 @@ async function quizBank(bank) {
     const m = MODULES.find(x => x.id === bank.slice(4));
     return m ? { title: tf("Module {n} — {title}", { n: m.number, title: m.title }), qs: m.quiz.map(q => normQ(q, "module")), module: m } : null;
   }
+  if (bank.startsWith("nh:")) {
+    const path = await ensurePath();
+    const day = path && path.days.find(d => d.id === bank.slice(3));
+    if (!day) return null;
+    let qs = [];
+    for (const src of day.quiz) {
+      if (src.m) {
+        const m = MODULES.find(x => x.id === src.m);
+        if (m) { const from = src.from || 0; qs = qs.concat(m.quiz.slice(from, src.n != null ? from + src.n : undefined).map(q => normQ(q, "module"))); }
+      } else if (src.c) {
+        const e = await ensureChapter(src.c);
+        if (e) { let pool = e.quiz || []; if (src.a) pool = pool.filter(q => src.a.includes(String(q.article))); qs = qs.concat(pool.slice(0, src.n != null ? src.n : pool.length).map(q => normQ(q, "chapter"))); }
+      }
+    }
+    const ix = path.days.indexOf(day);
+    return { title: tf("Week {w} — {title}", { w: day.week, title: day.title }), qs, pathDay: day, nextDay: path.days[ix + 1] || null };
+  }
   if (bank === "nec") {
     const top = await ensureTop();
     return { title: t("NEC practice quiz"), qs: ((top.quiz && top.quiz.questions) || []).map(q => normQ(q, "nec")) };
@@ -771,11 +792,16 @@ function startQuiz(page, bank) {
           scores[b.module.id] = { pct, when: new Date().toISOString() };
           localStorage.setItem("training-module-scores", JSON.stringify(scores));
         }
+        if (b.pathDay) {
+          const store = JSON.parse(localStorage.getItem("training-path-progress") || "{}");
+          store[b.pathDay.id] = { pct, score: state.score, total: b.qs.length, when: new Date().toISOString() };
+          localStorage.setItem("training-path-progress", JSON.stringify(store));
+        }
         page.html(`<div class="tr-wrap"><h1 class="tr-h1">${$esc(b.title)}</h1>
         <p class="tr-score">${tf("{s} of {n} — {p}%", { s: state.score, n: b.qs.length, p: pct })}</p>
-        ${b.module ? `<p class="tr-note">${pct >= PASS_PCT ? t("Passed. Nice work.") : tf("Not yet — {p}% to pass. Review the module and try again.", { p: PASS_PCT })}</p>` : `<p class="tr-note">${t("Practice only — no pass mark on this one.")}</p>`}
-        <a class="tr-btn" href="#/quiz/${bank}">${t("Retake the quiz")}</a>
-        <a class="tr-btn tr-btn--ghost" href="#/quizzes">${t("All quizzes")}</a></div>`);
+        ${b.module ? `<p class="tr-note">${pct >= PASS_PCT ? t("Passed. Nice work.") : tf("Not yet — {p}% to pass. Review the module and try again.", { p: PASS_PCT })}</p>` : b.pathDay ? `<p class="tr-note">${t("Day complete — the quiz is the proof. Your score is saved in the path.")}</p>` : `<p class="tr-note">${t("Practice only — no pass mark on this one.")}</p>`}
+        ${b.pathDay ? `<a class="tr-btn" href="#/path/day/${b.pathDay.id}">${t("Back to this day")}</a>${b.nextDay ? `<a class="tr-btn tr-btn--ghost" href="#/path/day/${b.nextDay.id}">${t("Next day")}</a>` : `<a class="tr-btn tr-btn--ghost" href="#/path">${t("Back to the path")}</a>`}` : `<a class="tr-btn" href="#/quiz/${bank}">${t("Retake the quiz")}</a>
+        <a class="tr-btn tr-btn--ghost" href="#/quizzes">${t("All quizzes")}</a>`}</div>`);
         return;
       }
       const q = b.qs[state.i];
@@ -805,9 +831,141 @@ function startQuiz(page, bank) {
   });
 }
 
+/* ---------------- New Hire Path (12 weeks × 5 days, intensive) ----------------
+   One hour a day, Mon–Fri: a 30-minute anchor lesson, TWO Field Book topics,
+   the depth layers of those pages (why it exists / exam trap / inspection
+   fails) on the day screen itself, and a doubled quiz drawn from the module
+   and chapter banks. The quiz is the completion proof — a day counts done
+   when its quiz is taken; Friday's quiz is cumulative for the week.
+   Progress (days, scores, streak) saves on this device only, the same
+   pattern as module scores and checklist ticks.
+   Data: data/path.json, with data/path.es.json as its full Spanish twin. */
+let PATH = null;
+async function ensurePath() {
+  if (PATH) return PATH;
+  let d = null;
+  if (LANG === "es") { try { const r = await fetch("data/path.es.json?v=1"); if (r.ok) d = await r.json(); } catch (e) {} }
+  if (!d) { try { const r = await fetch("data/path.json?v=1"); if (r.ok) d = await r.json(); } catch (e) {} }
+  PATH = d;
+  return PATH;
+}
+const pathProg = () => JSON.parse(localStorage.getItem("training-path-progress") || "{}");
+const DOWS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+function pathStreak(days, prog) {
+  let last = -1;
+  days.forEach((d, i) => { if (prog[d.id]) last = i; });
+  if (last < 0) return 0;
+  let s = 0;
+  for (let i = last; i >= 0 && prog[days[i].id]; i--) s++;
+  return s;
+}
+function lessonTarget(L) {
+  if (!L) return null;
+  if (L.k === "mod") { const m = MODULES.find(x => x.id === L.id); return m ? { href: "#/course/module/" + m.id, title: tf("Module {n} — {title}", { n: m.number, title: m.title }), kind: t("Training module") } : null; }
+  if (L.k === "page") { const p = ROUGHIN_PAGES.find(x => x.id === L.id); return p ? { href: "#/course/page/" + p.id, title: p.title, kind: t("Rough-in page") } : null; }
+  if (L.k === "howto") { const tp = TOPICS.find(x => x.id === L.id); return tp ? { href: "#/howtos/topic/" + tp.id, title: tp.title, kind: t("Guide topic") } : null; }
+  if (L.k === "lesson") { const l = HOWTO_LESSONS.find(x => x.dir === L.id); return l ? { href: "howtos/" + l.dir + "/" + (LANG === "es" ? "index.es.html" : ""), title: t(l.title), kind: t("Diagram lesson") } : null; }
+  if (L.k === "book") { const hit = bookSectionLight(L.id); return hit ? { href: "#/code/page/" + L.id, title: hit.s.title, kind: t("Field Book page") } : null; }
+  return null;
+}
+async function topicTarget(tp) {
+  if (tp.k === "page") { const hit = bookSectionLight(tp.id); return hit ? { href: "#/code/page/" + tp.id, title: hit.s.title, sub: "NEC " + (hit.s.section || "") } : null; }
+  const [top, v1] = await Promise.all([ensureTop(), ensureV1()]);
+  const it = [...((top.lookup && top.lookup.topics) || []), ...(v1.lookup || [])].find(x => x.id === tp.id);
+  return it ? { href: "#/code/topic/" + tp.id, title: it.title || it.question || tp.id, sub: it.cite || it.nec_ref || "" } : null;
+}
+async function pathRootFill(page) {
+  const path = await ensurePath();
+  if (!path) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("New Hire Path")}</h1><p class="tr-note">${t("The path did not load.")}</p></div>`); return; }
+  const prog = pathProg();
+  const days = path.days;
+  const doneCount = days.filter(d => prog[d.id]).length;
+  const cur = days.find(d => !prog[d.id]);
+  let html = `<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("New Hire Path")}</h1><p class="sk-note">${t("One hour a day, Monday to Friday: a 30-minute lesson, two Field Book topics, and a doubled quiz. A day counts as done when its quiz is taken — the quiz is the proof.")}</p></div></div>
+  <div class="tr-card"><span class="tr-card__t">${tf("{d} of {n} days done", { d: doneCount, n: days.length })}</span><span class="tr-card__s">${tf("Day streak: {s}", { s: pathStreak(days, prog) })}</span><div class="tr-bar"><div class="tr-bar__fill" style="width:${Math.round(100 * doneCount / days.length)}%"></div></div></div>
+  ${cur ? `<a class="tr-btn" href="#/path/day/${cur.id}">${tf("Continue — Week {w}, {dow}", { w: cur.week, dow: t(DOWS[cur.dow - 1]) })}</a>` : `<p class="tr-note">${t("Path complete — nice work. Retake any day's quiz to sharpen up.")}</p>`}
+  <a class="tr-card" href="#/path/summary"><span class="tr-card__t">${t("Weekly summary")}</span><span class="tr-card__s">${t("Days done and scores, one line per week — show your lead")}</span></a>`;
+  for (const ph of path.phases) {
+    html += `<div class="tr-sec">${tf("Phase {n} — {name}", { n: ph.n, name: $esc(ph.name) })}</div><p class="tr-note">${$esc(ph.sub)}</p>`;
+    for (const w of ph.weeks) {
+      html += `<div class="tr-sec" style="font-size:20px">${tf("Week {n}", { n: w })}</div>`;
+      html += days.filter(d => d.week === w).map(d => {
+        const rec = prog[d.id];
+        const pill = rec ? `<span class="tr-pill ${rec.pct >= PASS_PCT ? "tr-pill--ok" : "tr-pill--warn"}">${rec.pct}%</span>` : (cur && d.id === cur.id ? `<span class="tr-pill tr-pill--warn">${t("Today")}</span>` : "");
+        return `<a class="tr-card" href="#/path/day/${d.id}"><span class="tr-card__t">${t(DOWS[d.dow - 1])} — ${$esc(d.title)}${pill}</span><span class="tr-card__s">${$esc(d.focus)}</span><span class="tr-card__m">${tf("{n} quiz questions", { n: d.qn })}${d.cum ? " · " + t("Cumulative") : ""}</span></a>`;
+      }).join("");
+    }
+  }
+  html += `${wmFooter}</div>`;
+  page.html(html);
+}
+async function pathDayFill(page, id) {
+  const path = await ensurePath();
+  await ensureIndex();
+  const day = path && path.days.find(d => d.id === id);
+  if (!day) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Day not found")}</h1></div>`); return; }
+  const prog = pathProg();
+  const rec = prog[day.id];
+  const ix = path.days.indexOf(day);
+  const prev = path.days[ix - 1], next = path.days[ix + 1];
+  const L = lessonTarget(day.lesson);
+  const tps = [];
+  for (const tp of day.topics) tps.push(await topicTarget(tp));
+  let depth = "";
+  for (const depId of day.depth) {
+    const hit = await bookSectionFull(depId);
+    if (!hit) continue;
+    const s = hit.s;
+    depth += `<div class="tr-sec" style="font-size:20px">${$esc(s.title)} <span class="tr-cite">NEC ${$esc(s.section || "")}</span></div>
+    ${s.why_it_exists ? `<div class="tr-why"><b>${t("Why it exists")}</b>${paras(s.why_it_exists)}</div>` : ""}
+    ${listBox("tr-never", t("Inspection fails"), s.inspection_fails)}
+    ${s.exam_trap ? `<div class="tr-trap"><b>${t("Exam trap")}</b>${paras(s.exam_trap)}</div>` : ""}
+    <a class="tr-btn tr-btn--ghost" href="#/code/page/${s.id}">${t("Open the full page")}</a>`;
+  }
+  page.html(`<div class="tr-wrap">
+  <div class="tr-kicker">${tf("Week {w} · {dow}", { w: day.week, dow: t(DOWS[day.dow - 1]) })}</div>
+  <h1 class="tr-h1">${$esc(day.title)}</h1>
+  <p class="tr-note">${$esc(day.focus)}</p>
+  ${rec ? `<p><span class="tr-pill ${rec.pct >= PASS_PCT ? "tr-pill--ok" : "tr-pill--warn"}">${tf("Done — scored {p}%", { p: rec.pct })}</span></p>` : `<p class="tr-note">${t("Not done yet — take the quiz to complete this day.")}</p>`}
+  <div class="tr-sec">${t("Lesson — 30 minutes")}</div>
+  ${L ? `<a class="tr-card" href="${L.href}"><span class="tr-card__t">${$esc(L.title)}</span><span class="tr-card__s">${$esc(L.kind)}</span></a>` : ""}
+  <div class="tr-sec">${t("Field Book — two topics, 20 minutes")}</div>
+  ${tps.filter(Boolean).map(x => `<a class="tr-card" href="${x.href}"><span class="tr-card__t">${$esc(x.title)}</span><span class="tr-card__s">${$esc(x.sub || "")}</span></a>`).join("")}
+  <div class="tr-sec">${t("Go deeper — why it exists, exam traps, inspection fails")}</div>
+  ${depth}
+  <div class="tr-sec">${t("Quiz — the proof, 10 minutes")}</div>
+  ${day.cum ? `<p class="tr-note">${t("Friday quiz — cumulative for the whole week.")}</p>` : ""}
+  <p class="tr-note">${tf("{n} questions, drawn from the module and chapter banks.", { n: day.qn })}</p>
+  <a class="tr-btn" href="#/quiz/nh:${day.id}">${rec ? t("Retake the quiz") : t("Start the quiz")}</a>
+  <div class="tr-rowbtns" style="margin-top:14px">
+    ${prev ? `<a class="tr-btn tr-btn--ghost" href="#/path/day/${prev.id}">${t("Previous day")}</a>` : "<span style='flex:1'></span>"}
+    ${next ? `<a class="tr-btn tr-btn--ghost" href="#/path/day/${next.id}">${t("Next day")}</a>` : "<span style='flex:1'></span>"}
+  </div></div>`);
+}
+async function pathSummaryFill(page) {
+  const path = await ensurePath();
+  if (!path) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Weekly summary")}</h1><p class="tr-note">${t("The path did not load.")}</p></div>`); return; }
+  const prog = pathProg();
+  const days = path.days;
+  const doneCount = days.filter(d => prog[d.id]).length;
+  const scored = days.filter(d => prog[d.id]);
+  const avg = scored.length ? Math.round(scored.reduce((a, d) => a + prog[d.id].pct, 0) / scored.length) : null;
+  let rows = "";
+  for (let w = 1; w <= 12; w++) {
+    const wd = days.filter(d => d.week === w);
+    const dn = wd.filter(d => prog[d.id]).length;
+    const line = wd.map(d => `${t(DOWS[d.dow - 1]).slice(0, 3)} ${prog[d.id] ? prog[d.id].pct + "%" : "—"}`).join(" · ");
+    rows += `<div class="tr-card"><span class="tr-card__t">${tf("Week {n}", { n: w })}</span><span class="tr-card__s">${tf("{d} of 5 days done", { d: dn })}</span><span class="tr-card__m">${line}</span></div>`;
+  }
+  page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Weekly summary")}</h1>
+  <p class="tr-note">${t("Progress saves on this phone only — show this screen to your lead or to Sanjay.")}</p>
+  <div class="tr-card"><span class="tr-card__t">${tf("{d} of {n} days done", { d: doneCount, n: days.length })}</span><span class="tr-card__s">${tf("Day streak: {s}", { s: pathStreak(days, prog) })}${avg != null ? " · " + tf("Average score: {p}%", { p: avg }) : ""}</span></div>
+  ${rows}</div>`);
+}
+
 /* ---------------- Router on SK.stack ---------------- */
 let nav = null, curRoot = null, screenStack = [];
-const ROOT_TITLES = { course: "Training", code: "Code Lookup", howtos: "How-Tos", quizzes: "Quizzes" };
+const ROOT_TITLES = { course: "Training", code: "Code Lookup", howtos: "How-Tos", quizzes: "Quizzes", path: "New Hire Path" };
 const rootTitle = (r) => t(ROOT_TITLES[r]);
 function routeParts() { return (location.hash || "#/course").replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent); }
 function topKey() { return screenStack.length ? screenStack[screenStack.length - 1] : curRoot; }
@@ -816,6 +974,7 @@ function buildRootContent(page, root) {
   else if (root === "code") { page.html(skel); codeRootFill(page); }
   else if (root === "howtos") page.html(howtosRootHtml());
   else if (root === "quizzes") { page.html(skel); quizzesRootFill(page); }
+  else if (root === "path") { page.html(skel); pathRootFill(page); }
 }
 function buildRoot(page, root) {
   page.setHeader({ lead: LOGO, title: rootTitle(root) });
@@ -844,6 +1003,8 @@ function buildScreen(page, parts) {
   else if (a === "code" && b === "checklists") { page.html(skel); checklistsFill(page); }
   else if (a === "code" && b === "checklist") { page.html(skel); checklistFill(page, c); }
   else if (a === "code" && b === "saved") { page.html(skel); savedFill(page); }
+  else if (a === "path" && b === "day") { page.html(skel); pathDayFill(page, c); }
+  else if (a === "path" && b === "summary") { page.html(skel); pathSummaryFill(page); }
   else if (a === "howtos" && b === "topic") page.html(howtoTopicHtml(c));
   else if (a === "howtos" && b === "answers") page.html(answersHtml());
   else if (a === "howtos" && b === "answer") page.html(answerHtml(c));
@@ -858,6 +1019,7 @@ function screenMeta(parts) {
   if (a === "course") return { title: b === "module" ? t("Module") : t("Rough-In"), back: "#/course", label: t("Course") };
   if (a === "code") return { title: t("Code Lookup"), back: "#/code", label: t("Code") };
   if (a === "howtos") return { title: t("How-Tos"), back: "#/howtos", label: t("How-Tos") };
+  if (a === "path") return { title: t("New Hire Path"), back: "#/path", label: t("Path") };
   return { title: t("Training"), back: "#/course", label: t("Back") };
 }
 function applyRoute() {
@@ -870,7 +1032,7 @@ function applyRoute() {
     if (topKey() !== key) { const m = screenMeta(parts); pushScreen(key, m.title, m.back, m.label, (p) => { if (first === "ask") buildAsk(p); else startQuiz(p, parts[1]); }); }
     return;
   }
-  const root = ["course", "code", "howtos", "quizzes"].includes(first) ? first : "course";
+  const root = ["course", "code", "howtos", "quizzes", "path"].includes(first) ? first : "course";
   if (root !== curRoot) {
     curRoot = root;
     nav.root(root, (p) => buildRoot(p, root));
