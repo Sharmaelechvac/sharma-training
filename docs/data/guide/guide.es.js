@@ -10,7 +10,7 @@ export const BANNER =
 export const REVIEWED =
   "Revisado por el electricista maestro de Sharma. Sigue a tu foreman y los planos.";
 
-export const LIC = "Sharma Electric & HVAC · Lic. EC13013924 · CAC1823596";
+export const LIC = "Sharma Electric & HVAC";
 
 export const TOPICS = [
   {
