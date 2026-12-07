@@ -77,6 +77,17 @@ async function bookSectionFull(id) {
 }
 const learned = new Set(JSON.parse(localStorage.getItem("nec-learned") || "[]"));
 const favs = new Set(JSON.parse(localStorage.getItem("nec-favs") || "[]"));
+/* Permit-date edition switch (Mike Holt round 2, D4): one app-wide setting.
+   Florida permits applied for on or after Dec 31, 2026 are on NEC 2023
+   (FBC 9th Edition); before that, NEC 2020. The setting flips the page
+   order, the calculators and the quizzes to the governing edition. */
+function necEdition() {
+  try { const s = JSON.parse(localStorage.getItem("nec-edition") || "null"); if (s && (s.ed === "2020" || s.ed === "2023")) return s; } catch (e) {}
+  return { ed: new Date() >= new Date(2026, 11, 31) ? "2023" : "2020", date: "" };
+}
+function setEdition(ed, date) { try { localStorage.setItem("nec-edition", JSON.stringify({ ed, date: date || "" })); } catch (e) {} }
+const ED = () => necEdition().ed;
+const editionFromDate = (d) => (d && d >= "2026-12-31") ? "2023" : "2020";
 function saveLearned() { localStorage.setItem("nec-learned", JSON.stringify([...learned])); }
 function saveFavs() { localStorage.setItem("nec-favs", JSON.stringify([...favs])); }
 
@@ -159,8 +170,14 @@ async function codeRootFill(page) {
     const done = secs.filter(s => learned.has(s.id)).length;
     return `<a class="tr-card" href="#/code/ch/${e.book.chapter}"><span class="tr-card__t">${tf("Chapter {n} — {title}", { n: e.book.chapter, title: $esc(e.book.chapter_title) })}</span><span class="tr-card__s">${tf("{n} pages", { n: secs.length })}${done ? tf(" · {d} learned", { d: done }) : ""}</span></a>`;
   }).join("");
-  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Code Lookup")}</h1><p class="sk-note">${t("NEC 2020 · Florida Building Code, 8th Edition — the Sharma Field Book, 728 pages")}</p></div></div>
+  const edNow = necEdition();
+  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Code Lookup")}</h1><p class="sk-note">${edNow.ed === "2023" ? t("NEC 2023 · Florida Building Code, 9th Edition — the Sharma Field Book, 728 pages") : t("NEC 2020 · Florida Building Code, 8th Edition — the Sharma Field Book, 728 pages")}</p></div></div>
   ${askCard}
+  <div class="tr-card"><span class="tr-card__t">${t("Code edition for this job")}</span><span class="tr-card__s">${edNow.ed === "2023" ? t("NEC 2023 governs — pages show the 2023 change first, calculators and quizzes follow 2023.") : t("NEC 2020 governs — the book reads in 2020 order.")}</span>
+  <div class="tr-field"><label>${t("Permit application date")}</label><input id="ed-date" type="date" value="${edNow.date || ""}"></div>
+  <button class="tr-chip ${edNow.ed === "2020" ? "on" : ""}" id="ed-2020" type="button">NEC 2020</button>
+  <button class="tr-chip ${edNow.ed === "2023" ? "on" : ""}" id="ed-2023" type="button">NEC 2023</button>
+  <span class="tr-card__s">${t("Permits applied for on or after Dec 31, 2026 are on NEC 2023 (FBC 9th Edition).")}</span></div>
   <div class="tr-sec">${t("Field Book — chapter by chapter")}</div>${chCards}
   <div class="tr-sec">${t("Fast answers")}</div>
   <a class="tr-card" href="#/code/lookup"><span class="tr-card__t">${t("Look Up")}</span><span class="tr-card__s">${t("The most-used topics and questions, answered plain")}</span></a>
@@ -172,6 +189,11 @@ async function codeRootFill(page) {
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
   ${favs.size ? `<a class="tr-card" href="#/code/saved"><span class="tr-card__t">${t("Saved")}</span><span class="tr-card__s">${tf(favs.size === 1 ? "{n} saved page" : "{n} saved pages", { n: favs.size })}</span></a>` : ""}
   ${wmFooter}</div>`);
+  const edDate = page.el.querySelector("#ed-date");
+  if (edDate) edDate.onchange = () => { setEdition(editionFromDate(edDate.value), edDate.value); codeRootFill(page); };
+  const b20 = page.el.querySelector("#ed-2020"), b23 = page.el.querySelector("#ed-2023");
+  if (b20) b20.onclick = () => { setEdition("2020", ""); codeRootFill(page); };
+  if (b23) b23.onclick = () => { setEdition("2023", ""); codeRootFill(page); };
 }
 function chHtml(n) {
   const e = (NEC.index || []).find(x => x.book.chapter === n);
@@ -199,7 +221,11 @@ function chHtml(n) {
     if (!byKey.has(key)) { const g = { label, rows: [] }; byKey.set(key, g); groups.push(g); }
     byKey.get(key).rows.push(s);
   }
-  const body = groups.map(g => `<div class="tr-sec">${$esc(g.label)}</div>` + g.rows.map(s => `<a class="tr-card" data-pagecard="1"${s.c23 ? ' data-c23="1"' : ""} href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}${learned.has(s.id) ? " · " + t("Learned") : ""}</span></a>`).join("")).join("");
+  const ed23 = ED() === "2023";
+  const body = groups.map(g => {
+    const rows = ed23 ? [...g.rows].sort((x, y) => (y.c23 ? 1 : 0) - (x.c23 ? 1 : 0)) : g.rows;
+    return `<div class="tr-sec">${$esc(g.label)}</div>` + rows.map(s => `<a class="tr-card" data-pagecard="1"${s.c23 ? ' data-c23="1"' : ""} href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}${s.c23 ? " · " + t("2023 change") : ""}${learned.has(s.id) ? " · " + t("Learned") : ""}</span></a>`).join("");
+  }).join("");
   return `<div class="tr-wrap"><h1 class="tr-h1">${tf("Chapter {n} — {title}", { n, title: $esc(e.book.chapter_title) })}</h1><p class="tr-note">${tf("{n} pages · {j}", { n: e.book.sections.length, j: $esc(e.book.jurisdiction || "") })}</p>${top}${body}</div>`;
 }
 function offlineState() { try { return JSON.parse(localStorage.getItem("nec-offline") || "{}"); } catch (e) { return {}; } }
@@ -350,17 +376,20 @@ async function bookPageFill(page, id) {
   const hit = await bookSectionFull(id);
   if (!hit) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Page not found")}</h1><p class="tr-note">${t("That Field Book page is not loaded.")}</p></div>`); return; }
   const s = hit.s;
+  const edBox = s.edition_note ? (edChanged(s) ? `<div class="tr-ed23"><b>${t("NEC 2023 — what changed")}</b>${paras(s.edition_note)}</div>` : `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>`) : "";
+  const edTop = ED() === "2023" && edChanged(s);
   const figs = Array.isArray(s.figures) ? s.figures : [];
   const rel = (s.related_ids || []).map(r => bookSectionLight(r)).filter(Boolean).map(r => `<a class="tr-card" href="#/code/page/${r.s.id}"><span class="tr-card__t">${$esc(r.s.title)}</span><span class="tr-card__s">NEC ${$esc(r.s.section || "")}</span></a>`).join("");
   page.html(`<div class="tr-wrap">
   <div class="tr-kicker">${tf("Chapter {n} · NEC {s}", { n: hit.ch, s: $esc(s.section || "") })}</div>
   <h1 class="tr-h1">${$esc(s.title)}${s.verified === false ? `<span class="tr-pill tr-pill--warn">${t("Not yet verified")}</span>` : `<span class="tr-pill tr-pill--ok">${t("Verified")}</span>`}</h1>
   ${figs.length ? figHtml(figs[0]) : ""}
+  ${edTop ? edBox : ""}
   <div class="tr-body">${paras(s.plain_explanation, true)}
   ${s.why_it_exists ? `<div class="tr-why"><b>${t("Why it exists")}</b>${paras(s.why_it_exists)}</div>` : ""}
   ${(Array.isArray(s.tables) ? s.tables : []).map(richTableHtml).join("")}
   ${figs.slice(1).map(figHtml).join("")}
-  ${s.edition_note ? (edChanged(s) ? `<div class="tr-ed23"><b>${t("NEC 2023 — what changed")}</b>${paras(s.edition_note)}</div>` : `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>`) : ""}
+  ${edTop ? "" : edBox}
   ${s.on_the_job ? `<div class="tr-job"><b>${t("On the job")}</b>${paras(s.on_the_job)}</div>` : ""}
   ${listBox("tr-never", t("Inspection fails"), s.inspection_fails)}
   ${s.exam_trap ? `<div class="tr-trap"><b>${t("Exam trap")}</b>${paras(s.exam_trap)}</div>` : ""}
@@ -475,7 +504,7 @@ async function depthFill(page) {
   const q = (s) => page.el.querySelector(s);
   const locOpts = D.rows.map((r, i) => `<option value="${i}">${$esc(r.label)}</option>`).join("");
   const methOpts = D.columns.map((c, i) => `<option value="${i}">${$esc(c.short)}</option>`).join("");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = necEdition().date || new Date().toISOString().slice(0, 10);
   page.html(`<div class="tr-wrap">
   <h1 class="tr-h1">${t("Burial depth finder")} <span class="tr-cite">300.5</span></h1>
   <p class="tr-note">${t("Minimum cover from Table 300.5 — pick the location and the wiring method, and set the permit date: permits applied for on or after Dec 31, 2026 are on the NEC 2023 table, 300.5(A). Every depth in the 2023 table is the same as 2020.")}</p>
@@ -504,6 +533,7 @@ async function depthFill(page) {
     ${d2023 && ci === 2 ? `<div class="tr-card"><span class="tr-card__m">${t("2023: Column 3 also covers electrical metallic tubing (EMT) — directly buried EMT must comply with 358.10 (Table 300.5(A), Note 6).")}</span></div>` : ""}`;
   };
   ["#dp-loc", "#dp-meth", "#dp-date"].forEach(s => { q(s).addEventListener("change", render); });
+  q("#dp-date").addEventListener("change", () => { const v = q("#dp-date").value; if (v) setEdition(editionFromDate(v), v); });
   render();
 }
 let FAILS_IDX = null;
@@ -581,6 +611,7 @@ async function toolsFill(page) {
   const matOpts = `<option value="copper">${t("Copper")}</option><option value="aluminum">${t("Aluminum")}</option><option value="cca">${t("Copper-clad aluminum (CCA)")}</option>`;
   page.html(`<div class="tr-wrap">
   <h1 class="tr-h1">${t("Tools — calculators for the job")}</h1>
+  <p class="tr-note">${tf("Edition in use: NEC {ed} — set by the permit date on the Code Lookup home. The burial depth finder takes its own permit date, which starts from that setting.", { ed: ED() })}</p>
   <p class="tr-note">${t("EMT fill here covers 1/2 in through 2 in, THHN through 2 AWG. Ampacity is the Table 310.16 temperature column only — no ambient correction and no adjustment for more than three current-carrying conductors. Box fill and conduit fill do not change with copper, aluminum, or CCA; the metal only changes the size you already chose.")}</p>
   <div class="tr-sec">${t("Job tools")}</div>
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
@@ -943,7 +974,7 @@ async function quizBank(bank) {
   if (bank.startsWith("ch")) {
     const n = +bank.slice(2);
     const e = await ensureChapter(n);
-    return e ? { title: tf("Chapter {n} quiz", { n }), qs: (e.quiz || []).map(q => normQ(q, "chapter")) } : null;
+    return e ? { title: tf("Chapter {n} quiz", { n }), chapter: n, qs: (e.quiz || []).map(q => normQ(q, "chapter")) } : null;
   }
   return null;
 }
@@ -957,7 +988,7 @@ async function quizzesRootFill(page) {
   const top = await ensureTop();
   const necCount = ((top.quiz && top.quiz.questions) || []).length;
   const chaps = NEC.index.map(e => `<a class="tr-card" href="#/quiz/ch${e.book.chapter}"><span class="tr-card__t">${tf("Chapter {n} — {title}", { n: e.book.chapter, title: $esc(e.book.chapter_title) })}</span><span class="tr-card__s">${tf("{n} questions", { n: e._quizCount || 0 })}</span></a>`).join("");
-  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Quizzes")}</h1><p class="sk-note">${t("Practice on this phone — scores save on the device only")}</p></div></div>
+  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Quizzes")}</h1><p class="sk-note">${t("Practice on this phone — scores save on the device only")}</p><p class="sk-note">${tf("Edition in use: NEC {ed} — in 2023 mode, chapter-quiz answers also show the 2023 change for the section.", { ed: ED() })}</p></div></div>
   <div class="tr-sec">${t("Training modules")}</div>${mods}
   <div class="tr-sec">${t("Code quizzes")}</div>
   <a class="tr-card" href="#/quiz/nec"><span class="tr-card__t">${t("NEC practice quiz")}</span><span class="tr-card__s">${tf("{n} questions from the most-used topics", { n: necCount })}</span></a>
@@ -1009,6 +1040,20 @@ function startQuiz(page, bank) {
         page.el.querySelector("#qz-explain").innerHTML = `<div class="tr-explain"><b>${right ? t("Correct.") : t("Not quite.")}</b>${q.explain ? `<br>${$esc(q.explain)}` : ""}${q.cite ? `<br><span class="tr-cite">NEC ${$esc(q.cite)}</span>` : ""}</div>
         <button class="tr-btn" id="qz-next">${state.i + 1 >= b.qs.length ? t("See the score") : t("Next question")}</button>`;
         page.el.querySelector("#qz-next").onclick = () => { state.i++; render(); page.el.scrollTop = 0; };
+        if (ED() === "2023" && b.chapter && q.cite) {
+          ensureChapter(b.chapter).then(ch => {
+            if (!ch || !ch.book) return;
+            const sec = (ch.book.sections || []).find(s => s.section === q.cite || (s.section || "").startsWith(q.cite + "(") || (s.section || "").startsWith(q.cite + " "));
+            if (!sec || !edChanged(sec)) return;
+            const host = page.el.querySelector("#qz-explain .tr-explain");
+            if (!host) return;
+            const note = String(sec.edition_note || "").replace(/^(NEC 2023 CHANGE|CAMBIO NEC 2023)[:\s]*/i, "").split("\n")[0].slice(0, 300);
+            const div = document.createElement("div");
+            div.className = "tr-ed23";
+            div.innerHTML = `<b>${t("NEC 2023 — what changed")}</b><p>${$esc(note)}</p>`;
+            host.after(div);
+          }).catch(() => {});
+        }
       });
     };
     render();
