@@ -377,6 +377,8 @@ async function bookPageFill(page, id) {
   const hit = await bookSectionFull(id);
   if (!hit) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Page not found")}</h1><p class="tr-note">${t("That Field Book page is not loaded.")}</p></div>`); return; }
   const s = hit.s;
+  const SRD = await loadJSON("sharma-rules");
+  const sharmaBoxes = ((SRD && SRD.rules) || []).filter(r => (r.sections || []).some(p => (s.section || "") === p || (s.section || "").startsWith(p))).map(r => `<div class="tr-notebox"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
   const edBox = s.edition_note ? (edChanged(s) ? `<div class="tr-ed23"><b>${t("NEC 2023 — what changed")}</b>${paras(s.edition_note)}</div>` : `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>`) : "";
   const edTop = ED() === "2023" && edChanged(s);
   const figs = Array.isArray(s.figures) ? s.figures : [];
@@ -396,6 +398,7 @@ async function bookPageFill(page, id) {
   ${s.exam_trap ? `<div class="tr-trap"><b>${t("Exam trap")}</b>${paras(s.exam_trap)}</div>` : ""}
   ${Array.isArray(s.page_quiz) && s.page_quiz.length ? `<div class="tr-sec">${t("Quick quiz")}</div>${pageQuizHtml(s.page_quiz)}` : ""}
   ${s.sharma_note ? `<div class="tr-notebox"><b>${t("Sharma note")}</b>${paras(s.sharma_note)}</div>` : ""}
+  ${sharmaBoxes}
   ${s.florida_note ? `<div class="tr-fla"><b>${t("Florida")}</b>${paras(s.florida_note)}</div>` : ""}
   ${Array.isArray(s.code_refs) && s.code_refs.length ? `<p class="tr-cite tr-refs">${t("Code references")}: NEC ${s.code_refs.map($esc).join(" · ")}</p>` : ""}
   ${listBox("tr-notebox tr-check", t("Check in print"), s.uncertain)}
@@ -724,7 +727,7 @@ async function toolsFill(page) {
     const fits = n <= here.maxN;
     const note = (fits && used > allow + 1e-6) ? `<br>${t("Chapter 9 Note 7 permits this count: the remainder is 0.8 or more, so the next whole number is allowed.")}` : "";
     q("#cf-out").innerHTML = `<div class="tr-result">${tf("Conductors take {used} sq in. Allowed at {pct}% (Chapter 9, Table 1): {allow} sq in", { used: "<b>" + used.toFixed(3) + "</b>", pct, allow: "<b>" + allow.toFixed(3) + "</b>" })} → ${fits ? `<b class="ok-t">${t("FITS")}</b>` : `<b class="no-t">${t("OVERFILLED")}</b>${t(" — upsize the conduit")}`}${note}<br>${tf("Note 7 maximum of this size at {pct}%: {max}. At 40% (three or more conductors): {max40}.", { pct, max: "<b>" + here.maxN + "</b>", max40: "<b>" + at40.maxN + "</b>" })}<br><span class="tr-flag">${t("Same area for copper, aluminum, or CCA. Nipples 24 in or shorter may use 60% fill (Table 1, Note 4), and that note also skips the 310.15(C)(1) adjustment — this tool does not apply the 60% figure.")}</span></div>`; };
-  q("#sz-go").onclick = () => {
+  q("#sz-go").onclick = async () => {
     const I = num("#sz-i"), V = num("#sz-v"), L = num("#sz-l"), mat = sel("#sz-mat"), target = num("#sz-pct") || 3;
     const f = sel("#sz-ph") === "3" ? 1.732 : 2;
     const order = ["14", "12", "10", "8", "6", "4", "3", "2", "1", "1/0", "2/0", "3/0", "4/0"];
@@ -758,6 +761,10 @@ async function toolsFill(page) {
     const matLabel = mat === "copper" ? t("copper") : mat === "aluminum" ? t("aluminum") : t("copper-clad aluminum (CCA)");
     const rowNote = (breaker > 20 && breaker < 60) ? `<br><span class="tr-flag">${t("Table 250.122 as printed jumps from the 20 A row to the 60 A row — a breaker between them takes the 60 A row.")}</span>` : "";
     out.innerHTML = `<div class="tr-result">${tf("Wire: {w} AWG {m}", { w: "<b>" + wire + "</b>", m: matLabel })}<br>${tf("Breaker: {b} A", { b: "<b>" + breaker + "</b>" })}${caps[wire] != null ? " " + tf("(240.4(D) caps a {w} AWG {m} conductor at {c} A)", { w: wire, m: matLabel, c: caps[wire] }) : ""}<br>${tf("Ground (EGC): {e} AWG {m}", { e: "<b>" + egc + "</b>", m: matLabel })}<br>${tf("Voltage drop at {w} AWG: {vd} V — {p}% of {v} V", { w: wire, vd: "<b>" + vd.toFixed(1) + "</b>", p: vdPct.toFixed(1), v: V })}${vdPct > target ? " " + tf("— still over your {t}% limit at 4/0; a shorter run, a higher voltage, or parallel runs are the remaining moves.", { t: target }) : ""}<br><span class="tr-flag">${tf("Ampacity from the 75°C column of Table 310.16; CCA reads the aluminum column and takes the aluminum 240.4(D) caps. Ground from Table 250.122 at the {r} A row; the printed aluminum column also covers CCA.", { r: egcRow.a })}${egcNote}</span>${rowNote}</div>`;
+    const SRD2 = await loadJSON("sharma-rules");
+    const want = ["S-10"]; if (sel("#sz-ph") === "1" && V <= 127) want.push("S-07");
+    const boxes = ((SRD2 && SRD2.rules) || []).filter(r => want.includes(r.id)).map(r => `<div class="tr-notebox"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
+    if (boxes) out.insertAdjacentHTML("beforeend", boxes);
   };
   q("#vd-go").onclick = () => { const mat = sel("#vd-mat"), start = sel("#vd-awg"), I = num("#vd-i"), L = num("#vd-l"), V = num("#vd-v");
     const f = sel("#vd-ph") === "3" ? 1.732 : 2;
