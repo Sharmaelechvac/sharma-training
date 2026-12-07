@@ -302,6 +302,7 @@ const ES = {
   "The words the trade uses, in both languages — including the crew words (la pastilla, el apagador, el contacto) next to the book words. Type to filter.": "Las palabras que usa el oficio, en ambos idiomas — incluidas las palabras de la cuadrilla (la pastilla, el apagador, el contacto) junto a las palabras del libro. Escriba para filtrar.",
   "Filter terms": "Filtrar términos",
   "No term matches.": "Ningún término coincide.",
+  "Every Field Book page where the NEC 2023 rule differs from 2020 — the full list, by chapter.": "Cada página del Libro de Campo donde la regla del NEC 2023 difiere de la de 2020 — la lista completa, por capítulo.",
   "Burial depth, by location and method — Table 300.5": "Profundidad de entierro, por ubicación y método — Tabla 300.5",
   "Job tools": "Herramientas del trabajo",
   "Minimum cover from Table 300.5 — pick the location and the wiring method, and set the permit date: permits applied for on or after Dec 31, 2026 are on the NEC 2023 table, 300.5(A). Every depth in the 2023 table is the same as 2020.": "Cobertura mínima de la Tabla 300.5 — elija la ubicación y el método de cableado, y fije la fecha del permiso: los permisos solicitados a partir del 31 de diciembre de 2026 se rigen por la tabla del NEC 2023, 300.5(A). Toda profundidad de la tabla de 2023 es igual a la de 2020.",

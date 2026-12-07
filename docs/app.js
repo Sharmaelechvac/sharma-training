@@ -857,18 +857,34 @@ async function toolsFill(page) {
    card with its NEC citation, and an honest not-covered gate (prices and
    other non-code topics say so instead of returning junk matches). Book and
    lookup index entries carry no href, so it is built here from the id. */
-let ASK_IDX = null;
-async function ensureAskIdx() {
-  if (ASK_IDX) return ASK_IDX;
-  let base = [];
-  if (LANG === "es") { try { const r = await fetch("data/ask-index.es.json?v=3"); if (r.ok) base = await r.json(); } catch (e) {} }
-  if (!base.length) { try { const r = await fetch("data/ask-index.json?v=3"); if (r.ok) base = await r.json(); } catch (e) {} }
+let ASK_IDX = null, ASK_FULL = false;
+function askWithGuides(base) {
   base.forEach(e => { if (!e.h) e.h = e.k === "book" ? "#/code/page/" + e.id : e.k === "lookup" ? "#/code/lookup/" + e.id : "#/ask"; });
   const guide = [];
   TOPICS.forEach(t => guide.push({ k: "guide", id: t.id, t: t.title, r: LANG === "es" ? "Guía de instalación preliminar" : "Rough-In Guide", x: (t.blurb || "") + " " + (t.tags || []).join(" "), tags: t.tags || [], h: "#/howtos/topic/" + t.id }));
   ROUGHIN_PAGES.forEach(p => guide.push({ k: "guide", id: p.id, t: p.title, r: LANG === "es" ? "Curso de instalación preliminar" : "Rough-In Course", x: (p.blurb || "") + " " + (p.tags || []).join(" "), tags: p.tags || [], h: "#/course/page/" + p.id }));
   ANSWERS.concat(ROUGHIN_ANSWERS || []).forEach(a => guide.push({ k: "answer", id: a.id, t: a.title, r: LANG === "es" ? "Respuesta rápida" : "Quick answer", x: a.answer || "", tags: a.tags || [], h: "#/howtos/answer/" + a.id }));
-  ASK_IDX = base.concat(guide);
+  return base.concat(guide);
+}
+async function askFetch(name) {
+  try { const r = await fetch("data/" + name + "?v=3"); if (r.ok) return await r.json(); } catch (e) {}
+  return [];
+}
+async function ensureAskIdx() {
+  if (ASK_IDX) return ASK_IDX;
+  // D11: open on the lite index (trimmed text, ~0.5 MB), then swap in the
+  // full 2.6 MB index in the background for full-text ranking and snippets.
+  let base = [];
+  if (LANG === "es") base = await askFetch("ask-index-lite.es.json");
+  if (!base.length) base = await askFetch("ask-index-lite.json");
+  if (!base.length) { base = await askFetch(LANG === "es" ? "ask-index.es.json" : "ask-index.json"); ASK_FULL = true; }
+  ASK_IDX = askWithGuides(base);
+  if (!ASK_FULL) (async () => {
+    let full = [];
+    if (LANG === "es") full = await askFetch("ask-index.es.json");
+    if (!full.length) full = await askFetch("ask-index.json");
+    if (full.length) { ASK_IDX = askWithGuides(full); ASK_FULL = true; }
+  })();
   return ASK_IDX;
 }
 const ASK_STOP = new Set(("what whats do does did is are was were be been a an the of for to in on at by with from or and as it its this that i you me my your we they them he she his her our their how when where which who why can could should would shall will may might must have has had not no yes if then than so such into over under about there here any all each other more most only own same need needs needed requirement requirements far many much per nec code say says said").split(" "));
@@ -895,7 +911,16 @@ const ASK_SYN = {
   conduit: ["raceway"], pipe: ["conduit", "raceway"],
   motor: ["430"], hvac: ["440", "air conditioning"], condenser: ["440", "disconnect"],
   generator: ["702", "445"], solar: ["690"], pv: ["690"],
-  service: ["230"], meter: ["230", "service"], receptacle: ["210.52", "outlet"]
+  service: ["230"], meter: ["230", "service"], receptacle: ["210.52", "outlet"],
+  can: ["recessed", "luminaire"], cans: ["recessed", "luminaire"], recessed: ["luminaire"],
+  ufer: ["250.52", "concrete-encased"], rod: ["250.52", "ground rod"], rods: ["250.52"],
+  tamper: ["406.12"], clearance: ["110.26", "working space"], working: ["110.26"],
+  spider: ["590", "temporary"],
+  schedule: ["408.4", "directory"], directory: ["408.4"],
+  whip: ["440", "disconnect"], disconnects: ["disconnecting"],
+  jumper: ["250", "bonding"],
+  island: ["210.52", "countertop"], peninsula: ["210.52", "countertop"],
+  vanity: ["210.52", "bathroom"], mirror: ["210.52", "bathroom"]
 };
 const ASK_SYN_ES = {
   profundidad: ["300.5", "enterrado", "zanja"], zanja: ["300.5", "profundidad", "enterrado"], enterrado: ["300.5", "profundidad"],
@@ -918,6 +943,7 @@ function askRank(idx, raw) {
   const content = toks.filter(t => !ASK_STOP.has(t) && t.length >= 2);
   const out = content.some(t => ASK_OUT.has(t));
   const refTerm = (q.match(/\d{3}\.\d+/) || [])[0] || (content.length === 1 ? (q.match(/\d{3}/) || [])[0] : null);
+  const fullRef = (q.match(/\d{3}\.\d+(?:\.\d+)?(?:\([a-z0-9]+\))*/i) || [])[0] || null;
   const ampM = q.match(/(\d{2,3})\s*-?\s*(?:a|amp|amps|ampere|amperes)\b/);
   const extra = new Set();
   for (const t of content) { (ASK_SYN[t] || []).forEach(s => extra.add(s)); if (LANG === "es") (ASK_SYN_ES[t] || []).forEach(s => extra.add(s)); if (t.endsWith("s")) (ASK_SYN[t.slice(0, -1)] || []).forEach(s => extra.add(s)); }
@@ -933,7 +959,8 @@ function askRank(idx, raw) {
     let tags = (e.tags || []).join(" ").toLowerCase();
     if (LANG === "es") { title = askFold(title); text = askFold(text); tags = askFold(tags); }
     let score = 0, hits = 0, anchored = false;
-    if (refTerm && refHit(ref, refTerm)) { score += 40; anchored = true; }
+    if (fullRef && ref === fullRef) { score += 80; anchored = true; }
+    else if (refTerm && refHit(ref, refTerm)) { score += 40; anchored = true; }
     if (title.includes(q)) score += 25;
     for (const t of content) {
       let f = false;
@@ -1010,7 +1037,11 @@ async function buildAsk(page) {
   if (out) out.innerHTML = `<p class="tr-note">${tf("Ready — {n} pages and answers indexed.", { n: idx.length.toLocaleString() })}</p>`;
   const run = async () => {
     const v = page.el.querySelector("#ask-q").value;
-    const r = askRank(idx, v);
+    if (/^\s*(nec\s*)?2023(\s*(change|changes|edition))?\s*$/i.test(v || "")) {
+      out.innerHTML = `<a class="tr-answer" href="#/code/2023"><span class="tr-answer__k">${t("Answer — from the Field Book")}</span><span class="tr-answer__t">${t("2023 changes")}</span><span class="tr-answer__x">${t("Every Field Book page where the NEC 2023 rule differs from 2020 — the full list, by chapter.")}</span><span class="tr-answer__go">${t("Open the full page")} ›</span></a>`;
+      return;
+    }
+    const r = askRank(ASK_IDX || idx, v);
     const card = e => `<a class="tr-card" href="${e.h}"><span class="tr-card__t">${$esc(e.t)}</span><span class="tr-card__s">${t(KIND_LABEL[e.k] || e.k)}${e.r ? " · NEC " + $esc(e.r) : ""}</span><span class="tr-card__m">${askSnippet(e, v)}</span></a>`;
     if (r.out) {
       out.innerHTML = `<div class="tr-card"><span class="tr-card__t">${t("Not in the book")}</span><span class="tr-card__s">${t("The Field Book covers code — not prices, buying or scheduling. For that, ask the office. For a code question, try a section number (like 210.52) or different words — this search never guesses.")}</span></div>`;
