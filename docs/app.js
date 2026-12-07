@@ -182,6 +182,7 @@ function chHtml(n) {
   ${qaCount ? `<a class="tr-card" href="#/code/chlookup/${n}"><span class="tr-card__t">${t("Chapter Q&A")}</span><span class="tr-card__s">${tf("{n} questions", { n: qaCount })}</span></a>` : ""}
   <a class="tr-card" href="#/quiz/ch${n}"><span class="tr-card__t">${tf("Chapter {n} quiz", { n })}</span><span class="tr-card__s">${tf("{n} questions", { n: e._quizCount || 0 })}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${tf("{n} checks", { n: e._ckCount || 0 })}</span></a>
+  <div class="tr-card"><span class="tr-card__t">${t("Offline")}</span><span class="tr-card__s" id="offstate"></span><button class="tr-chip" id="offbtn" type="button">${t("Save this chapter for offline")}</button></div>
   <div class="tr-sec">${t("Field Book pages")}</div><button class="tr-chip" id="c23btn" type="button">${t("2023 changes only")}</button>`;
   // Group the pages under their article, the way the book's own TOC does.
   const groups = []; const byKey = new Map();
@@ -200,6 +201,48 @@ function chHtml(n) {
   }
   const body = groups.map(g => `<div class="tr-sec">${$esc(g.label)}</div>` + g.rows.map(s => `<a class="tr-card" data-pagecard="1"${s.c23 ? ' data-c23="1"' : ""} href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}${learned.has(s.id) ? " · " + t("Learned") : ""}</span></a>`).join("")).join("");
   return `<div class="tr-wrap"><h1 class="tr-h1">${tf("Chapter {n} — {title}", { n, title: $esc(e.book.chapter_title) })}</h1><p class="tr-note">${tf("{n} pages · {j}", { n: e.book.sections.length, j: $esc(e.book.jurisdiction || "") })}</p>${top}${body}</div>`;
+}
+function offlineState() { try { return JSON.parse(localStorage.getItem("nec-offline") || "{}"); } catch (e) { return {}; } }
+async function chapterOfflineUrls(n) {
+  const base = "data/nec/book/";
+  const files = ["c" + n + ".json", "c" + n + ".es.json", "c" + n + "-lookup.json", "c" + n + "-lookup.es.json", "c" + n + "-quiz.json", "c" + n + "-quiz.es.json", "c" + n + "-checklists.json", "c" + n + "-checklists.es.json"];
+  const urls = files.map(f => base + f);
+  const figs = new Set();
+  for (const f of ["c" + n + ".json", "c" + n + ".es.json"]) {
+    try {
+      const r = await fetch(base + f); if (!r.ok) continue;
+      const d = await r.json();
+      for (const s of d.sections || []) for (const fig of s.figures || []) { const src = typeof fig === "string" ? fig : fig.src; if (src) figs.add("data/nec/" + src); }
+    } catch (e) {}
+  }
+  return urls.concat([...figs]);
+}
+function wireOffline(page, n) {
+  const btn = page.el.querySelector("#offbtn"), st = page.el.querySelector("#offstate");
+  if (!btn || !st) return;
+  const render = () => {
+    const rec = offlineState()[n];
+    if (rec) { st.textContent = tf("Offline ready ✓ — saved {d} ({n} files, pages, Q&A, quiz, checklists and figures, English and Spanish)", { d: new Date(rec.at).toLocaleDateString(), n: rec.files }); btn.textContent = t("Save again"); }
+    else { st.textContent = t("The chapter text is already saved. Save the figures, Q&A, quiz and checklists too, so the whole chapter works with no signal."); btn.textContent = t("Save this chapter for offline"); }
+  };
+  // If the saved copy was evicted from the cache, drop the badge and offer the save again.
+  const rec = offlineState()[n];
+  if (rec && window.caches) {
+    caches.open("nec-data-v1").then(c => c.match(new URL("data/nec/book/c" + n + "-quiz.json", location.href).href, { ignoreSearch: true })).then(hit => { if (!hit) { const s = offlineState(); delete s[n]; localStorage.setItem("nec-offline", JSON.stringify(s)); render(); } }).catch(() => {});
+  }
+  render();
+  btn.onclick = async () => {
+    btn.disabled = true;
+    const urls = await chapterOfflineUrls(n);
+    let done = 0, failed = 0;
+    const queue = urls.slice();
+    const worker = async () => { while (queue.length) { const u = queue.shift(); try { const r = await fetch(u); if (!r.ok) failed++; } catch (e) { failed++; } done++; if (done % 10 === 0 || done === urls.length) st.textContent = tf("Saving… {d} of {n}", { d: done, n: urls.length }); } };
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    btn.disabled = false;
+    if (failed && done - failed < urls.length * 0.9) { st.textContent = tf("Save stopped — {f} files did not load. Check the signal and try again.", { f: failed }); return; }
+    const s = offlineState(); s[n] = { at: Date.now(), files: urls.length }; localStorage.setItem("nec-offline", JSON.stringify(s));
+    render();
+  };
 }
 function wireC23Toggle(page) {
   const btn = page.el.querySelector("#c23btn");
@@ -1133,7 +1176,7 @@ function buildScreen(page, parts) {
   const [a, b, c] = parts;
   if (a === "course" && b === "page") page.html(coursePageHtml(c));
   else if (a === "course" && b === "module") page.html(courseModuleHtml(c));
-  else if (a === "code" && b === "ch") { Promise.all([ensureIndex(), ensureChapter(+c)]).then(() => { page.html(chHtml(+c)); wireC23Toggle(page); }); page.html(skel); }
+  else if (a === "code" && b === "ch") { Promise.all([ensureIndex(), ensureChapter(+c)]).then(() => { page.html(chHtml(+c)); wireC23Toggle(page); wireOffline(page, +c); }); page.html(skel); }
   else if (a === "code" && b === "2023") { page.html(skel); changesFill(page); }
   else if (a === "code" && b === "chlookup") { page.html(skel); chapterLookupFill(page, +c); }
   else if (a === "code" && b === "page") { page.html(skel); bookPageFill(page, c); }
