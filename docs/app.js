@@ -168,6 +168,7 @@ async function codeRootFill(page) {
   <a class="tr-card" href="#/code/rules"><span class="tr-card__t">${t("Sharma Rules")}</span><span class="tr-card__s">${t("Stricter than code — how we do it")}</span></a>
   <a class="tr-card" href="#/code/tools"><span class="tr-card__t">${t("Tools — calculators")}</span><span class="tr-card__s">${t("Box fill, conduit fill, voltage drop, ampacity, load calc")}</span></a>
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
+  <a class="tr-card" href="#/code/job/fails"><span class="tr-card__t">${t("Failed an inspection?")}</span><span class="tr-card__s">${t("Search the recorded fails by the inspector's words — rule, fix and a copy-ready reinspection note")}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
   ${favs.size ? `<a class="tr-card" href="#/code/saved"><span class="tr-card__t">${t("Saved")}</span><span class="tr-card__s">${tf(favs.size === 1 ? "{n} saved page" : "{n} saved pages", { n: favs.size })}</span></a>` : ""}
   ${wmFooter}</div>`);
@@ -462,6 +463,68 @@ async function depthFill(page) {
   ["#dp-loc", "#dp-meth", "#dp-date"].forEach(s => { q(s).addEventListener("change", render); });
   render();
 }
+let FAILS_IDX = null;
+async function failsIndex() {
+  if (FAILS_IDX) return FAILS_IDX;
+  const out = [];
+  for (let n = 1; n <= 9; n++) {
+    const ch = await ensureChapter(n);
+    if (!ch || !ch.book) continue;
+    for (const s of ch.book.sections || []) {
+      for (const f of s.inspection_fails || []) out.push({ fail: f, id: s.id, title: s.title, section: s.section || "", rule: (s.plain_explanation || "").split("\n")[0] });
+    }
+  }
+  FAILS_IDX = out;
+  return out;
+}
+async function failsFill(page) {
+  const q = (s) => page.el.querySelector(s);
+  let real = [];
+  try { const r = await fetch("data/nec/fl-fails.json?v=1"); if (r.ok) real = (await r.json()).fails || []; } catch (e) {}
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Failed an inspection?")}</h1>
+  <p class="tr-note">${t("Type what the inspector wrote, a few words of it, or the NEC section number. The finder searches every recorded inspection fail in the Field Book and gives you the rule, the page, and a reinspection note you can copy.")}</p>
+  <div class="tr-field"><label>${t("Inspector's words or section number")}</label><input id="ff-q" type="text" placeholder="${t("e.g. no bushing where the cord passes, or 422.16")}"></div>
+  <button class="tr-chip" id="ff-go" type="button">${t("Search the fails")}</button>
+  <div id="ff-out" style="margin-top:12px"></div>
+  ${wmFooter}</div>`);
+  const noteFor = (fail, section, title) => [t("REINSPECTION NOTE"), tf("Job: {x}", { x: "____________" }), tf("Item called out: {fail}", { fail }), tf("Status: corrected per NEC {section} ({title}). Ready for reinspection.", { section, title })].join("\n");
+  const cardFor = (r, tag) => {
+    const note = noteFor(r.fail, r.section, r.title);
+    return `<div class="tr-card"><span class="tr-card__t">${$esc(r.fail)}</span>
+    <span class="tr-card__s">${$esc(r.section)} — ${$esc(r.title)}${tag ? " · " + tag : ""}</span>
+    <span class="tr-card__m">${$esc(r.rule || "")}</span>
+    <a class="tr-card" href="#/code/page/${r.id}"><span class="tr-card__t">${t("Open the Field Book page")}</span></a>
+    <div class="tr-sec">${t("Reinspection note")}</div>
+    <p class="tr-note" style="white-space:pre-line">${$esc(note)}</p>
+    <button class="tr-chip ff-copy" type="button" data-note="${$esc(note)}">${t("Copy the note")}</button></div>`;
+  };
+  const run = async () => {
+    const out = q("#ff-out");
+    out.innerHTML = `<p class="tr-note">${t("Searching…")}</p>`;
+    const idx = await failsIndex();
+    const raw = (q("#ff-q").value || "").trim().toLowerCase();
+    if (!raw) { out.innerHTML = `<p class="tr-note">${tf("Searching {n} recorded fails. Type the inspector's words or a section number.", { n: idx.length })}</p>`; return; }
+    const secMatch = raw.match(/^\d{3}(\.\d+)?/);
+    const toks = raw.split(/[^a-z0-9.]+/).filter(w => w.length >= 3);
+    const score = (text, sec) => {
+      let sc = 0;
+      if (secMatch && sec && sec.startsWith(secMatch[0])) sc += 10;
+      const hay = text.toLowerCase();
+      for (const w of toks) if (hay.includes(w)) sc += 1;
+      return sc;
+    };
+    const realHits = real.map(r => ({ ...r, sc: score((r.text || "") + " " + (r.section || ""), r.section) })).filter(r => r.sc > 0)
+      .map(r => cardFor({ fail: r.text, section: r.section || "", title: r.page_title || "", rule: r.fix || "", id: r.page_id || "" }, t("Sharma — real fail") + (r.job ? " · " + $esc(r.job) : "") + (r.ahj ? " · " + $esc(r.ahj) : "")));
+    const hits = idx.map(r => ({ ...r, sc: score(r.fail + " " + r.title + " " + r.section, r.section) })).filter(r => r.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 12);
+    out.innerHTML = (realHits.join("") + hits.map(r => cardFor(r, "")).join("")) ||
+      `<p class="tr-note">${t("No recorded fail matches. Try fewer words, or the section number alone.")}</p>`;
+    out.querySelectorAll(".ff-copy").forEach(b => { b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.note); b.textContent = t("Copied"); } catch (e) { b.textContent = t("Copy failed — long-press the note to copy it"); } }; });
+  };
+  q("#ff-go").onclick = run;
+  q("#ff-q").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+  failsIndex().then(idx => { const out = q("#ff-out"); if (out && !out.innerHTML) out.innerHTML = `<p class="tr-note">${tf("Searching {n} recorded fails. Type the inspector's words or a section number.", { n: idx.length })}</p>`; });
+}
 async function toolsFill(page) {
   const top = await ensureTop();
   const T = top.tables;
@@ -478,6 +541,7 @@ async function toolsFill(page) {
   <p class="tr-note">${t("EMT fill here covers 1/2 in through 2 in, THHN through 2 AWG. Ampacity is the Table 310.16 temperature column only — no ambient correction and no adjustment for more than three current-carrying conductors. Box fill and conduit fill do not change with copper, aluminum, or CCA; the metal only changes the size you already chose.")}</p>
   <div class="tr-sec">${t("Job tools")}</div>
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
+  <a class="tr-card" href="#/code/job/fails"><span class="tr-card__t">${t("Failed an inspection?")}</span><span class="tr-card__s">${t("Search the recorded fails by the inspector's words — rule, fix and a copy-ready reinspection note")}</span></a>
   <div class="tr-card"><span class="tr-card__t">${t("Box fill")} <span class="tr-cite">314.16</span></span>
     <div class="tr-field"><label>${t("Wire size (AWG) — one size for every conductor in this count, including the largest ground")}</label><select id="bf-awg">${opts(["14", "12", "10", "8", "6"], "12")}</select></div>
     <div class="tr-field"><label>${t("Conductors entering the box (count each insulated conductor; do NOT count grounds here — use the grounds field)")}</label><input id="bf-cond" type="number" value="6" min="0"></div>
@@ -1078,6 +1142,7 @@ function buildScreen(page, parts) {
   else if (a === "code" && b === "topic") { page.html(skel); topicFill(page, c); }
   else if (a === "code" && b === "rules") { page.html(skel); rulesFill(page); }
   else if (a === "code" && b === "job" && c === "depth") { page.html(skel); depthFill(page); }
+  else if (a === "code" && b === "job" && c === "fails") { page.html(skel); failsFill(page); }
   else if (a === "code" && b === "tools") { page.html(skel); toolsFill(page); }
   else if (a === "code" && b === "checklists") { page.html(skel); checklistsFill(page); }
   else if (a === "code" && b === "checklist") { page.html(skel); checklistFill(page, c); }
