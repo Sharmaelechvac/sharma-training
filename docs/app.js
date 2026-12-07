@@ -1157,6 +1157,8 @@ async function quizzesRootFill(page) {
   const necCount = ((top.quiz && top.quiz.questions) || []).length;
   const chaps = NEC.index.map(e => `<a class="tr-card" href="#/quiz/ch${e.book.chapter}"><span class="tr-card__t">${tf("Chapter {n} — {title}", { n: e.book.chapter, title: $esc(e.book.chapter_title) })}</span><span class="tr-card__s">${tf("{n} questions", { n: e._quizCount || 0 })}</span></a>`).join("");
   page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Quizzes")}</h1><p class="sk-note">${t("Practice on this phone — scores save on the device only")}</p><p class="sk-note">${tf("Edition in use: NEC {ed} — in 2023 mode, chapter-quiz answers also show the 2023 change for the section.", { ed: ED() })}</p></div></div>
+  <div class="tr-sec">${t("Exam prep — Florida Master Electrician")}</div>
+  <a class="tr-card" href="#/exam"><span class="tr-card__t">${t("Timed mocks, weak areas, tab map, speed drill")}</span><span class="tr-card__s">${t("Business 50 questions / 2½ hours · Technical 100 / 5 hours · 75% to pass (DBPR booklet, Feb 2026)")}</span></a>
   <div class="tr-sec">${t("Training modules")}</div>${mods}
   <div class="tr-sec">${t("Code quizzes")}</div>
   <a class="tr-card" href="#/quiz/nec"><span class="tr-card__t">${t("NEC practice quiz")}</span><span class="tr-card__s">${tf("{n} questions from the most-used topics", { n: necCount })}</span></a>
@@ -1360,6 +1362,216 @@ async function pathSummaryFill(page) {
   ${rows}</div>`);
 }
 
+/* ---------------- Exam prep (Mike Holt round 2, D9/D10) ----------------
+   Timed mocks on the study-guide banks (Business 690 / Technical 1,040),
+   counts and times from the DBPR Candidate Information Booklet (Electrical,
+   effective February 2026, Pearson VUE): Business 50 questions / 150 min,
+   Technical-Safety (Unlimited) 100 questions / 300 min, open book, 75% to
+   pass. Weak-area tracker aggregates every attempt by category. Tab map
+   and the lookup-speed drill ride the study guide's tab/speed data. */
+let EXAM_BANKS = null, EXAM_TABS = null;
+async function ensureExamBanks() {
+  if (!EXAM_BANKS) { try { const r = await fetch("data/exam-banks.json?v=1"); if (r.ok) EXAM_BANKS = await r.json(); } catch (e) {} }
+  return EXAM_BANKS;
+}
+async function ensureExamTabs() {
+  if (!EXAM_TABS) { try { const r = await fetch("data/exam-tabs.json?v=1"); if (r.ok) EXAM_TABS = await r.json(); } catch (e) {} }
+  return EXAM_TABS;
+}
+const examHistory = () => JSON.parse(localStorage.getItem("exam-history") || "[]");
+function examSaveAttempt(a) {
+  const h = examHistory(); h.push(a); while (h.length > 50) h.shift();
+  localStorage.setItem("exam-history", JSON.stringify(h));
+}
+function examCatAgg(part) {
+  const agg = {};
+  for (const a of examHistory()) {
+    if (part && a.part !== part) continue;
+    for (const [cat, [n, ok]] of Object.entries(a.cats || {})) {
+      agg[cat] = agg[cat] || { n: 0, ok: 0, part: a.part };
+      agg[cat].n += n; agg[cat].ok += ok;
+    }
+  }
+  return Object.entries(agg).map(([cat, v]) => ({ cat, ...v, pct: v.n ? Math.round(100 * v.ok / v.n) : 0 })).sort((x, y) => x.pct - y.pct);
+}
+async function examRootFill(page) {
+  const B = await ensureExamBanks();
+  const agg = examCatAgg();
+  const weak = agg.filter(x => x.n >= 5).slice(0, 3);
+  const last = examHistory().slice(-1)[0];
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Exam prep — Florida Master Electrician")}</h1>
+  <p class="tr-note">${t("Two open-book sections, per the DBPR Candidate Information Booklet (Electrical, effective February 2026, administered by Pearson VUE): Business — 50 scored questions, 2½ hours; Technical/Safety (Unlimited) — 100 scored questions, 5 hours. 75% passes either section. The real exam may add unscored pilot questions.")}</p>
+  ${last ? `<p class="tr-note">${tf("Last attempt: {part} — {s} of {n} ({p}%), {when}.", { part: last.part === "tech" ? t("Technical") : t("Business"), s: last.score, n: last.total, p: last.pct, when: new Date(last.when).toLocaleDateString() })}</p>` : ""}
+  <a class="tr-card" href="#/exam/mock/tech"><span class="tr-card__t">${t("Technical mock — NEC 2023")}</span><span class="tr-card__s">${tf("{n} questions in the bank · full mock 100 questions / 5 hours, half mock 50 / 2½ hours", { n: B ? B.tech.length : "…" })}</span></a>
+  <a class="tr-card" href="#/exam/mock/biz"><span class="tr-card__t">${t("Business & Finance mock")}</span><span class="tr-card__s">${tf("{n} questions in the bank · full mock 50 questions / 2½ hours, half mock 25 / 75 minutes", { n: B ? B.biz.length : "…" })}</span></a>
+  <a class="tr-card" href="#/exam/weak"><span class="tr-card__t">${t("Weak areas")}</span><span class="tr-card__s">${weak.length ? tf("Weakest so far: {cats}", { cats: weak.map(w => `${w.cat} (${w.pct}%)`).join(" · ") }) : t("No attempts yet — your per-category scores collect here after a mock or a drill.")}</span></a>
+  <a class="tr-card" href="#/exam/tabs"><span class="tr-card__t">${t("Tab map")}</span><span class="tr-card__s">${t("Where every tab goes in the four exam books — NEC 2023, NFPA 72, the Florida Contractors Manual and the OSHA volumes")}</span></a>
+  <a class="tr-card" href="#/exam/speed"><span class="tr-card__t">${t("Lookup-speed drill")}</span><span class="tr-card__s">${t("Find the tab, beat the clock — the exam allows 3 minutes a question; this drill trains the find, not the answer")}</span></a>
+  ${wmFooter}</div>`);
+}
+async function examMockSetupFill(page, part) {
+  const B = await ensureExamBanks();
+  if (!B) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Exam prep")}</h1><p class="tr-note">${t("The question bank did not load.")}</p></div>`); return; }
+  const spec = part === "tech" ? { n: 100, min: 300, title: t("Technical mock — NEC 2023") } : { n: 50, min: 150, title: t("Business & Finance mock") };
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${spec.title}</h1>
+  <p class="tr-note">${tf("Bank: {n} questions. Exam conditions per the DBPR booklet (Feb 2026): open book, no feedback until the end, 75% to pass. The clock runs from the first question and the mock submits itself at zero.", { n: B[part].length })}</p>
+  <a class="tr-card" href="#/exam/run/${part}/full"><span class="tr-card__t">${tf("Full mock — {n} questions, {h} hours", { n: spec.n, h: spec.min / 60 })}</span><span class="tr-card__s">${t("The real shape of the section")}</span></a>
+  <a class="tr-card" href="#/exam/run/${part}/half"><span class="tr-card__t">${tf("Half mock — {n} questions, {m} minutes", { n: spec.n / 2, m: spec.min / 2 })}</span><span class="tr-card__s">${t("Same clock pressure, half the sitting")}</span></a>
+  ${wmFooter}</div>`);
+}
+function examSample(pool, n) {
+  const a = pool.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
+async function examRunFill(page, part, size) {
+  const B = await ensureExamBanks();
+  if (!B) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Exam prep")}</h1><p class="tr-note">${t("The question bank did not load.")}</p></div>`); return; }
+  const full = part === "tech" ? { n: 100, min: 300 } : { n: 50, min: 150 };
+  const n = size === "full" ? full.n : full.n / 2;
+  const totalSec = (size === "full" ? full.min : full.min / 2) * 60;
+  const qs = examSample(B[part], n);
+  const state = { i: 0, picks: new Array(qs.length).fill(null), left: totalSec, done: false };
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  let timer = null;
+  const finish = () => {
+    if (state.done) return; state.done = true;
+    if (timer) clearInterval(timer);
+    let score = 0; const cats = {};
+    qs.forEach((q, i) => {
+      const ok = state.picks[i] === q.answer;
+      if (ok) score++;
+      cats[q.cat] = cats[q.cat] || [0, 0]; cats[q.cat][0]++; if (ok) cats[q.cat][1]++;
+    });
+    const pct = Math.round(100 * score / qs.length);
+    examSaveAttempt({ part, when: new Date().toISOString(), score, total: qs.length, pct, cats });
+    const rows = Object.entries(cats).map(([cat, [cn, ok]]) => ({ cat, cn, ok, pct: Math.round(100 * ok / cn) })).sort((x, y) => x.pct - y.pct);
+    page.html(`<div class="tr-wrap">
+    <h1 class="tr-h1">${part === "tech" ? t("Technical mock — NEC 2023") : t("Business & Finance mock")}</h1>
+    <p class="tr-score">${tf("{s} of {n} — {p}%", { s: score, n: qs.length, p: pct })}</p>
+    <p class="tr-note">${pct >= 75 ? t("At or over the booklet's 75% pass line for this section.") : t("Under the booklet's 75% pass line — the weak categories below are the study list.")}</p>
+    <div class="tr-sec">${t("By category")}</div>
+    ${rows.map(r => `<div class="tr-card"><span class="tr-card__t">${$esc(r.cat)} — ${r.pct}%${r.pct < 70 ? ` <span class="tr-pill tr-pill--warn">${t("Weak")}</span>` : ""}</span><span class="tr-card__s">${tf("{ok} of {n} right", { ok: r.ok, n: r.cn })}</span></div>`).join("")}
+    <a class="tr-btn" href="#/exam/drill/${part}">${t("Re-drill my weak categories (20 questions)")}</a>
+    <a class="tr-btn tr-btn--ghost" href="#/exam">${t("Exam prep home")}</a></div>`);
+  };
+  const render = () => {
+    const q = qs[state.i];
+    page.html(`<div class="tr-wrap">
+    <p class="tr-note">${tf("Question {i} of {n} · {left} left · {a} answered", { i: state.i + 1, n: qs.length, left: mmss(state.left), a: state.picks.filter(x => x !== null).length })}${state.left < 300 ? ` · <b class="no-t">${t("Under 5 minutes")}</b>` : ""}</p>
+    <p class="tr-note">${$esc(q.cat)}${q.book ? " · " + $esc(q.book) : ""}</p>
+    <h1 class="tr-h1" style="font-size:23px">${$esc(q.q)}</h1>
+    <div id="qz-choices">${q.options.map((c, ci) => `<button class="tr-choice" data-ci="${ci}" ${state.picks[state.i] === ci ? "style=\"outline:3px solid var(--tr-navy)\"" : ""}>${$esc(c)}</button>`).join("")}</div>
+    <div class="tr-rowbtns">
+      ${state.i > 0 ? `<button class="tr-btn tr-btn--ghost" id="ex-prev">${t("Previous")}</button>` : "<span style='flex:1'></span>"}
+      ${state.i < qs.length - 1 ? `<button class="tr-btn" id="ex-next">${t("Next")}</button>` : `<button class="tr-btn" id="ex-finish">${t("Finish and score")}</button>`}
+    </div></div>`);
+    page.el.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => { state.picks[state.i] = +b.dataset.ci; render(); });
+    const pv = page.el.querySelector("#ex-prev"); if (pv) pv.onclick = () => { state.i--; render(); };
+    const nx = page.el.querySelector("#ex-next"); if (nx) nx.onclick = () => { state.i++; render(); };
+    const fn = page.el.querySelector("#ex-finish"); if (fn) fn.onclick = finish;
+  };
+  render();
+  timer = setInterval(() => {
+    if (!document.contains(page.el)) { clearInterval(timer); return; }
+    state.left--;
+    if (state.left <= 0) { finish(); return; }
+    if (state.left % 15 === 0 || state.left < 300) render();
+  }, 1000);
+}
+async function examDrillFill(page, part) {
+  const B = await ensureExamBanks();
+  if (!B) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Exam prep")}</h1><p class="tr-note">${t("The question bank did not load.")}</p></div>`); return; }
+  const agg = examCatAgg(part);
+  const weakCats = agg.filter(x => x.pct < 80).slice(0, 3).map(x => x.cat);
+  const pool = weakCats.length ? B[part].filter(q => weakCats.includes(q.cat)) : B[part];
+  const qs = examSample(pool, Math.min(20, pool.length));
+  const state = { i: 0, score: 0, answered: false };
+  const render = () => {
+    if (state.i >= qs.length) {
+      page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Weak-area drill")}</h1>
+      <p class="tr-score">${tf("{s} of {n} — {p}%", { s: state.score, n: qs.length, p: Math.round(100 * state.score / qs.length) })}</p>
+      <p class="tr-note">${weakCats.length ? tf("Drilled: {cats}", { cats: weakCats.join(" · ") }) : t("No weak categories on record yet — this drill sampled the whole bank.")}</p>
+      <a class="tr-btn" href="#/exam/weak">${t("Weak areas")}</a>
+      <a class="tr-btn tr-btn--ghost" href="#/exam">${t("Exam prep home")}</a></div>`);
+      return;
+    }
+    const q = qs[state.i];
+    page.html(`<div class="tr-wrap"><p class="tr-note">${tf("Question {i} of {n} · {title}", { i: state.i + 1, n: qs.length, title: t("Weak-area drill") })}</p>
+    <p class="tr-note">${$esc(q.cat)}</p>
+    <h1 class="tr-h1" style="font-size:23px">${$esc(q.q)}</h1>
+    <div id="qz-choices">${q.options.map((c, ci) => `<button class="tr-choice" data-ci="${ci}">${$esc(c)}</button>`).join("")}</div>
+    <div id="qz-explain"></div></div>`);
+    page.el.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => {
+      if (state.answered) return; state.answered = true;
+      const pick = +b.dataset.ci, ok = pick === q.answer;
+      if (ok) state.score++;
+      page.el.querySelector("#qz-explain").innerHTML = `<div class="tr-result">${ok ? `<b class="ok-t">${t("Correct")}</b>` : `<b class="no-t">${t("Not quite")}</b> — ${$esc(q.options[q.answer])}`}<br>${$esc(q.why || "")}${q.cite ? `<br><span class="tr-cite">${$esc(q.cite)}</span>` : ""}<br><button class="tr-btn" id="dr-next">${state.i < qs.length - 1 ? t("Next question") : t("See the score")}</button></div>`;
+      page.el.querySelector("#dr-next").onclick = () => { state.i++; state.answered = false; render(); };
+    });
+  };
+  render();
+}
+async function examWeakFill(page) {
+  const agg = examCatAgg();
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Weak areas")}</h1>
+  <p class="tr-note">${t("Every mock answer, grouped by the booklet's subject areas and sorted weakest first. Under 70% is flagged. The tracker lives on this device.")}</p>
+  ${agg.length ? agg.map(x => `<div class="tr-card"><span class="tr-card__t">${$esc(x.cat)} — ${x.pct}%${x.pct < 70 ? ` <span class="tr-pill tr-pill--warn">${t("Weak")}</span>` : ""}</span><span class="tr-card__s">${tf("{ok} of {n} right · {part}", { ok: x.ok, n: x.n, part: x.part === "tech" ? t("Technical") : t("Business") })}</span></div>`).join("") : `<p class="tr-note">${t("No attempts yet. Run a mock and this page becomes your study list.")}</p>`}
+  <a class="tr-btn" href="#/exam/drill/tech">${t("Drill Technical weak areas")}</a>
+  <a class="tr-btn tr-btn--ghost" href="#/exam/drill/biz">${t("Drill Business weak areas")}</a>
+  ${wmFooter}</div>`);
+}
+async function examTabsFill(page) {
+  const T = await ensureExamTabs();
+  if (!T) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Tab map")}</h1><p class="tr-note">${t("The tab map did not load.")}</p></div>`); return; }
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Tab map")}</h1>
+  <p class="tr-note">${t("The four open books and where each tab goes. Tab the physical books to this map before the exam — the drill and the mocks assume it.")}</p>
+  <div class="tr-field"><label>${t("Book")}</label><select id="tm-book">${T.tabMap.map((b, i) => `<option value="${i}">${$esc(b.book)}</option>`).join("")}</select></div>
+  <div id="tm-out"></div>
+  ${wmFooter}</div>`);
+  const q = (s) => page.el.querySelector(s);
+  const render = () => {
+    const b = T.tabMap[+q("#tm-book").value];
+    q("#tm-out").innerHTML = b.tabs.map(x => `<div class="tr-card"><span class="tr-card__t">${$esc(x.name)}</span><span class="tr-card__s">${tf("{n} bank questions ride this tab", { n: x.count })}</span></div>`).join("");
+  };
+  q("#tm-book").addEventListener("change", render);
+  render();
+}
+async function examSpeedFill(page) {
+  const T = await ensureExamTabs();
+  if (!T || !T.speedPool.length) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Lookup-speed drill")}</h1><p class="tr-note">${t("The speed pool did not load.")}</p></div>`); return; }
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Lookup-speed drill")}</h1>
+  <p class="tr-note">${t("A prompt names a tab and a citation. Start the clock, find it in the tabbed book (or picture exactly where it sits), then tap Found it. The booklet allows 3 minutes a question — train the find to under a minute and the exam pace takes care of itself.")}</p>
+  <div id="sp-out"><button class="tr-btn" id="sp-go">${t("Start the drill")}</button></div>
+  ${wmFooter}</div>`);
+  const q = (s) => page.el.querySelector(s);
+  let times = [];
+  const next = () => {
+    const p = T.speedPool[Math.floor(Math.random() * T.speedPool.length)];
+    const t0 = Date.now();
+    q("#sp-out").innerHTML = `<div class="tr-card"><span class="tr-card__t">${t("Find:")} ${$esc(p.tab)}</span><span class="tr-card__s">${$esc(p.book)} · ${$esc(p.cite)} · ${$esc(p.cat)}</span></div>
+    <p class="tr-score" id="sp-clock">0.0s</p>
+    <button class="tr-btn" id="sp-found">${t("Found it")}</button>
+    <button class="tr-btn tr-btn--ghost" id="sp-skip">${t("Skip")}</button>`;
+    const iv = setInterval(() => { const el = q("#sp-clock"); if (el) el.textContent = ((Date.now() - t0) / 1000).toFixed(1) + "s"; else clearInterval(iv); }, 100);
+    q("#sp-found").onclick = () => {
+      clearInterval(iv);
+      const secs = (Date.now() - t0) / 1000;
+      times.push(secs);
+      const avg = times.reduce((a, b) => a + b, 0) / times.length;
+      q("#sp-out").innerHTML = `<div class="tr-result">${tf("Found in {s}s. Session: {n} finds, average {a}s, best {b}s.", { s: secs.toFixed(1), n: times.length, a: avg.toFixed(1), b: Math.min(...times).toFixed(1) })}<br><button class="tr-btn" id="sp-go">${t("Next prompt")}</button></div>`;
+      q("#sp-go").onclick = next;
+    };
+    q("#sp-skip").onclick = () => { clearInterval(iv); next(); };
+  };
+  q("#sp-go").onclick = next;
+}
+
 /* ---------------- Router on SK.stack ---------------- */
 let nav = null, curRoot = null, screenStack = [];
 const ROOT_TITLES = { course: "Training", code: "Code Lookup", howtos: "How-Tos", quizzes: "Quizzes", path: "New Hire Path" };
@@ -1412,12 +1624,20 @@ function buildScreen(page, parts) {
   else if (a === "howtos" && b === "answer") page.html(answerHtml(c));
   else if (a === "howtos" && b === "glossary") page.html(glossaryHtml());
   else if (a === "quiz") startQuiz(page, b);
+  else if (a === "exam" && !b) { page.html(skel); examRootFill(page); }
+  else if (a === "exam" && b === "mock") { page.html(skel); examMockSetupFill(page, c); }
+  else if (a === "exam" && b === "run") { page.html(skel); examRunFill(page, c, parts[3]); }
+  else if (a === "exam" && b === "drill") { page.html(skel); examDrillFill(page, c); }
+  else if (a === "exam" && b === "weak") { page.html(skel); examWeakFill(page); }
+  else if (a === "exam" && b === "tabs") { page.html(skel); examTabsFill(page); }
+  else if (a === "exam" && b === "speed") { page.html(skel); examSpeedFill(page); }
   else page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Not found")}</h1></div>`);
 }
 function screenMeta(parts) {
   const [a, b] = parts;
   if (a === "ask") return { title: t("Ask the NEC"), back: "#/" + (curRoot || "course"), label: t("Back") };
   if (a === "quiz") return { title: t("Quiz"), back: "#/quizzes", label: t("Quizzes") };
+  if (a === "exam") return { title: t("Exam prep"), back: "#/quizzes", label: t("Quizzes") };
   if (a === "course") return { title: b === "module" ? t("Module") : t("Rough-In"), back: "#/course", label: t("Course") };
   if (a === "code") return { title: t("Code Lookup"), back: "#/code", label: t("Code") };
   if (a === "howtos") return { title: t("How-Tos"), back: "#/howtos", label: t("How-Tos") };
