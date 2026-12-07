@@ -656,10 +656,21 @@ async function toolsFill(page) {
     <div class="tr-field"><label>${t("Equipment grounding conductors entering the box (count) — 2020 rule 314.16(B)(5): the first four together take ONE allowance; each ground past four adds a QUARTER allowance")}</label><input id="bf-egc" type="number" value="2" min="0"></div>
     <div class="tr-field"><label>${t("Box volume (cu in — printed inside the box)")}</label><input id="bf-box" type="number" value="22.5" step="0.5"></div>
     <button class="tr-btn" id="bf-go">${t("Calculate box fill")}</button><div id="bf-out"></div></div>
+  <div class="tr-card"><span class="tr-card__t">${t("Circuit sizer")} <span class="tr-cite">310.16 · 240.4 · 250.122 · Ch. 9 Table 8</span></span>
+    <p class="tr-note">${t("One screen: the load, the run and the metal — the tool picks the wire, the breaker and the ground, then grows the wire until the voltage drop is inside your limit. 75°C ampacity, no ambient or bundling corrections.")}</p>
+    <div class="tr-field"><label>${t("Load (amps)")}</label><input id="sz-i" type="number" value="32" step="0.5"></div>
+    <div class="tr-field"><label>${t("Circuit voltage")}</label><input id="sz-v" type="number" value="240"></div>
+    <div class="tr-field"><label>${t("System")}</label><select id="sz-ph"><option value="1">${t("Single-phase")}</option><option value="3">${t("Three-phase")}</option></select></div>
+    <div class="tr-field"><label>${t("One-way length (ft)")}</label><input id="sz-l" type="number" value="120"></div>
+    <div class="tr-field"><label>${t("Material")}</label><select id="sz-mat">${matOpts}</select></div>
+    <div class="tr-field"><label>${t("Voltage drop limit (%)")}</label><input id="sz-pct" type="number" value="3" step="0.5"></div>
+    <button class="tr-btn" id="sz-go">${t("Size the circuit")}</button><div id="sz-out"></div></div>
   <div class="tr-card"><span class="tr-card__t">${t("Conduit fill")} <span class="tr-cite">Ch. 9 Tables 1, 4, 5</span></span>
-    <p class="tr-note">${t("EMT only, 1/2 in through 2 in, THHN/THWN through 2 AWG. Copper, aluminum, and CCA use the same area.")}</p>
-    <div class="tr-field"><label>${t("Conduit (EMT)")}</label><select id="cf-size">${opts(emtSizes, "3/4")}</select></div>
-    <div class="tr-field"><label>${t("Wire size (THHN)")}</label><select id="cf-awg">${opts(Object.keys(T.conductorAreasTHHN), "12")}</select></div>
+    <p class="tr-note">${t("EMT, PVC Schedule 40 and 80, ENT, FMC and LFMC, 1/2 in through 4 in (ENT stops at 2 in). THHN / THWN-2 and XHHW-2, 14 AWG through 4/0. Copper, aluminum, and CCA use the same area.")}</p>
+    <div class="tr-field"><label>${t("Raceway")}</label><select id="cf-race">${Object.keys(T.conduitAreas || {}).map(r => `<option>${r}</option>`).join("")}</select></div>
+    <div class="tr-field"><label>${t("Raceway size")}</label><select id="cf-size"></select></div>
+    <div class="tr-field"><label>${t("Conductor type")}</label><select id="cf-type">${Object.keys(T.conductorAreas || {}).map(r => `<option>${r}</option>`).join("")}</select></div>
+    <div class="tr-field"><label>${t("Wire size")}</label><select id="cf-awg">${opts(Object.keys((T.conductorAreas || {})["THHN / THWN-2"] || T.conductorAreasTHHN), "12")}</select></div>
     <div class="tr-field"><label>${t("How many conductors (grounds count too)")}</label><input id="cf-n" type="number" value="3" min="1"></div>
     <button class="tr-btn" id="cf-go">${t("Calculate conduit fill")}</button><div id="cf-out"></div></div>
   <div class="tr-card"><span class="tr-card__t">${t("Voltage drop")} <span class="tr-cite">210.19 / 215.2 notes · Ch. 9 Table 8</span></span>
@@ -698,10 +709,13 @@ async function toolsFill(page) {
     const total = per * (num("#bf-cond") + 2 * num("#bf-dev") + num("#bf-clamp") + egcF);
     const box = num("#bf-box");
     q("#bf-out").innerHTML = `<div class="tr-result">${tf("Required volume: {total} cu in (grounds allowance: {egc} × {per} cu in)", { total: "<b>" + total.toFixed(2) + "</b>", egc: egcF, per })}<br>${tf("Box volume: {box} cu in", { box: "<b>" + box + "</b>" })} → ${total <= box ? `<b class="ok-t">${t("FITS")}</b>` : `<b class="no-t">${t("TOO SMALL")}</b>${t(" — use a bigger box or a box extension")}`}<br><span class="tr-flag">${t("Copper, aluminum, and CCA do not change this volume — 314.16 charges the AWG, not the metal. This count assumes every conductor and the largest ground are the size selected. A smaller ground, a mixed size, or a fixture stud or hickey (one allowance each) is not in this number.")}</span></div>`; };
+  const cfSizes = () => { const race = sel("#cf-race"); const rows = (T.conduitAreas || {})[race] || {}; q("#cf-size").innerHTML = Object.keys(rows).map(s => `<option ${s === "3/4" ? "selected" : ""}>${s}</option>`).join(""); };
+  if (q("#cf-race")) { cfSizes(); q("#cf-race").addEventListener("change", cfSizes); }
   q("#cf-go").onclick = () => {
-    const size = sel("#cf-size"), each = T.conductorAreasTHHN[sel("#cf-awg")], n = num("#cf-n");
-    const row = (T.conduitFillEMT || {})[size] || { p40: T.conduitAreas40pct.EMT[size] };
-    const p40 = row.p40, p53 = row.p53 != null ? row.p53 : row.p40 / 0.40 * 0.53, p31 = row.p31 != null ? row.p31 : row.p40 / 0.40 * 0.31;
+    const race = sel("#cf-race"), size = sel("#cf-size"), each = (T.conductorAreas[sel("#cf-type")] || {})[sel("#cf-awg")], n = num("#cf-n");
+    const row = ((T.conduitAreas || {})[race] || {})[size];
+    if (!row || !each) { q("#cf-out").innerHTML = `<div class="tr-result">${t("That combination is not in the tables loaded.")}</div>`; return; }
+    const p40 = row.p40, p53 = row.p53, p31 = row.p31;
     const allow = n <= 1 ? p53 : n === 2 ? p31 : p40;
     const pct = n <= 1 ? 53 : n === 2 ? 31 : 40;
     const used = each * n;
@@ -709,7 +723,42 @@ async function toolsFill(page) {
     const here = note7(allow), at40 = note7(p40);
     const fits = n <= here.maxN;
     const note = (fits && used > allow + 1e-6) ? `<br>${t("Chapter 9 Note 7 permits this count: the remainder is 0.8 or more, so the next whole number is allowed.")}` : "";
-    q("#cf-out").innerHTML = `<div class="tr-result">${tf("Conductors take {used} sq in. Allowed at {pct}% (Chapter 9, Table 1): {allow} sq in", { used: "<b>" + used.toFixed(3) + "</b>", pct, allow: "<b>" + allow.toFixed(3) + "</b>" })} → ${fits ? `<b class="ok-t">${t("FITS")}</b>` : `<b class="no-t">${t("OVERFILLED")}</b>${t(" — upsize the conduit")}`}${note}<br>${tf("Note 7 maximum of this size at {pct}%: {max}. At 40% (three or more conductors): {max40}.", { pct, max: "<b>" + here.maxN + "</b>", max40: "<b>" + at40.maxN + "</b>" })}<br><span class="tr-flag">${t("Same area for copper, aluminum, or CCA. Nipples 24 in or shorter may use 60% fill (Table 1, Note 4), and that note also skips the 310.15(C)(1) adjustment — this tool does not apply the 60% figure. EMT 1/2 in through 2 in, THHN through 2 AWG only.")}</span></div>`; };
+    q("#cf-out").innerHTML = `<div class="tr-result">${tf("Conductors take {used} sq in. Allowed at {pct}% (Chapter 9, Table 1): {allow} sq in", { used: "<b>" + used.toFixed(3) + "</b>", pct, allow: "<b>" + allow.toFixed(3) + "</b>" })} → ${fits ? `<b class="ok-t">${t("FITS")}</b>` : `<b class="no-t">${t("OVERFILLED")}</b>${t(" — upsize the conduit")}`}${note}<br>${tf("Note 7 maximum of this size at {pct}%: {max}. At 40% (three or more conductors): {max40}.", { pct, max: "<b>" + here.maxN + "</b>", max40: "<b>" + at40.maxN + "</b>" })}<br><span class="tr-flag">${t("Same area for copper, aluminum, or CCA. Nipples 24 in or shorter may use 60% fill (Table 1, Note 4), and that note also skips the 310.15(C)(1) adjustment — this tool does not apply the 60% figure.")}</span></div>`; };
+  q("#sz-go").onclick = () => {
+    const I = num("#sz-i"), V = num("#sz-v"), L = num("#sz-l"), mat = sel("#sz-mat"), target = num("#sz-pct") || 3;
+    const f = sel("#sz-ph") === "3" ? 1.732 : 2;
+    const order = ["14", "12", "10", "8", "6", "4", "3", "2", "1", "1/0", "2/0", "3/0", "4/0"];
+    const CM = Object.assign({}, T.circularMils, { "250": 250000, "300": 300000, "350": 350000, "400": 400000, "500": 500000, "600": 600000, "700": 700000, "750": 750000, "800": 800000, "1250": 1250000 });
+    const amp = (T.ampacity75C || {})[mat === "copper" ? "copper" : "aluminum"] || {};
+    const caps = (T.smallConductorCaps || {})[mat === "copper" ? "copper" : "aluminum"] || {};
+    const R8 = (T.table8Resistance || {})[mat] || {};
+    const breakers = T.standardBreakers || [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400];
+    const out = q("#sz-out");
+    if (!I || !V || !L) { out.innerHTML = `<div class="tr-result">${t("Enter the load, the voltage and the length.")}</div>`; return; }
+    const breaker = breakers.find(b => b >= I);
+    if (!breaker) { out.innerHTML = `<div class="tr-result">${t("That load is beyond this tool — it sizes circuits up to a 400 A breaker.")}</div>`; return; }
+    const limit = (s) => caps[s] != null ? caps[s] : amp[s];
+    let wi = order.findIndex(s => amp[s] >= I && limit(s) >= breaker);
+    if (wi < 0) { out.innerHTML = `<div class="tr-result">${t("No wire in the loaded tables carries that load on one run — split the load or parallel conductors (310.10(G)) and size each run.")}</div>`; return; }
+    const minWire = order[wi];
+    const dropAt = (s) => f * L * I * R8[s] / 1000;
+    let vd = dropAt(order[wi]);
+    while (100 * vd / V > target && wi < order.length - 1) { wi++; vd = dropAt(order[wi]); }
+    const wire = order[wi];
+    const vdPct = 100 * vd / V;
+    const egcRow = (T.table250_122 || []).find(r => r.a >= breaker) || (T.table250_122 || []).slice(-1)[0];
+    let egc = mat === "copper" ? egcRow.cu : egcRow.al;
+    let egcNote = "";
+    if (CM[wire] > CM[minWire]) {
+      const need = CM[egc] * CM[wire] / CM[minWire];
+      const egcOrder = ["14", "12", "10", "8", "6", "4", "3", "2", "1", "1/0", "2/0", "3/0", "4/0", "250", "350", "400", "500", "600", "750", "800", "1250"];
+      const up = egcOrder.find(s => CM[s] >= need);
+      if (up && up !== egc) { egc = up; egcNote = tf(" The ground is upsized with the wire, as 250.122(B) requires — the ungrounded conductors grew from {a} to {b}, so the ground grows in the same proportion.", { a: minWire, b: wire }); }
+    }
+    const matLabel = mat === "copper" ? t("copper") : mat === "aluminum" ? t("aluminum") : t("copper-clad aluminum (CCA)");
+    const rowNote = (breaker > 20 && breaker < 60) ? `<br><span class="tr-flag">${t("Table 250.122 as printed jumps from the 20 A row to the 60 A row — a breaker between them takes the 60 A row.")}</span>` : "";
+    out.innerHTML = `<div class="tr-result">${tf("Wire: {w} AWG {m}", { w: "<b>" + wire + "</b>", m: matLabel })}<br>${tf("Breaker: {b} A", { b: "<b>" + breaker + "</b>" })}${caps[wire] != null ? " " + tf("(240.4(D) caps a {w} AWG {m} conductor at {c} A)", { w: wire, m: matLabel, c: caps[wire] }) : ""}<br>${tf("Ground (EGC): {e} AWG {m}", { e: "<b>" + egc + "</b>", m: matLabel })}<br>${tf("Voltage drop at {w} AWG: {vd} V — {p}% of {v} V", { w: wire, vd: "<b>" + vd.toFixed(1) + "</b>", p: vdPct.toFixed(1), v: V })}${vdPct > target ? " " + tf("— still over your {t}% limit at 4/0; a shorter run, a higher voltage, or parallel runs are the remaining moves.", { t: target }) : ""}<br><span class="tr-flag">${tf("Ampacity from the 75°C column of Table 310.16; CCA reads the aluminum column and takes the aluminum 240.4(D) caps. Ground from Table 250.122 at the {r} A row; the printed aluminum column also covers CCA.", { r: egcRow.a })}${egcNote}</span>${rowNote}</div>`;
+  };
   q("#vd-go").onclick = () => { const mat = sel("#vd-mat"), start = sel("#vd-awg"), I = num("#vd-i"), L = num("#vd-l"), V = num("#vd-v");
     const f = sel("#vd-ph") === "3" ? 1.732 : 2;
     const R8 = (T.table8Resistance || {})[mat] || {};
