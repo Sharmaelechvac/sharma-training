@@ -36,7 +36,7 @@ async function loadJSON(name) {
   return null;
 }
 function lightEntry(ix) {
-  return { book: { chapter: ix.chapter, chapter_title: ix.chapter_title, nec_edition: ix.nec_edition || "", jurisdiction: ix.jurisdiction || "", sections: (ix.sections || []).map(s => ({ id: s.id, title: s.title, section: s.section || "", chapter: s.chapter || ix.chapter })) }, lookup: [], quiz: [], checklists: [], _light: true, _quizCount: ix.quizCount || 0, _ckCount: ix.ckCount || 0 };
+  return { book: { chapter: ix.chapter, chapter_title: ix.chapter_title, nec_edition: ix.nec_edition || "", jurisdiction: ix.jurisdiction || "", sections: (ix.sections || []).map(s => ({ id: s.id, title: s.title, section: s.section || "", chapter: s.chapter || ix.chapter, c23: !!s.c23 })) }, lookup: [], quiz: [], checklists: [], _light: true, _quizCount: ix.quizCount || 0, _ckCount: ix.ckCount || 0 };
 }
 async function ensureIndex() {
   if (!NEC.index) { const ix = await loadJSON("book-index"); NEC.index = (ix || []).map(lightEntry).sort((a, b) => a.book.chapter - b.book.chapter); }

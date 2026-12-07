@@ -6,8 +6,17 @@
    - Never touches: /login, /logout (it wipes saved data first), /api/* (the app's SK.data handles
      last-data-first in the page), POSTs, or anything else.
    Holds no data, passcodes or keys. */
-var VERSION = "sk-shell-v1.4";
+var VERSION = "sk-shell-v1.5";
 var DATA = "sk-data-v1";
+/* App shell under this SW's scope (Mike Holt round-2 fix A2, 2026-12-06):
+   the kit shell logic keyed on the domain root "/", but this app lives at
+   /sharma-training/ — its index, app.js, app.css and i18n.js were never
+   cached, so offline failed even after the data precache. The shell files
+   are precached at install and every navigation under the scope falls back
+   to the cached index when the network is gone. */
+var SCOPE_PATH = new URL(self.location.href).pathname.replace(/[^/]*$/, "");
+var INDEX_URL = new URL("index.html", self.location.href).href;
+var SHELL_URLS = ["index.html", "app.js", "app.css", "i18n.js"].map(function (u) { return new URL(u, self.location.href).href; });
 /* Field Book offline data (Mike Holt fix F22, 2026-12-06): the book JSON, the
    search indexes and the calculator tables are precached at install; every
    other /data/ file (chapter companions, figures) is runtime-cached
@@ -22,10 +31,9 @@ var KIT_FILES = [KIT + "/sharma-kit.css", KIT + "/sharma-kit.js", KIT + "/assets
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
-    /* the app shell, only if this phone is unlocked right now (a lock screen or redirect is never saved) */
-    var page = fetch("/", { credentials: "same-origin", redirect: "manual", cache: "no-store" }).then(function (r) {
-      if (r.ok && r.type === "basic" && (r.headers.get("content-type") || "").indexOf("text/html") === 0) return c.put("/", r);
-    }).catch(function () {});
+    var page = Promise.all(SHELL_URLS.map(function (u) {
+      return fetch(u, { cache: "no-cache" }).then(function (r) { if (r.ok) return c.put(u, r); }).catch(function () {});
+    }));
     var data = caches.open(NECDATA).then(function (dc) {
       return Promise.all(DATA_FILES.map(function (u) {
         return fetch(u, { cache: "no-cache" }).then(function (r) { if (r.ok) return dc.put(u, r); }).catch(function () {});
@@ -43,22 +51,32 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
-function wipe() { return Promise.all([caches.delete(DATA), caches.open(VERSION).then(function (c) { return c.delete("/"); })]); }
+function wipe() { return Promise.all([caches.delete(DATA), caches.open(VERSION).then(function (c) { return c.delete(INDEX_URL); })]); }
 
 function shell(req) {
   var net = fetch(req).then(function (r) {
-    if (r.type === "opaqueredirect" || r.redirected || r.status === 401 || r.status === 403) { wipe(); return r; }
     if (r.ok && (r.headers.get("content-type") || "").indexOf("text/html") === 0) {
-      var copy = r.clone(); caches.open(VERSION).then(function (c) { return c.put("/", copy); });
+      var copy = r.clone(); caches.open(VERSION).then(function (c) { return c.put(INDEX_URL, copy); });
     }
     return r;
   });
-  var saved = caches.open(VERSION).then(function (c) { return c.match("/"); });
+  var saved = caches.open(VERSION).then(function (c) { return c.match(INDEX_URL); });
   return new Promise(function (resolve, reject) {
     var done = false;
     function give(r) { if (!done && r) { done = true; resolve(r); } }
     net.then(give, function () { saved.then(function (s) { if (s) give(s); else if (!done) { done = true; reject(new Error("offline")); } }); });
     setTimeout(function () { saved.then(give); }, 2500);
+  });
+}
+
+function shellAsset(e) {
+  var req = e.request;
+  return caches.open(VERSION).then(function (c) {
+    return c.match(req.url, { ignoreSearch: true }).then(function (hit) {
+      var fresh = fetch(req).then(function (r) { if (r.ok) c.put(req.url, r.clone()); return r; });
+      if (hit) { e.waitUntil(fresh.catch(function () {})); return hit; }
+      return fresh;
+    });
   });
 }
 
@@ -90,8 +108,9 @@ self.addEventListener("fetch", function (e) {
   if (req.url.indexOf(KIT + "/") === 0 && /\.(css|js|png|svg)$/.test(url.pathname)) { e.respondWith(kitFile(e)); return; }
   if (url.origin === self.location.origin && url.pathname.indexOf("/data/") >= 0) { e.respondWith(necData(e)); return; }
   if (url.origin === self.location.origin) {
-    if (url.pathname === "/logout") { e.respondWith(wipe().then(function () { return fetch(req); })); return; }
-    if (url.pathname === "/" && req.mode === "navigate") { e.respondWith(shell(req)); return; }
-    return; /* /login, /api/*, everything else: straight to the network, never saved here */
+    if (url.pathname === "/logout" || url.pathname === SCOPE_PATH + "logout") { e.respondWith(wipe().then(function () { return fetch(req); })); return; }
+    if (req.mode === "navigate" && url.pathname.indexOf(SCOPE_PATH) === 0) { e.respondWith(shell(req)); return; }
+    if (SHELL_URLS.indexOf(url.href.split("?")[0]) >= 0) { e.respondWith(shellAsset(e)); return; }
+    return; /* /api/* and everything else: straight to the network, never saved here */
   }
 });
