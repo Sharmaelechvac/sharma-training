@@ -187,6 +187,7 @@ async function codeRootFill(page) {
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
   <a class="tr-card" href="#/code/job/fails"><span class="tr-card__t">${t("Failed an inspection?")}</span><span class="tr-card__s">${t("Search the recorded fails by the inspector's words — rule, fix and a copy-ready reinspection note")}</span></a>
   <a class="tr-card" href="#/code/job/planner"><span class="tr-card__t">${t("Room planner — GFCI, AFCI, receptacles")}</span><span class="tr-card__s">${t("Room by room: what protection, what receptacles, what circuits — by edition, with the Sharma rules")}</span></a>
+  <a class="tr-card" href="#/code/glossary"><span class="tr-card__t">${t("Glossary — English / Español")}</span><span class="tr-card__s">${t("Trade words in both languages — la pastilla, el apagador, el contacto, next to the book words")}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
   ${favs.size ? `<a class="tr-card" href="#/code/saved"><span class="tr-card__t">${t("Saved")}</span><span class="tr-card__s">${tf(favs.size === 1 ? "{n} saved page" : "{n} saved pages", { n: favs.size })}</span></a>` : ""}
   ${wmFooter}</div>`);
@@ -378,7 +379,7 @@ async function bookPageFill(page, id) {
   if (!hit) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Page not found")}</h1><p class="tr-note">${t("That Field Book page is not loaded.")}</p></div>`); return; }
   const s = hit.s;
   const SRD = await loadJSON("sharma-rules");
-  const sharmaBoxes = ((SRD && SRD.rules) || []).filter(r => (r.sections || []).some(p => (s.section || "") === p || (s.section || "").startsWith(p))).map(r => `<div class="tr-notebox"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
+  const sharmaBoxes = ((SRD && SRD.rules) || []).filter(r => (r.sections || []).some(p => (s.section || "") === p || (s.section || "").startsWith(p))).map(r => `<div class="tr-sharma"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
   const edBox = s.edition_note ? (edChanged(s) ? `<div class="tr-ed23"><b>${t("NEC 2023 — what changed")}</b>${paras(s.edition_note)}</div>` : `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>`) : "";
   const edTop = ED() === "2023" && edChanged(s);
   const figs = Array.isArray(s.figures) ? s.figures : [];
@@ -401,6 +402,7 @@ async function bookPageFill(page, id) {
   ${sharmaBoxes}
   ${s.florida_note ? `<div class="tr-fla"><b>${t("Florida")}</b>${paras(s.florida_note)}</div>` : ""}
   ${Array.isArray(s.code_refs) && s.code_refs.length ? `<p class="tr-cite tr-refs">${t("Code references")}: NEC ${s.code_refs.map($esc).join(" · ")}</p>` : ""}
+  <button class="tr-btn tr-btn--ghost" id="twin-btn">${LANG === "es" ? "View in English" : "Ver en español"}</button><div id="twin-out"></div>
   ${listBox("tr-notebox tr-check", t("Check in print"), s.uncertain)}
   </div>
   <div class="tr-rowbtns">
@@ -414,6 +416,20 @@ async function bookPageFill(page, id) {
   </div></div>`);
   stackWideTables(page.el);
   requestAnimationFrame(() => stackWideTables(page.el));
+  const twinBtn = page.el.querySelector("#twin-btn");
+  if (twinBtn) twinBtn.onclick = async () => {
+    const out = page.el.querySelector("#twin-out");
+    if (!out) return;
+    if (out.innerHTML) { out.innerHTML = ""; return; }
+    const def = CHAP_DEFS[hit.ch - 1]; if (!def) return;
+    try {
+      const r = await fetch(NEC_BASE + def.book + (LANG === "es" ? "" : ".es") + ".json?v=3");
+      if (!r.ok) return;
+      const d = await r.json();
+      const ts = (d.sections || []).find(x => x.id === id);
+      if (ts) out.innerHTML = `<div class="tr-twin"><div class="tr-kicker">${LANG === "es" ? "English — the same page" : "Español — la misma página"}</div><h2>${$esc(ts.title)}</h2><div class="tr-body">${paras(ts.plain_explanation, true)}${ts.on_the_job ? `<div class="tr-job"><b>${LANG === "es" ? "On the job" : "En la obra"}</b>${paras(ts.on_the_job)}</div>` : ""}</div></div>`;
+    } catch (e) {}
+  };
   page.el.querySelectorAll("[data-learned]").forEach(b => b.onclick = () => { const k = b.dataset.learned; learned.has(k) ? learned.delete(k) : learned.add(k); saveLearned(); bookPageFill(page, id); });
   page.el.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { const k = b.dataset.fav; favs.has(k) ? favs.delete(k) : favs.add(k); saveFavs(); bookPageFill(page, id); });
 }
@@ -620,7 +636,7 @@ async function plannerFill(page) {
   const q = (s) => page.el.querySelector(s);
   const render = () => {
     const r = P.rooms[+q("#pl-room").value];
-    const sharma = (r.sharma || []).map(id => rules[id]).filter(Boolean).map(x => `<div class="tr-notebox"><b>${$esc(x.id)} — ${$esc(x.title)}</b><p>${$esc(x.text)}</p></div>`).join("");
+    const sharma = (r.sharma || []).map(id => rules[id]).filter(Boolean).map(x => `<div class="tr-sharma"><b>${$esc(x.id)} — ${$esc(x.title)}</b><p>${$esc(x.text)}</p></div>`).join("");
     q("#pl-out").innerHTML = `
     ${protBlock("GFCI", r.gfci)}
     ${protBlock("AFCI", r.afci)}
@@ -630,6 +646,24 @@ async function plannerFill(page) {
     ${sharma ? `<div class="tr-sec">${t("Sharma rules for this room")}</div>${sharma}` : ""}`;
   };
   q("#pl-room").addEventListener("change", render);
+  render();
+}
+async function glossaryFill(page) {
+  const G = await loadJSON("glossary");
+  const terms = (G && G.terms) || [];
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Glossary — English / Español")}</h1>
+  <p class="tr-note">${t("The words the trade uses, in both languages — including the crew words (la pastilla, el apagador, el contacto) next to the book words. Type to filter.")}</p>
+  <div class="tr-field"><input id="gl-q" type="search" placeholder="${t("Filter terms")}" style="width:100%"></div>
+  <div id="gl-out"></div>
+  ${wmFooter}</div>`);
+  const q = (s) => page.el.querySelector(s);
+  const render = () => {
+    const needle = (q("#gl-q").value || "").toLowerCase();
+    const rows = terms.filter(x => !needle || x.en.toLowerCase().includes(needle) || x.es.toLowerCase().includes(needle));
+    q("#gl-out").innerHTML = rows.map(x => `<div class="tr-card"><span class="tr-card__t">${$esc(x.en)}${x.ref ? ` <span class="tr-cite">NEC ${$esc(x.ref)}</span>` : ""}</span><span class="tr-card__m">${$esc(x.es)}</span></div>`).join("") || `<p class="tr-note">${t("No term matches.")}</p>`;
+  };
+  q("#gl-q").addEventListener("input", render);
   render();
 }
 async function toolsFill(page) {
@@ -763,7 +797,7 @@ async function toolsFill(page) {
     out.innerHTML = `<div class="tr-result">${tf("Wire: {w} AWG {m}", { w: "<b>" + wire + "</b>", m: matLabel })}<br>${tf("Breaker: {b} A", { b: "<b>" + breaker + "</b>" })}${caps[wire] != null ? " " + tf("(240.4(D) caps a {w} AWG {m} conductor at {c} A)", { w: wire, m: matLabel, c: caps[wire] }) : ""}<br>${tf("Ground (EGC): {e} AWG {m}", { e: "<b>" + egc + "</b>", m: matLabel })}<br>${tf("Voltage drop at {w} AWG: {vd} V — {p}% of {v} V", { w: wire, vd: "<b>" + vd.toFixed(1) + "</b>", p: vdPct.toFixed(1), v: V })}${vdPct > target ? " " + tf("— still over your {t}% limit at 4/0; a shorter run, a higher voltage, or parallel runs are the remaining moves.", { t: target }) : ""}<br><span class="tr-flag">${tf("Ampacity from the 75°C column of Table 310.16; CCA reads the aluminum column and takes the aluminum 240.4(D) caps. Ground from Table 250.122 at the {r} A row; the printed aluminum column also covers CCA.", { r: egcRow.a })}${egcNote}</span>${rowNote}</div>`;
     const SRD2 = await loadJSON("sharma-rules");
     const want = ["S-10"]; if (sel("#sz-ph") === "1" && V <= 127) want.push("S-07");
-    const boxes = ((SRD2 && SRD2.rules) || []).filter(r => want.includes(r.id)).map(r => `<div class="tr-notebox"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
+    const boxes = ((SRD2 && SRD2.rules) || []).filter(r => want.includes(r.id)).map(r => `<div class="tr-sharma"><b>${$esc(r.id)} — ${$esc(r.title)}</b>${paras(r.text)}</div>`).join("");
     if (boxes) out.insertAdjacentHTML("beforeend", boxes);
   };
   q("#vd-go").onclick = () => { const mat = sel("#vd-mat"), start = sel("#vd-awg"), I = num("#vd-i"), L = num("#vd-l"), V = num("#vd-v");
@@ -863,7 +897,21 @@ const ASK_SYN = {
   generator: ["702", "445"], solar: ["690"], pv: ["690"],
   service: ["230"], meter: ["230", "service"], receptacle: ["210.52", "outlet"]
 };
+const ASK_SYN_ES = {
+  profundidad: ["300.5", "enterrado", "zanja"], zanja: ["300.5", "profundidad", "enterrado"], enterrado: ["300.5", "profundidad"],
+  tuberia: ["canalizacion", "conduit"], tubo: ["canalizacion", "conduit"], conducto: ["canalizacion"],
+  pastilla: ["interruptor", "breaker", "240.4"], apagador: ["interruptor", "404"],
+  contacto: ["tomacorriente", "receptaculo"], enchufe: ["tomacorriente", "receptaculo"], tomacorriente: ["receptaculo", "210.52"],
+  tierra: ["puesta a tierra", "250"], neutro: ["conductor puesto a tierra", "200"],
+  cable: ["conductor"], alambre: ["conductor"], caja: ["314"], tablero: ["408", "panel"],
+  cocina: ["210.52", "210.8"], bano: ["210.8", "210.52"], lavanderia: ["210.8", "secadora"], secadora: ["lavanderia", "210.8"],
+  piscina: ["680"], alberca: ["680"], generador: ["445", "702"], planta: ["generador", "445"],
+  medidor: ["230", "acometida"], acometida: ["230"], carga: ["220"], voltaje: ["caida", "210.19"],
+  humo: ["alarma", "210.12"], ventilador: ["422"], estufa: ["220.55"], calentador: ["422"]
+};
+const askFold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "");
 function askRank(idx, raw) {
+  if (LANG === "es") raw = askFold(raw);
   const q = String(raw || "").toLowerCase().trim();
   if (!q) return { out: false, results: [] };
   const toks = q.replace(/[^a-z0-9.\s]/g, " ").split(/\s+/).filter(Boolean);
@@ -872,7 +920,7 @@ function askRank(idx, raw) {
   const refTerm = (q.match(/\d{3}\.\d+/) || [])[0] || (content.length === 1 ? (q.match(/\d{3}/) || [])[0] : null);
   const ampM = q.match(/(\d{2,3})\s*-?\s*(?:a|amp|amps|ampere|amperes)\b/);
   const extra = new Set();
-  for (const t of content) { (ASK_SYN[t] || []).forEach(s => extra.add(s)); if (t.endsWith("s")) (ASK_SYN[t.slice(0, -1)] || []).forEach(s => extra.add(s)); }
+  for (const t of content) { (ASK_SYN[t] || []).forEach(s => extra.add(s)); if (LANG === "es") (ASK_SYN_ES[t] || []).forEach(s => extra.add(s)); if (t.endsWith("s")) (ASK_SYN[t.slice(0, -1)] || []).forEach(s => extra.add(s)); }
   if (ampM) { extra.add(ampM[1] + "-amp"); extra.add(ampM[1] + " amp"); extra.add(ampM[1] + " ampere"); extra.add(ampM[1] + "a"); }
   const refHit = (ref, s) => ref === s || (/^\d+(\.\d+)*$/.test(s) && ref.startsWith(s));
   const subjects = content.filter(t => !ASK_GENERIC.has(t) && !/\d/.test(t));
@@ -881,8 +929,9 @@ function askRank(idx, raw) {
     && !content.some(t => ["commercial", "restaurant", "store", "shop", "business", "office", "warehouse", "retail"].includes(t));
   const scored = [];
   for (const e of idx) {
-    const title = (e.t || "").toLowerCase(), text = (e.x || "").toLowerCase(), ref = String(e.r || "").toLowerCase();
-    const tags = (e.tags || []).join(" ").toLowerCase();
+    let title = (e.t || "").toLowerCase(), text = (e.x || "").toLowerCase(), ref = String(e.r || "").toLowerCase();
+    let tags = (e.tags || []).join(" ").toLowerCase();
+    if (LANG === "es") { title = askFold(title); text = askFold(text); tags = askFold(tags); }
     let score = 0, hits = 0, anchored = false;
     if (refTerm && refHit(ref, refTerm)) { score += 40; anchored = true; }
     if (title.includes(q)) score += 25;
@@ -1320,6 +1369,7 @@ function buildScreen(page, parts) {
   else if (a === "code" && b === "job" && c === "depth") { page.html(skel); depthFill(page); }
   else if (a === "code" && b === "job" && c === "fails") { page.html(skel); failsFill(page); }
   else if (a === "code" && b === "job" && c === "planner") { page.html(skel); plannerFill(page); }
+  else if (a === "code" && b === "glossary") { page.html(skel); glossaryFill(page); }
   else if (a === "code" && b === "tools") { page.html(skel); toolsFill(page); }
   else if (a === "code" && b === "checklists") { page.html(skel); checklistsFill(page); }
   else if (a === "code" && b === "checklist") { page.html(skel); checklistFill(page, c); }
