@@ -186,6 +186,7 @@ async function codeRootFill(page) {
   <a class="tr-card" href="#/code/tools"><span class="tr-card__t">${t("Tools — calculators")}</span><span class="tr-card__s">${t("Box fill, conduit fill, voltage drop, ampacity, load calc")}</span></a>
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
   <a class="tr-card" href="#/code/job/fails"><span class="tr-card__t">${t("Failed an inspection?")}</span><span class="tr-card__s">${t("Search the recorded fails by the inspector's words — rule, fix and a copy-ready reinspection note")}</span></a>
+  <a class="tr-card" href="#/code/job/planner"><span class="tr-card__t">${t("Room planner — GFCI, AFCI, receptacles")}</span><span class="tr-card__s">${t("Room by room: what protection, what receptacles, what circuits — by edition, with the Sharma rules")}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
   ${favs.size ? `<a class="tr-card" href="#/code/saved"><span class="tr-card__t">${t("Saved")}</span><span class="tr-card__s">${tf(favs.size === 1 ? "{n} saved page" : "{n} saved pages", { n: favs.size })}</span></a>` : ""}
   ${wmFooter}</div>`);
@@ -598,6 +599,36 @@ async function failsFill(page) {
   q("#ff-q").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
   failsIndex().then(idx => { const out = q("#ff-out"); if (out && !out.innerHTML) out.innerHTML = `<p class="tr-note">${tf("Searching {n} recorded fails. Type the inspector's words or a section number.", { n: idx.length })}</p>`; });
 }
+async function plannerFill(page) {
+  const [P, SR] = await Promise.all([loadJSON("planner"), loadJSON("sharma-rules")]);
+  if (!P || !P.rooms) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Room planner")}</h1><p class="tr-note">${t("The planner data did not load.")}</p></div>`); return; }
+  const rules = {}; for (const r of (SR && SR.rules) || []) rules[r.id] = r;
+  const ed = ED();
+  const pick = (e) => e[ed] || e.both || e["2020"] || "";
+  const protBlock = (label, e) => `<div class="tr-card"><span class="tr-card__t">${label}: ${e.req ? t("Required") : t("Not required")} <span class="tr-cite">NEC ${$esc(e.cite)}</span></span><span class="tr-card__m">${$esc(pick(e))}</span>${e.both && e["2023"] ? "" : (ed === "2020" && e["2023"] ? `<span class="tr-card__s">${t("2023:")} ${$esc(e["2023"])}</span>` : "")}</div>`;
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Room planner — GFCI, AFCI, receptacles")}</h1>
+  <p class="tr-note">${tf("Pick a room. Protection and placement follow the edition in use: NEC {ed} (set on the Code Lookup home). Sharma rules for the room ride along.", { ed })}</p>
+  <div class="tr-field"><label>${t("Room")}</label><select id="pl-room">${P.rooms.map((r, i) => `<option value="${i}">${$esc(r.name)}</option>`).join("")}</select></div>
+  <div id="pl-out"></div>
+  <div class="tr-sec">${t("Every room")}</div>
+  ${(P.global || []).map(g => `<div class="tr-card"><span class="tr-card__m">${$esc(g)}</span></div>`).join("")}
+  ${wmFooter}</div>`);
+  const q = (s) => page.el.querySelector(s);
+  const render = () => {
+    const r = P.rooms[+q("#pl-room").value];
+    const sharma = (r.sharma || []).map(id => rules[id]).filter(Boolean).map(x => `<div class="tr-notebox"><b>${$esc(x.id)} — ${$esc(x.title)}</b><p>${$esc(x.text)}</p></div>`).join("");
+    q("#pl-out").innerHTML = `
+    ${protBlock("GFCI", r.gfci)}
+    ${protBlock("AFCI", r.afci)}
+    ${r.receptacles && r.receptacles.length ? `<div class="tr-sec">${t("Receptacles")}</div>` + r.receptacles.map(x => `<div class="tr-card"><span class="tr-card__m">${$esc(x)}</span></div>`).join("") : ""}
+    ${r.circuits && r.circuits.length ? `<div class="tr-sec">${t("Circuits")}</div>` + r.circuits.map(x => `<div class="tr-card"><span class="tr-card__m">${$esc(x)}</span></div>`).join("") : ""}
+    ${r.lighting ? `<div class="tr-sec">${t("Lighting")}</div><div class="tr-card"><span class="tr-card__m">${$esc(r.lighting)}</span></div>` : ""}
+    ${sharma ? `<div class="tr-sec">${t("Sharma rules for this room")}</div>${sharma}` : ""}`;
+  };
+  q("#pl-room").addEventListener("change", render);
+  render();
+}
 async function toolsFill(page) {
   const top = await ensureTop();
   const T = top.tables;
@@ -616,6 +647,7 @@ async function toolsFill(page) {
   <div class="tr-sec">${t("Job tools")}</div>
   <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
   <a class="tr-card" href="#/code/job/fails"><span class="tr-card__t">${t("Failed an inspection?")}</span><span class="tr-card__s">${t("Search the recorded fails by the inspector's words — rule, fix and a copy-ready reinspection note")}</span></a>
+  <a class="tr-card" href="#/code/job/planner"><span class="tr-card__t">${t("Room planner — GFCI, AFCI, receptacles")}</span><span class="tr-card__s">${t("Room by room: what protection, what receptacles, what circuits — by edition, with the Sharma rules")}</span></a>
   <div class="tr-card"><span class="tr-card__t">${t("Box fill")} <span class="tr-cite">314.16</span></span>
     <div class="tr-field"><label>${t("Wire size (AWG) — one size for every conductor in this count, including the largest ground")}</label><select id="bf-awg">${opts(["14", "12", "10", "8", "6"], "12")}</select></div>
     <div class="tr-field"><label>${t("Conductors entering the box (count each insulated conductor; do NOT count grounds here — use the grounds field)")}</label><input id="bf-cond" type="number" value="6" min="0"></div>
@@ -1231,6 +1263,7 @@ function buildScreen(page, parts) {
   else if (a === "code" && b === "rules") { page.html(skel); rulesFill(page); }
   else if (a === "code" && b === "job" && c === "depth") { page.html(skel); depthFill(page); }
   else if (a === "code" && b === "job" && c === "fails") { page.html(skel); failsFill(page); }
+  else if (a === "code" && b === "job" && c === "planner") { page.html(skel); plannerFill(page); }
   else if (a === "code" && b === "tools") { page.html(skel); toolsFill(page); }
   else if (a === "code" && b === "checklists") { page.html(skel); checklistsFill(page); }
   else if (a === "code" && b === "checklist") { page.html(skel); checklistFill(page, c); }
