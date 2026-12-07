@@ -167,6 +167,7 @@ async function codeRootFill(page) {
   <a class="tr-card" href="#/code/2023"><span class="tr-card__t">${t("2023 changes")}</span><span class="tr-card__s">${t("Every Field Book page where the NEC 2023 rule differs from 2020")}</span></a>
   <a class="tr-card" href="#/code/rules"><span class="tr-card__t">${t("Sharma Rules")}</span><span class="tr-card__s">${t("Stricter than code — how we do it")}</span></a>
   <a class="tr-card" href="#/code/tools"><span class="tr-card__t">${t("Tools — calculators")}</span><span class="tr-card__s">${t("Box fill, conduit fill, voltage drop, ampacity, load calc")}</span></a>
+  <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
   ${favs.size ? `<a class="tr-card" href="#/code/saved"><span class="tr-card__t">${t("Saved")}</span><span class="tr-card__s">${tf(favs.size === 1 ? "{n} saved page" : "{n} saved pages", { n: favs.size })}</span></a>` : ""}
   ${wmFooter}</div>`);
@@ -422,6 +423,45 @@ async function savedFill(page) {
 }
 
 /* ---------------- Tools — calculators (ported from the NEC app, logic unchanged) ---------------- */
+async function depthFill(page) {
+  const top = await ensureTop();
+  const T = top.tables;
+  const D = T && T.table300_5;
+  if (!D) { page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Burial depth finder")}</h1><p class="tr-note">${t("Calculator tables did not load.")}</p></div>`); return; }
+  const q = (s) => page.el.querySelector(s);
+  const locOpts = D.rows.map((r, i) => `<option value="${i}">${$esc(r.label)}</option>`).join("");
+  const methOpts = D.columns.map((c, i) => `<option value="${i}">${$esc(c.short)}</option>`).join("");
+  const today = new Date().toISOString().slice(0, 10);
+  page.html(`<div class="tr-wrap">
+  <h1 class="tr-h1">${t("Burial depth finder")} <span class="tr-cite">300.5</span></h1>
+  <p class="tr-note">${t("Minimum cover from Table 300.5 — pick the location and the wiring method, and set the permit date: permits applied for on or after Dec 31, 2026 are on the NEC 2023 table, 300.5(A). Every depth in the 2023 table is the same as 2020.")}</p>
+  <div class="tr-field"><label>${t("Location")}</label><select id="dp-loc">${locOpts}</select></div>
+  <div class="tr-field"><label>${t("Wiring method")}</label><select id="dp-meth">${methOpts}</select></div>
+  <div class="tr-field"><label>${t("Permit application date")}</label><input id="dp-date" type="date" value="${today}"></div>
+  <div id="dp-out"></div>
+  <div class="tr-sec">${t("Feeding an island or a slab stub-up")}</div>
+  <div class="tr-card"><span class="tr-card__m">${t("Under a building or a slab, the feed runs in a raceway to the Table 300.5 row for that location — never NM cable or loose conductors in the fill under the slab. Protect stub-ups where they leave the concrete from physical damage (300.5(D)), and seal a raceway that can carry moisture to live parts (300.5(G)).")}</span></div>
+  <div class="tr-sec">${t("Table notes that change the answer")}</div>
+  ${D.notes.map(n => `<div class="tr-card"><span class="tr-card__m">${$esc(n)}</span></div>`).join("")}
+  <p class="tr-note">${$esc(D.source)}</p>
+  ${wmFooter}</div>`);
+  const render = () => {
+    const ri = +q("#dp-loc").value, ci = +q("#dp-meth").value;
+    const cell = D.rows[ri].cells[ci];
+    const d2023 = (q("#dp-date").value || "") >= "2026-12-31";
+    const tab = d2023 ? "300.5(A)" : "300.5";
+    const depth = cell.v === 0 ? t("0 in — no cover required") : tf("{n} in of cover", { n: cell.v });
+    const bits = [];
+    if (cell.sub) bits.push($esc(cell.sub));
+    if (cell.alt) bits.push($esc(cell.alt));
+    if (cell.fn) bits.push(tf("Table footnotes {fn} apply — see the notes below", { fn: cell.fn }));
+    q("#dp-out").innerHTML = `<div class="tr-card"><span class="tr-card__t" style="font-size:26px">${depth}</span>${bits.length ? `<span class="tr-card__s">${bits.join(" · ")}</span>` : ""}<span class="tr-card__s">${tf("NEC {ed} Table {tab} — {row} × {col}", { ed: d2023 ? "2023" : "2020", tab, row: $esc(D.rows[ri].label), col: $esc(D.columns[ci].full) })}</span></div>
+    ${(D.rows[ri].must || []).map(m => `<div class="tr-card"><span class="tr-card__m">${$esc(m)}</span></div>`).join("")}
+    ${d2023 && ci === 2 ? `<div class="tr-card"><span class="tr-card__m">${t("2023: Column 3 also covers electrical metallic tubing (EMT) — directly buried EMT must comply with 358.10 (Table 300.5(A), Note 6).")}</span></div>` : ""}`;
+  };
+  ["#dp-loc", "#dp-meth", "#dp-date"].forEach(s => { q(s).addEventListener("change", render); });
+  render();
+}
 async function toolsFill(page) {
   const top = await ensureTop();
   const T = top.tables;
@@ -436,6 +476,8 @@ async function toolsFill(page) {
   page.html(`<div class="tr-wrap">
   <h1 class="tr-h1">${t("Tools — calculators for the job")}</h1>
   <p class="tr-note">${t("EMT fill here covers 1/2 in through 2 in, THHN through 2 AWG. Ampacity is the Table 310.16 temperature column only — no ambient correction and no adjustment for more than three current-carrying conductors. Box fill and conduit fill do not change with copper, aluminum, or CCA; the metal only changes the size you already chose.")}</p>
+  <div class="tr-sec">${t("Job tools")}</div>
+  <a class="tr-card" href="#/code/job/depth"><span class="tr-card__t">${t("Burial depth finder")}</span><span class="tr-card__s">${t("Burial depth, by location and method — Table 300.5")}</span></a>
   <div class="tr-card"><span class="tr-card__t">${t("Box fill")} <span class="tr-cite">314.16</span></span>
     <div class="tr-field"><label>${t("Wire size (AWG) — one size for every conductor in this count, including the largest ground")}</label><select id="bf-awg">${opts(["14", "12", "10", "8", "6"], "12")}</select></div>
     <div class="tr-field"><label>${t("Conductors entering the box (count each insulated conductor; do NOT count grounds here — use the grounds field)")}</label><input id="bf-cond" type="number" value="6" min="0"></div>
@@ -1035,6 +1077,7 @@ function buildScreen(page, parts) {
   else if (a === "code" && b === "lookup" && c) { page.html(skel); lookupFill(page, c); }
   else if (a === "code" && b === "topic") { page.html(skel); topicFill(page, c); }
   else if (a === "code" && b === "rules") { page.html(skel); rulesFill(page); }
+  else if (a === "code" && b === "job" && c === "depth") { page.html(skel); depthFill(page); }
   else if (a === "code" && b === "tools") { page.html(skel); toolsFill(page); }
   else if (a === "code" && b === "checklists") { page.html(skel); checklistsFill(page); }
   else if (a === "code" && b === "checklist") { page.html(skel); checklistFill(page, c); }
