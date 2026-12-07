@@ -1648,10 +1648,10 @@ function applyRoute() {
   if (!nav) return;
   const parts = routeParts();
   const first = parts[0];
-  if (first === "ask" || first === "quiz") {
+  if (first === "ask" || first === "quiz" || first === "exam") {
     if (!curRoot) { curRoot = "course"; nav.root("course", (p) => buildRoot(p, "course")); }
     const key = parts.join("/");
-    if (topKey() !== key) { const m = screenMeta(parts); pushScreen(key, m.title, m.back, m.label, (p) => { if (first === "ask") buildAsk(p); else startQuiz(p, parts[1]); }); }
+    if (topKey() !== key) { const m = screenMeta(parts); pushScreen(key, m.title, m.back, m.label, (p) => { if (first === "ask") buildAsk(p); else if (first === "exam") buildScreen(p, parts); else startQuiz(p, parts[1]); }); }
     return;
   }
   const root = ["course", "code", "howtos", "quizzes", "path"].includes(first) ? first : "course";
