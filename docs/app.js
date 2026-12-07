@@ -100,7 +100,7 @@ function sectionHtml(sec) {
 }
 const blocksHtml = (page) => (page.sections || []).map(sectionHtml).join("");
 const trimAt = (s, n) => { const t = String(s || ""); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, "") + "…"; };
-const askCard = `<a class="tr-ask" href="#/ask"><b>${t("Ask the NEC")}</b><span>${t("Type a question or a section number — it searches the Field Book's 689 pages, the look-ups and the guides, right on this device.")}</span><div class="go">${t("Ask a question")}</div></a>`;
+const askCard = `<a class="tr-ask" href="#/ask"><b>${t("Ask the NEC")}</b><span>${t("Type a question or a section number — it searches the Field Book's 728 pages, the look-ups and the guides, right on this device.")}</span><div class="go">${t("Ask a question")}</div></a>`;
 /* SHARMA360 watermark (Sanjay 2026-11-25: every app carries the logo, small,
    on its first page). The kit stackview is position:fixed, so a shell footer
    can never show — the mark closes the landing views themselves: Course
@@ -159,11 +159,12 @@ async function codeRootFill(page) {
     const done = secs.filter(s => learned.has(s.id)).length;
     return `<a class="tr-card" href="#/code/ch/${e.book.chapter}"><span class="tr-card__t">${tf("Chapter {n} — {title}", { n: e.book.chapter, title: $esc(e.book.chapter_title) })}</span><span class="tr-card__s">${tf("{n} pages", { n: secs.length })}${done ? tf(" · {d} learned", { d: done }) : ""}</span></a>`;
   }).join("");
-  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Code Lookup")}</h1><p class="sk-note">${t("NEC 2020 · Florida Building Code, 8th Edition — the Sharma Field Book, 689 pages")}</p></div></div>
+  page.html(`<div class="tr-wrap"><div class="sk-pagehead"><div><h1 class="sk-title">${t("Code Lookup")}</h1><p class="sk-note">${t("NEC 2020 · Florida Building Code, 8th Edition — the Sharma Field Book, 728 pages")}</p></div></div>
   ${askCard}
   <div class="tr-sec">${t("Field Book — chapter by chapter")}</div>${chCards}
   <div class="tr-sec">${t("Fast answers")}</div>
   <a class="tr-card" href="#/code/lookup"><span class="tr-card__t">${t("Look Up")}</span><span class="tr-card__s">${t("The most-used topics and questions, answered plain")}</span></a>
+  <a class="tr-card" href="#/code/2023"><span class="tr-card__t">${t("2023 changes")}</span><span class="tr-card__s">${t("Every Field Book page where the NEC 2023 rule differs from 2020")}</span></a>
   <a class="tr-card" href="#/code/rules"><span class="tr-card__t">${t("Sharma Rules")}</span><span class="tr-card__s">${t("Stricter than code — how we do it")}</span></a>
   <a class="tr-card" href="#/code/tools"><span class="tr-card__t">${t("Tools — calculators")}</span><span class="tr-card__s">${t("Box fill, conduit fill, voltage drop, ampacity, load calc")}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${t("Room and inspection checklists")}</span></a>
@@ -179,7 +180,7 @@ function chHtml(n) {
   ${qaCount ? `<a class="tr-card" href="#/code/chlookup/${n}"><span class="tr-card__t">${t("Chapter Q&A")}</span><span class="tr-card__s">${tf("{n} questions", { n: qaCount })}</span></a>` : ""}
   <a class="tr-card" href="#/quiz/ch${n}"><span class="tr-card__t">${tf("Chapter {n} quiz", { n })}</span><span class="tr-card__s">${tf("{n} questions", { n: e._quizCount || 0 })}</span></a>
   <a class="tr-card" href="#/code/checklists"><span class="tr-card__t">${t("Checklists")}</span><span class="tr-card__s">${tf("{n} checks", { n: e._ckCount || 0 })}</span></a>
-  <div class="tr-sec">${t("Field Book pages")}</div>`;
+  <div class="tr-sec">${t("Field Book pages")}</div><button class="tr-chip" id="c23btn" type="button">${t("2023 changes only")}</button>`;
   // Group the pages under their article, the way the book's own TOC does.
   const groups = []; const byKey = new Map();
   const artTitle = {};
@@ -195,8 +196,38 @@ function chHtml(n) {
     if (!byKey.has(key)) { const g = { label, rows: [] }; byKey.set(key, g); groups.push(g); }
     byKey.get(key).rows.push(s);
   }
-  const body = groups.map(g => `<div class="tr-sec">${$esc(g.label)}</div>` + g.rows.map(s => `<a class="tr-card" href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}${learned.has(s.id) ? " · " + t("Learned") : ""}</span></a>`).join("")).join("");
+  const body = groups.map(g => `<div class="tr-sec">${$esc(g.label)}</div>` + g.rows.map(s => `<a class="tr-card" data-pagecard="1"${s.c23 ? ' data-c23="1"' : ""} href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}${learned.has(s.id) ? " · " + t("Learned") : ""}</span></a>`).join("")).join("");
   return `<div class="tr-wrap"><h1 class="tr-h1">${tf("Chapter {n} — {title}", { n, title: $esc(e.book.chapter_title) })}</h1><p class="tr-note">${tf("{n} pages · {j}", { n: e.book.sections.length, j: $esc(e.book.jurisdiction || "") })}</p>${top}${body}</div>`;
+}
+function wireC23Toggle(page) {
+  const btn = page.el.querySelector("#c23btn");
+  if (!btn) return;
+  let on = false;
+  btn.onclick = () => {
+    on = !on;
+    btn.classList.toggle("on", on);
+    const cards = [...page.el.querySelectorAll("[data-pagecard]")];
+    cards.forEach(c => { c.style.display = on && !c.dataset.c23 ? "none" : ""; });
+    page.el.querySelectorAll(".tr-sec").forEach(h => {
+      let n = h.nextElementSibling, any = false, has = false;
+      while (n && !n.classList.contains("tr-sec")) {
+        if (n.dataset && n.dataset.pagecard) { has = true; if (n.style.display !== "none") any = true; }
+        n = n.nextElementSibling;
+      }
+      if (has) h.style.display = on && !any ? "none" : "";
+    });
+  };
+}
+async function changesFill(page) {
+  await ensureIndex();
+  let total = 0;
+  const body = (NEC.index || []).map(e => {
+    const rows = e.book.sections.filter(s => s.c23);
+    if (!rows.length) return "";
+    total += rows.length;
+    return `<div class="tr-sec">${tf("Chapter {n} — {title}", { n: e.book.chapter, title: $esc(e.book.chapter_title) })}</div>` + rows.map(s => `<a class="tr-card" href="#/code/page/${s.id}"><span class="tr-card__t">${$esc(s.title)}</span><span class="tr-card__s">NEC ${$esc(s.section || "")}</span></a>`).join("");
+  }).join("");
+  page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("2023 changes")}</h1><p class="tr-note">${tf("{n} Field Book pages where the NEC 2023 rule differs from the 2020 rule. FBC 9th Edition adopts NEC 2023 for permits applied for on or after Dec 31, 2026.", { n: total })}</p>${body}</div>`);
 }
 async function chapterLookupFill(page, n) {
   const e = await ensureChapter(n);
@@ -268,6 +299,7 @@ function pageQuizHtml(qs) {
   }).join("");
 }
 const listBox = (cls, title, items) => (Array.isArray(items) && items.length) ? `<div class="${cls}"><b>${title}</b><ul>${items.map(i => `<li>${$esc(i)}</li>`).join("")}</ul></div>` : "";
+const edChanged = s => !!(s.nec2023_change || /^(NEC 2023 CHANGE|CAMBIO NEC 2023)/.test(String(s.edition_note || "")));
 async function bookPageFill(page, id) {
   await ensureIndex();
   const hit = await bookSectionFull(id);
@@ -283,11 +315,11 @@ async function bookPageFill(page, id) {
   ${s.why_it_exists ? `<div class="tr-why"><b>${t("Why it exists")}</b>${paras(s.why_it_exists)}</div>` : ""}
   ${(Array.isArray(s.tables) ? s.tables : []).map(richTableHtml).join("")}
   ${figs.slice(1).map(figHtml).join("")}
+  ${s.edition_note ? (edChanged(s) ? `<div class="tr-ed23"><b>${t("NEC 2023 — what changed")}</b>${paras(s.edition_note)}</div>` : `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>`) : ""}
   ${s.on_the_job ? `<div class="tr-job"><b>${t("On the job")}</b>${paras(s.on_the_job)}</div>` : ""}
   ${listBox("tr-never", t("Inspection fails"), s.inspection_fails)}
   ${s.exam_trap ? `<div class="tr-trap"><b>${t("Exam trap")}</b>${paras(s.exam_trap)}</div>` : ""}
   ${Array.isArray(s.page_quiz) && s.page_quiz.length ? `<div class="tr-sec">${t("Quick quiz")}</div>${pageQuizHtml(s.page_quiz)}` : ""}
-  ${s.edition_note ? `<div class="tr-ed"><b>${t("2020 vs 2023")}</b>${paras(s.edition_note)}</div>` : ""}
   ${s.sharma_note ? `<div class="tr-notebox"><b>${t("Sharma note")}</b>${paras(s.sharma_note)}</div>` : ""}
   ${s.florida_note ? `<div class="tr-fla"><b>${t("Florida")}</b>${paras(s.florida_note)}</div>` : ""}
   ${Array.isArray(s.code_refs) && s.code_refs.length ? `<p class="tr-cite tr-refs">${t("Code references")}: NEC ${s.code_refs.map($esc).join(" · ")}</p>` : ""}
@@ -447,6 +479,7 @@ async function toolsFill(page) {
     <div class="tr-field"><label>${t("Heat or heat-pump compressor (VA)")}</label><input id="lc-heat" type="number" value="10000"></div>
     <div class="tr-field"><label>${t("Supplemental strips (VA) — used only for heat pump plus strips")}</label><input id="lc-strips" type="number" value="0"></div>
     <div class="tr-field"><label>${t("Air conditioning / cooling nameplate (VA), counted at 100%")}</label><input id="lc-ac" type="number" value="7200"></div>
+    <div class="tr-field"><label>${t("Service conductor material")}</label><select id="lc-mat">${matOpts}</select></div>
     <button class="tr-btn" id="lc-go">${t("Calculate service load")}</button><div id="lc-out"></div></div></div>`);
   q("#bf-go").onclick = () => { const per = T.boxFillVolumePerConductor[sel("#bf-awg")];
     const egcN = num("#bf-egc"); const egcF = egcN === 0 ? 0 : egcN <= 4 ? 1 : 1 + 0.25 * (egcN - 4);
@@ -466,10 +499,6 @@ async function toolsFill(page) {
     const note = (fits && used > allow + 1e-6) ? `<br>${t("Chapter 9 Note 7 permits this count: the remainder is 0.8 or more, so the next whole number is allowed.")}` : "";
     q("#cf-out").innerHTML = `<div class="tr-result">${tf("Conductors take {used} sq in. Allowed at {pct}% (Chapter 9, Table 1): {allow} sq in", { used: "<b>" + used.toFixed(3) + "</b>", pct, allow: "<b>" + allow.toFixed(3) + "</b>" })} → ${fits ? `<b class="ok-t">${t("FITS")}</b>` : `<b class="no-t">${t("OVERFILLED")}</b>${t(" — upsize the conduit")}`}${note}<br>${tf("Note 7 maximum of this size at {pct}%: {max}. At 40% (three or more conductors): {max40}.", { pct, max: "<b>" + here.maxN + "</b>", max40: "<b>" + at40.maxN + "</b>" })}<br><span class="tr-flag">${t("Same area for copper, aluminum, or CCA. Nipples 24 in or shorter may use 60% fill (Table 1, Note 4), and that note also skips the 310.15(C)(1) adjustment — this tool does not apply the 60% figure. EMT 1/2 in through 2 in, THHN through 2 AWG only.")}</span></div>`; };
   q("#vd-go").onclick = () => { const mat = sel("#vd-mat"), start = sel("#vd-awg"), I = num("#vd-i"), L = num("#vd-l"), V = num("#vd-v");
-    if (mat === "cca") {
-      q("#vd-out").innerHTML = `<div class="tr-result"><b>${t("No voltage drop is computed for copper-clad aluminum.")}</b><br>${t("Chapter 9, Table 8 lists DC resistance for copper and for aluminum. It has no copper-clad aluminum value, and this app has no cited 75°C CCA resistance from a manufacturer or a standard. A number is not invented here. Do not use the copper column for a CCA run.")}</div>`;
-      return;
-    }
     const f = sel("#vd-ph") === "3" ? 1.732 : 2;
     const R8 = (T.table8Resistance || {})[mat] || {};
     const dropFor = a => { const R = R8[a]; if (R) return f * L * I * R / 1000; const K = mat === "copper" ? 12.9 : 21.2; return f * K * I * L / T.circularMils[a]; };
@@ -477,7 +506,7 @@ async function toolsFill(page) {
     let size = start;
     const bySize = [...awgs].sort((x, y) => T.circularMils[x] - T.circularMils[y]);
     for (const a of bySize) { if (R8[a] && 100 * dropFor(a) / V <= 3) { size = a; break; } }
-    const basis = R8[start] ? tf("Chapter 9, Table 8, stranded uncoated, 75°C ({r} Ω per 1,000 ft)", { r: R8[start] }) : t("approximate K (12.9 copper, 21.2 aluminum) because no Table 8 value is loaded for this size");
+    const basis = mat === "cca" ? t("CCA resistance is calculated, not tabulated: Chapter 9, Table 8 copper values scaled by the ASTM B566 Class 10 conductivity floor (62.9% IACS minimum). Source: Copperweld, Copper-Clad Aluminum (CCA) 10% Reference Guide REFR-CW-0004-002-US-12.2023 (conductor per ASTM B566). Treat the result as a maximum-resistance estimate.") : R8[start] ? tf("Chapter 9, Table 8, stranded uncoated, 75°C ({r} Ω per 1,000 ft)", { r: R8[start] }) : t("approximate K (12.9 copper, 21.2 aluminum) because no Table 8 value is loaded for this size");
     const rec = pct <= 3 ? t("Within the 3% recommendation in the informational notes to 210.19 and 215.2. That note is not an NEC maximum.") : tf("Above the 3% recommendation in the informational notes to 210.19 and 215.2 (not an NEC maximum). Smallest loaded size at or under 3% on this run: {size} AWG.", { size });
     q("#vd-out").innerHTML = `<div class="tr-result">${tf("Voltage drop: {vd} V ({pct}%)", { vd: "<b>" + vd.toFixed(2) + "</b>", pct: pct.toFixed(1) })} — ${basis}<br>${rec}<br><span class="tr-flag">${t("Table 8 here is DC resistance, not the Table 9 impedance used for a long large feeder. Florida commercial work: FBC Energy Conservation C405.5.3 sizes feeders and branch circuits together for 5% total drop. Solid wire is slightly lower resistance than this stranded value.")}</span></div>`; };
   q("#am-go").onclick = () => { const mat = sel("#am-mat"), a = sel("#am-awg");
@@ -507,14 +536,19 @@ async function toolsFill(page) {
     const hvacWhy = heatVA >= ac ? heatWhy : t("Air conditioning at 100%");
     const total = demand + hvac, amps = total / 240;
     const svc = [100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400].find(s => s >= amps) || ">400";
+    const lcMat = sel("#lc-mat");
+    const row12 = (T.table310_12 || {})[String(svc)];
+    const matLabel = lcMat === "copper" ? t("Copper") : lcMat === "aluminum" ? t("Aluminum") : t("Copper-clad aluminum (CCA)");
+    const conductorLine = row12 ? tf("Service conductor for a {svc} A service in {mat}: {size} (Table 310.12 — CCA reads the aluminum column)", { svc, mat: matLabel, size: lcMat === "copper" ? row12.copper : row12.aluminum }) : t("Over 400 A — size the service conductors from Table 310.16 instead.");
+    const cca14 = lcMat === "cca" ? `<br>${t("NEC 2023 adds 240.4(D)(3): 14 AWG copper-clad aluminum is capped at a 10 A breaker.")}` : "";
     const fmt = n => Math.round(n).toLocaleString();
-    q("#lc-out").innerHTML = `<div class="tr-result">${tf("Lighting, 3 VA/sq ft: {v} VA", { v: "<b>" + fmt(light) + "</b>" })}<br>${tf("Small-appliance + laundry: {v} VA", { v: "<b>" + fmt(sa + ld) + "</b>" })}<br>${tf("Fastened appliances: {v} VA", { v: "<b>" + fmt(appVA) + "</b>" })}<br>${tf("General load before demand: {v} VA", { v: "<b>" + fmt(general) + "</b>" })}<br>${tf("220.82(B): first 10 kVA at 100% and the remainder at 40%: {v} VA", { v: "<b>" + fmt(demand) + "</b>" })}<br>${tf("220.82(C), larger of heat and cooling — {why}: {v} VA (heat side {heat} VA, cooling {ac} VA; they are not added)", { why: hvacWhy, v: "<b>" + fmt(hvac) + "</b>", heat: fmt(heatVA), ac: fmt(ac) })}<br>${tf("Total: {total} VA = {amps} A at 240 V", { total: "<b>" + fmt(total) + "</b>", amps: amps.toFixed(1) })}<br>${tf("Next standard size in this list: {svc} A", { svc: "<b>" + svc + "</b>" })}<br><span class="tr-flag">${t("Optional method only, for a dwelling on one 120/240 V or 120/208 V set of conductors rated 100 A or more. The other 220.82(C) choices (thermal storage, and a controller that keeps the compressor and the strips from running together) are not separate buttons — pick the matching type above. Confirm against the printed section before the service is ordered.")}</span></div>`; };
+    q("#lc-out").innerHTML = `<div class="tr-result">${tf("Lighting, 3 VA/sq ft: {v} VA", { v: "<b>" + fmt(light) + "</b>" })}<br>${tf("Small-appliance + laundry: {v} VA", { v: "<b>" + fmt(sa + ld) + "</b>" })}<br>${tf("Fastened appliances: {v} VA", { v: "<b>" + fmt(appVA) + "</b>" })}<br>${tf("General load before demand: {v} VA", { v: "<b>" + fmt(general) + "</b>" })}<br>${tf("220.82(B): first 10 kVA at 100% and the remainder at 40%: {v} VA", { v: "<b>" + fmt(demand) + "</b>" })}<br>${tf("220.82(C), larger of heat and cooling — {why}: {v} VA (heat side {heat} VA, cooling {ac} VA; they are not added)", { why: hvacWhy, v: "<b>" + fmt(hvac) + "</b>", heat: fmt(heatVA), ac: fmt(ac) })}<br>${tf("Total: {total} VA = {amps} A at 240 V", { total: "<b>" + fmt(total) + "</b>", amps: amps.toFixed(1) })}<br>${tf("Next standard size in this list: {svc} A", { svc: "<b>" + svc + "</b>" })}<br>${conductorLine}${cca14}<br><span class="tr-flag">${t("Optional method only, for a dwelling on one 120/240 V or 120/208 V set of conductors rated 100 A or more. The other 220.82(C) choices (thermal storage, and a controller that keeps the compressor and the strips from running together) are not separate buttons — pick the matching type above. Confirm against the printed section before the service is ordered.")}</span></div>`; };
 }
 
 /* ---------------- Ask the NEC — on-device search over the book's own data ----------------
    The old feature POSTed to /api/ask on a worker that no longer exists, so on
    the GitHub edition the route was stubbed off / dead. This version needs no
-   server: it searches the Field Book's 689 pages plus the look-up topics,
+   server: it searches the Field Book's 728 pages plus the look-up topics,
    quick answers and guides (data/ask-index.json + the guide modules).
    v2 (2026-11-26, Sanjay): plain-English questions — stopwords dropped, trade
    synonyms and amp values expanded, the best match presented as an answer
@@ -648,10 +682,11 @@ function askSnippet(e, raw) {
 const KIND_LABEL = { book: "Field Book", lookup: "Look Up", topic: "Look Up", rule: "Sharma Rule", guide: "Guide", answer: "Quick answer" };
 async function buildAsk(page) {
   page.html(`<div class="tr-wrap"><h1 class="tr-h1">${t("Ask the NEC")}</h1>
-  <p class="tr-note">${t("Answers come from Sharma's own Field Book — all 689 pages — plus the look-ups, quick answers and guides. It runs on this device; nothing is sent anywhere. Always confirm against the official NEC, the plans and your foreman.")}</p>
+  <p class="tr-note">${t("Answers come from Sharma's own Field Book — all 728 pages — plus the look-ups, quick answers and guides. It runs on this device; nothing is sent anywhere. Always confirm against the official NEC, the plans and your foreman.")}</p>
   <input class="tr-search" id="ask-q" type="search" placeholder="${t("Try: GFCI bathroom, box fill, 210.52, smoke alarms…")}" autocomplete="off">
   <button class="tr-btn" id="ask-go">${t("Search the book")}</button>
   <div class="tr-chiprow">${(LANG === "es" ? ["GFCI baño", "llenado de caja", "310.16 ampacidad", "ubicación de detectores de humo", "desconectador del servicio", "unión equipotencial de piscina"] : ["GFCI bathroom", "box fill", "310.16 ampacity", "smoke alarm placement", "service disconnect", "pool bonding"]).map(x => `<button class="tr-chip" data-chip="${x}">${x}</button>`).join("")}</div>
+  <p class="tr-note"><a href="#/code/2023">${t("See every 2023 change")}</a></p>
   <div id="ask-out"><p class="tr-note">${t("Loading the book index…")}</p></div></div>`);
   const idx = await ensureAskIdx();
   const out = page.el.querySelector("#ask-out");
@@ -992,7 +1027,8 @@ function buildScreen(page, parts) {
   const [a, b, c] = parts;
   if (a === "course" && b === "page") page.html(coursePageHtml(c));
   else if (a === "course" && b === "module") page.html(courseModuleHtml(c));
-  else if (a === "code" && b === "ch") { Promise.all([ensureIndex(), ensureChapter(+c)]).then(() => page.html(chHtml(+c))); page.html(skel); }
+  else if (a === "code" && b === "ch") { Promise.all([ensureIndex(), ensureChapter(+c)]).then(() => { page.html(chHtml(+c)); wireC23Toggle(page); }); page.html(skel); }
+  else if (a === "code" && b === "2023") { page.html(skel); changesFill(page); }
   else if (a === "code" && b === "chlookup") { page.html(skel); chapterLookupFill(page, +c); }
   else if (a === "code" && b === "page") { page.html(skel); bookPageFill(page, c); }
   else if (a === "code" && b === "lookup" && !c) { page.html(skel); lookupListFill(page); }
