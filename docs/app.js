@@ -299,7 +299,7 @@ function pageQuizHtml(qs) {
   }).join("");
 }
 const listBox = (cls, title, items) => (Array.isArray(items) && items.length) ? `<div class="${cls}"><b>${title}</b><ul>${items.map(i => `<li>${$esc(i)}</li>`).join("")}</ul></div>` : "";
-const edChanged = s => !!(s.nec2023_change || /^(NEC 2023 CHANGE|CAMBIO NEC 2023)/.test(String(s.edition_note || "")));
+const edChanged = s => { const n = String(s.edition_note || ""); return !/No NEC 2023 change found|No se encontró ningún cambio/.test(n) && !!(s.nec2023_change || /^(NEC 2023 CHANGE|CAMBIO NEC 2023)/.test(n)); };
 async function bookPageFill(page, id) {
   await ensureIndex();
   const hit = await bookSectionFull(id);
