@@ -6,7 +6,7 @@
    - Never touches: /login, /logout (it wipes saved data first), /api/* (the app's SK.data handles
      last-data-first in the page), POSTs, or anything else.
    Holds no data, passcodes or keys. */
-var VERSION = "sk-shell-v1.5";
+var VERSION = "sk-shell-v1.6";
 var DATA = "sk-data-v1";
 /* App shell under this SW's scope (Mike Holt round-2 fix A2, 2026-12-06):
    the kit shell logic keyed on the domain root "/", but this app lives at
