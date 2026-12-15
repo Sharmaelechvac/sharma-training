@@ -302,7 +302,7 @@
       "CCA 25 amp"
     ],
     "answer_plain": "La regla de conductores pequeños limita el aluminio y el CCA a 25 amps para 10 AWG, aunque el valor de tabla a 75 grados es 30 amps. Así que una corrida CCA 10 AWG puede alimentar un circuito de 20 amp con margen, pero no puede ponerse en un breaker de 30 amp.",
-    "nec_ref": "310.16",
+    "nec_ref": "240.4(D); Table 310.16",
     "nec_edition": "2020",
     "tags": [
       "CCA",
@@ -1517,26 +1517,26 @@
   },
   {
     "id": "C3-L-057",
-    "question": "¿Cuál es el conductor de circuito más pequeño permitido en el cableado de un local?",
+    "question": "¿Todos los conductores de un circuito tienen que ir en el mismo conduit o cable?",
     "aliases": [
-      "tamaño mínimo del conductor",
-      "14 AWG piso",
-      "conductor más pequeño 300.3"
+      "conductores del circuito en la misma canalización",
+      "agrupación 300.3(B)",
+      "tierra prestada de otro conduit"
     ],
-    "answer_plain": "14 AWG de cobre o 12 AWG de aluminio. Un conductor menor que eso no puede ser parte del cableado permanente de un edificio — el cable flexible y el cable para artefactos siguen sus propias reglas y nunca sustituyen a los conductores de circuitos derivados.",
-    "nec_ref": "300.3",
+    "answer_plain": "Sí. Los conductores vivos (hots), el neutro y el conductor de puesta a tierra del equipo de un circuito se instalan juntos en la misma canalización, cable o zanja. Las excepciones (conjuntos en paralelo y algunos casos subterráneos o existentes nombrados) aun así requieren grupos completos y balanceados — nunca un conductor solitario tomado de otra corrida.",
+    "nec_ref": "300.3(B)",
     "nec_edition": "2020",
     "tags": [
-      "conductors",
-      "sizing"
+      "raceways",
+      "grounding"
     ],
     "verified_by": "Jarvis",
     "verified_date": "2026-11-25",
     "figures": [
       {
         "src": "fig/c3/C3-L-057.svg",
-        "alt": "¿Cuál es el conductor de circuito más pequeño permitido en el cableado de un local? — 14 AWG de cobre o 12 AWG de aluminio.",
-        "caption": "14 AWG de cobre o 12 AWG de aluminio.",
+        "alt": "¿Todos los conductores de un circuito tienen que ir en el mismo conduit o cable? — Sí.",
+        "caption": "Sí.",
         "w": 900,
         "h": 752
       }
@@ -1544,26 +1544,26 @@
   },
   {
     "id": "C3-L-058",
-    "question": "¿Cuántos cables NM pueden entrar por la parte superior de un tablero a través de una canaleta corta?",
+    "question": "¿Qué protege un cable que pasa a través de un montante (stud) de acero?",
     "aliases": [
-      "cables por la parte superior del gabinete",
-      "canaleta del tablero de garaje",
-      "excepción 312.5(C)"
+      "pasacables para montante metálico",
+      "NM a través de estructura de acero",
+      "buje 300.4(B)"
     ],
-    "answer_plain": "Varios cables pueden compartir una canalización corta (de no más de 10 pies) que entra por la parte superior de un gabinete montado en superficie, si: cada cable se fija a menos de 12 in de la parte exterior del gabinete, la canalización está sellada contra la humedad en el extremo superior, los accesorios permanecen accesibles, la canalización no sube por encima del cielo estructural, y el llenado más el ajuste de ampacidad se mantienen dentro de los límites del Capítulo 9.",
-    "nec_ref": "312.5(C)",
+    "answer_plain": "Un buje (bushing) o pasacables (grommet) listado que cubre el borde afilado del agujero troquelado y se mantiene en su lugar. Donde el cable corre en una ranura o muesca en la estructura metálica, lleva una placa de acero de al menos 1/16 in de grosor (o un buje/pasacables listado) para protección contra clavos y tornillos. El acero troquelado desnudo contra la chaqueta de un cable es una violación.",
+    "nec_ref": "300.4(B)",
     "nec_edition": "2020",
     "tags": [
-      "panels",
-      "cabinets"
+      "protection",
+      "framing"
     ],
     "verified_by": "Jarvis",
     "verified_date": "2026-11-25",
     "figures": [
       {
         "src": "fig/c3/C3-L-058.svg",
-        "alt": "¿Cuántos cables NM pueden entrar por la parte superior de un tablero a través de una canaleta corta? — Varios cables pueden compartir una canalización corta (de no más de 10 pies) que entra por la parte superior de un gabinete montado en s…",
-        "caption": "Varios cables pueden compartir una canalización corta (de no más de 10 pies) que entra por la parte superior de un gabinete monta…",
+        "alt": "¿Qué protege un cable que pasa a través de un montante (stud) de acero? — Un buje (bushing) o pasacables (grommet) listado que cubre el borde afilado del agujero troquelado y se mantiene en su lugar.",
+        "caption": "Un buje (bushing) o pasacables (grommet) listado que cubre el borde afilado del agujero troquelado y se mantiene en su lugar.",
         "w": 900,
         "h": 880
       }
@@ -1571,13 +1571,67 @@
   },
   {
     "id": "C3-L-059",
-    "question": "¿Puede una caja para canalización (conduit body) sin capacidad cúbica marcada contener un empalme?",
+    "question": "¿Cuál es el tamaño de conductor de circuito derivado más pequeño, por material?",
+    "aliases": [
+      "tamaño mínimo de cable",
+      "14 AWG cobre 12 aluminio",
+      "mínimo 310.3"
+    ],
+    "answer_plain": "14 AWG de cobre, o 12 AWG de aluminio o de aluminio revestido de cobre (CCA). Ese mínimo es la razón de que no haya cableado de circuitos derivados CCA de 14 AWG en el trabajo de 2020. Los circuitos especiales (cables de luminarias, circuitos de control) siguen sus propios artículos.",
+    "nec_ref": "310.3",
+    "nec_edition": "2020",
+    "tags": [
+      "conductors",
+      "CCA"
+    ],
+    "verified_by": "Jarvis",
+    "verified_date": "2026-11-25",
+    "figures": [
+      {
+        "src": "fig/c3/C3-L-059.svg",
+        "alt": "¿Cuál es el tamaño de conductor de circuito derivado más pequeño, por material? — 14 AWG de cobre, o 12 AWG de aluminio o de aluminio revestido de cobre (CCA).",
+        "caption": "14 AWG de cobre, o 12 AWG de aluminio o de aluminio revestido de cobre (CCA).",
+        "w": 900,
+        "h": 819
+      }
+    ]
+  },
+  {
+    "id": "C3-L-060",
+    "question": "¿Cuándo pueden entrar los cables NM a un tablero por un tramo corto de conduit sin abrazaderas individuales en el gabinete?",
+    "aliases": [
+      "excepción del tramo de conduit al tablero",
+      "excepción 312.5(C)",
+      "NM por la parte superior del tablero en canalización"
+    ],
+    "answer_plain": "Solo bajo la excepción de 312.5(C): los cables entran por la parte superior de un gabinete de montaje superficial a través de una canalización de no más de 10 ft de largo, la canalización no penetra un techo estructural, cada cable está fijado dentro de 12 in (medidos a lo largo de la chaqueta) del extremo exterior de la canalización, y la entrada protege los cables contra la abrasión. De lo contrario, cada cable se fija al gabinete.",
+    "nec_ref": "312.5(C)",
+    "nec_edition": "2020",
+    "tags": [
+      "panels",
+      "NM cable"
+    ],
+    "verified_by": "Jarvis",
+    "verified_date": "2026-11-25",
+    "figures": [
+      {
+        "src": "fig/c3/C3-L-060.svg",
+        "alt": "¿Cuándo pueden entrar los cables NM a un tablero por un tramo corto de conduit sin abrazaderas individuales en el gabinete? — Solo bajo la excepción de 312.5(C): los cables entran por la parte superior de un gabinete de montaje superficial a través de una canalización de no más de 10 ft de largo, la canalización no penetra un techo estructural, cada cable está fijado dentro de 12 in (medidos a lo largo de la chaqueta) del extremo exterior de la canalización, y la entrada protege los cables contra la abrasión.",
+        "caption": "Solo bajo la excepción de 312.5(C): los cables entran por la parte superior de un gabinete de montaje superficial a través de una canalización de no más de 10 ft de largo, la canalización no penetra un techo estructural, cada cable está fijado dentro de 12 in (medidos a lo largo de la chaqueta) del extremo exterior de la canalización, y la entrada protege los cables contra la abrasión.",
+        "w": 900,
+        "h": 735
+      }
+    ]
+  },
+  {
+    "id": "C3-L-061",
+    "question": "¿Puedo hacer un empalme dentro de un cuerpo de canalización (conduit body) tipo LB?",
     "aliases": [
       "empalme en conduit body",
-      "llenado del LB",
-      "capacidad del conduit body 314.16(C)"
+      "regla de empalme en LB",
+      "capacidad marcada 314.16(C)"
     ],
-    "answer_plain": "En la práctica, no. Un conduit body que contiene empalmes, derivaciones o dispositivos está limitado por su capacidad cúbica marcada según las Tablas 314.16(A) y (B). Sin capacidad marcada, el conduit body solo puede llevar conductores según las reglas de llenado de canalizaciones — traslade el empalme a una caja.",
+    "answer_plain": "Solo si el cuerpo de canalización está marcado de forma durable y legible con su capacidad en pulgadas cúbicas por el fabricante — entonces se permiten empalmes, derivaciones y dispositivos, y el llenado se cuenta como el llenado de una caja contra ese volumen. Un cuerpo de canalización sin marcar es solo un accesorio de jalado: sin empalmes.",
     "nec_ref": "314.16(C)",
     "nec_edition": "2020",
     "tags": [
@@ -1588,50 +1642,23 @@
     "verified_date": "2026-11-25",
     "figures": [
       {
-        "src": "fig/c3/C3-L-059.svg",
-        "alt": "¿Puede una caja para canalización (conduit body) sin capacidad cúbica marcada contener un empalme? — En la práctica, no.",
-        "caption": "En la práctica, no.",
+        "src": "fig/c3/C3-L-061.svg",
+        "alt": "¿Puedo hacer un empalme dentro de un cuerpo de canalización (conduit body) tipo LB? — Solo si el cuerpo de canalización está marcado de forma durable y legible con su capacidad en pulgadas cúbicas por el fabricante — entonces se permiten empalmes, derivaciones y dispositivos, y el llenado se cuenta como el llenado de una caja contra ese volumen.",
+        "caption": "Solo si el cuerpo de canalización está marcado de forma durable y legible con su capacidad en pulgadas cúbicas por el fabricante — entonces se permiten empalmes, derivaciones y dispositivos, y el llenado se cuenta como el llenado de una caja contra ese volumen.",
         "w": 900,
-        "h": 819
+        "h": 467
       }
     ]
   },
   {
-    "id": "C3-L-060",
-    "question": "¿Qué caja puede sostener un ventilador de techo?",
+    "id": "C3-L-062",
+    "question": "¿Cada cuánto se sostiene el cable MC, y qué tan largo puede ser un látigo (whip) de techo?",
     "aliases": [
-      "caja para ventilador de techo",
-      "caja listada para soporte de ventilador",
-      "límite de peso 314.27"
+      "intervalos de soporte del MC",
+      "largo del látigo MC",
+      "fijación 330.30"
     ],
-    "answer_plain": "Solo una caja listada para soporte de ventilador de techo y marcada como tal, con capacidad de hasta 70 lb para el ventilador. Una caja ordinaria puede sostener un equipo de alumbrado de hasta 50 lb; un equipo más pesado necesita una caja marcada para el peso real o soporte independiente. La carga del ventilador es dinámica, así que una caja no listada nunca es aceptable para un ventilador.",
-    "nec_ref": "314.27(A)",
-    "nec_edition": "2020",
-    "tags": [
-      "boxes",
-      "ceiling fans"
-    ],
-    "verified_by": "Jarvis",
-    "verified_date": "2026-11-25",
-    "figures": [
-      {
-        "src": "fig/c3/C3-L-060.svg",
-        "alt": "¿Qué caja puede sostener un ventilador de techo? — Solo una caja listada para soporte de ventilador de techo y marcada como tal, con capacidad de hasta 70 lb para el ventilador.",
-        "caption": "Solo una caja listada para soporte de ventilador de techo y marcada como tal, con capacidad de hasta 70 lb para el ventilador.",
-        "w": 900,
-        "h": 735
-      }
-    ]
-  },
-  {
-    "id": "C3-L-061",
-    "question": "¿A qué distancia se sostiene y se fija el cable MC?",
-    "aliases": [
-      "espaciamiento de soporte MC",
-      "fijación del MC a la caja",
-      "soporte 330.30"
-    ],
-    "answer_plain": "Soporte a no más de 6 pies entre soportes, y fijación a menos de 12 in de cada caja, gabinete o accesorio — salvo las excepciones listadas para tramos pescados y tramos cortos de flexión (whips) hasta equipos de alumbrado.",
+    "answer_plain": "Fijado dentro de 12 in de cada caja, gabinete o accesorio, y soportado a intervalos de no más de 6 ft. Desde el último punto de soporte, un tramo de hasta 6 ft puede correr sin soporte hasta una luminaria u otro equipo dentro de un techo accesible — el látigo de techo estándar.",
     "nec_ref": "330.30",
     "nec_edition": "2020",
     "tags": [
@@ -1642,36 +1669,9 @@
     "verified_date": "2026-11-25",
     "figures": [
       {
-        "src": "fig/c3/C3-L-061.svg",
-        "alt": "¿A qué distancia se sostiene y se fija el cable MC? — Soporte a no más de 6 pies entre soportes, y fijación a menos de 12 in de cada caja, gabinete o accesorio — salvo las excepciones listadas para tramos pescados y tramos cortos de flexió…",
-        "caption": "Soporte a no más de 6 pies entre soportes, y fijación a menos de 12 in de cada caja, gabinete o accesorio — salvo las excepciones…",
-        "w": 900,
-        "h": 467
-      }
-    ]
-  },
-  {
-    "id": "C3-L-062",
-    "question": "¿Puede enterrarse el cable Tipo SE?",
-    "aliases": [
-      "SE bajo tierra",
-      "SE frente a USE",
-      "cable de acometida subterráneo"
-    ],
-    "answer_plain": "No. El Tipo SE está prohibido bajo tierra, incluso dentro de una canalización. El cable de acometida con clasificación subterránea es el Tipo USE. SE y USE se parecen en el carrete — lea la letra impresa en la chaqueta.",
-    "nec_ref": "338.12",
-    "nec_edition": "2020",
-    "tags": [
-      "service cable",
-      "underground"
-    ],
-    "verified_by": "Jarvis",
-    "verified_date": "2026-11-25",
-    "figures": [
-      {
         "src": "fig/c3/C3-L-062.svg",
-        "alt": "¿Puede enterrarse el cable Tipo SE? — No.",
-        "caption": "No.",
+        "alt": "¿Cada cuánto se sostiene el cable MC, y qué tan largo puede ser un látigo (whip) de techo? — Fijado dentro de 12 in de cada caja, gabinete o accesorio, y soportado a intervalos de no más de 6 ft.",
+        "caption": "Fijado dentro de 12 in de cada caja, gabinete o accesorio, y soportado a intervalos de no más de 6 ft.",
         "w": 900,
         "h": 705
       }
@@ -1733,13 +1733,40 @@
   },
   {
     "id": "C3-L-065",
-    "question": "¿Cuál es el límite de llenado de una canaleta metálica (wireway)?",
+    "question": "¿Puede usarse EMT en un lugar mojado — y cuenta como el camino de tierra?",
     "aliases": [
-      "llenado del wireway 20 por ciento",
-      "30 conductores wireway",
-      "llenado 376.22"
+      "accesorios EMT para lugar mojado",
+      "EMT como tierra del equipo",
+      "usos 358.10"
     ],
-    "answer_plain": "Los conductores no pueden llenar más del 20 por ciento del área de sección transversal interior de la canaleta, y no puede haber más de 30 conductores portadores de corriente en ningún punto de la sección transversal salvo que la canaleta y los conductores estén marcados para más. Los empalmes están permitidos dentro si permanecen accesibles.",
+    "answer_plain": "Sí a ambas, con condiciones. El EMT está permitido en lugares mojados donde los accesorios están listados para uso en mojado (raintight), y el EMT es un conductor de puesta a tierra de equipo permitido (250.118(4)) — por eso sus coples y conectores deben apretarse bien. Un tornillo de fijación flojo es una tierra floja.",
+    "nec_ref": "358.10",
+    "nec_edition": "2020",
+    "tags": [
+      "EMT",
+      "grounding"
+    ],
+    "verified_by": "Jarvis",
+    "verified_date": "2026-11-25",
+    "figures": [
+      {
+        "src": "fig/c3/C3-L-065.svg",
+        "alt": "¿Puede usarse EMT en un lugar mojado — y cuenta como el camino de tierra? — Sí a ambas, con condiciones.",
+        "caption": "Sí a ambas, con condiciones.",
+        "w": 900,
+        "h": 888
+      }
+    ]
+  },
+  {
+    "id": "C3-L-066",
+    "question": "¿Qué tan llena puede estar una canaleta metálica (wireway)?",
+    "aliases": [
+      "porcentaje de llenado del wireway",
+      "llenado 376.22",
+      "derating del wireway con 30 conductores"
+    ],
+    "answer_plain": "Los conductores en cualquier sección transversal no pueden exceder el 20 por ciento del área de sección transversal interior de la canaleta. La reducción por agrupamiento (derating) no aplica mientras haya 30 o menos conductores portadores de corriente, y los empalmes y derivaciones están permitidos dentro de una canaleta accesible siempre que no llenen más del 75 por ciento del espacio en esa sección transversal.",
     "nec_ref": "376.22",
     "nec_edition": "2020",
     "tags": [
@@ -1750,36 +1777,9 @@
     "verified_date": "2026-11-25",
     "figures": [
       {
-        "src": "fig/c3/C3-L-065.svg",
-        "alt": "¿Cuál es el límite de llenado de una canaleta metálica (wireway)? — Los conductores no pueden llenar más del 20 por ciento del área de sección transversal interior de la canaleta, y no puede haber más de 30 conductores portadores de corrie…",
-        "caption": "Los conductores no pueden llenar más del 20 por ciento del área de sección transversal interior de la canaleta, y no puede haber…",
-        "w": 900,
-        "h": 888
-      }
-    ]
-  },
-  {
-    "id": "C3-L-066",
-    "question": "¿A qué distancia se sostiene el LFNC (tubo liquidtight no metálico)?",
-    "aliases": [
-      "soporte del LFNC 3 pies",
-      "fijación del liquidtight no metálico",
-      "soporte 356.30"
-    ],
-    "answer_plain": "Fijación a menos de 12 in de cada terminación y soporte a intervalos de no más de 3 pies en tramos horizontales — más cercanos que el flex metálico porque el plástico se hunde. El LFNC nunca es un conductor de puesta a tierra de equipo; cada tramo lleva su propio EGC.",
-    "nec_ref": "356.30",
-    "nec_edition": "2020",
-    "tags": [
-      "LFNC",
-      "support"
-    ],
-    "verified_by": "Jarvis",
-    "verified_date": "2026-11-25",
-    "figures": [
-      {
         "src": "fig/c3/C3-L-066.svg",
-        "alt": "¿A qué distancia se sostiene el LFNC (tubo liquidtight no metálico)? — Fijación a menos de 12 in de cada terminación y soporte a intervalos de no más de 3 pies en tramos horizontales — más cercanos que el flex metálico porque el plástico s…",
-        "caption": "Fijación a menos de 12 in de cada terminación y soporte a intervalos de no más de 3 pies en tramos horizontales — más cercanos qu…",
+        "alt": "¿Qué tan llena puede estar una canaleta metálica (wireway)? — Los conductores en cualquier sección transversal no pueden exceder el 20 por ciento del área de sección transversal interior de la canaleta.",
+        "caption": "Los conductores en cualquier sección transversal no pueden exceder el 20 por ciento del área de sección transversal interior de la canaleta.",
         "w": 900,
         "h": 726
       }
