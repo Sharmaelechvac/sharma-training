@@ -1011,7 +1011,7 @@
       "sharma_rule_ids": [],
       "rich": 1,
       "why_it_exists": "Loads only grow — the EV charger, the pool, the addition, the workshop. A panel stuffed full on day one turns every later job into a change-out, and an enclosure filled past its listed circuit count is a listing violation waiting for an inspector or a failure. Planning room at rough-in costs almost nothing; creating it later costs a service call, a permit, and a day.",
-      "exam_trap": "The trap answer turns 90.8(A) into a mandate: \"The Code requires 25 percent spare panel capacity.\" It does not. Section 90.8(A) encourages planning for expansion; it sets no percentage and sizes nothing. The enforceable half of the section is (B): fill an enclosure beyond the number of circuits it was designed and listed to hold, and you have a violation — however neat the tandem breakers look.",
+      "exam_trap": "The trap answer turns 90.8(A) into a mandate: \"The Code requires 25 percent spare panel capacity.\" It does not. Section 90.8(A) encourages planning for expansion; it sets no percentage and sizes nothing. The second trap answer calls (B) itself the enforceable half. It is not: (B) explains why the Code limits circuit counts in enclosures; the enforceable limits are the panelboard rule at 408.54 and the panel’s own listing under 110.3(B). Fill an enclosure past the count it was designed and listed for, and the violation lives there — however neat the tandem breakers look.",
       "tables": [
         {
           "caption": "Cheap at rough-in, expensive later",
@@ -1082,15 +1082,15 @@
       ],
       "page_quiz": [
         {
-          "question": "What does 90.8(B) prohibit?",
+          "question": "What does 90.8(B) itself do?",
           "choices": [
-            "Installing a panel with spare spaces",
-            "Filling an enclosure beyond the number of circuits it was designed and listed to hold",
-            "Planning an installation for future expansion",
-            "Using tandem breakers anywhere"
+            "Sets the maximum number of circuits allowed in any enclosure",
+            "Explains why the Code limits circuit counts in enclosures — the enforceable limits live in the equipment rules",
+            "Requires 25 percent spare capacity in every panel",
+            "Bans tandem breakers in all panels"
           ],
           "answer_index": 1,
-          "explain_plain": "The enclosure's design and listing set the circuit limit — not how many breakers can be forced into the box.",
+          "explain_plain": "90.8(B) gives the reason: limiting the circuits in one enclosure limits the damage when a short circuit or ground fault hits it. The hard limits are the panelboard rule at 408.54 and the panel’s listing under 110.3(B).",
           "nec_ref": "90.8(B)"
         },
         {
@@ -1102,7 +1102,7 @@
             "A rule that applies only to commercial work"
           ],
           "answer_index": 2,
-          "explain_plain": "90.8(A) presents planning ahead as good practice for convenience and the life of the installation. The hard rule in 90.8 is (B).",
+          "explain_plain": "90.8(A) presents planning ahead as good practice for convenience and the life of the installation. Neither half of 90.8 is itself a sizing rule — (B) explains the circuit-count limits that the equipment rules enforce.",
           "nec_ref": "90.8(A)"
         }
       ],
@@ -2458,7 +2458,7 @@
       "article": "100",
       "section": "100",
       "title": "Bonding — bonded, bonding conductor, bonding jumper",
-      "plain_explanation": "Bonded means connected to establish electrical continuity and conductivity. Bonding is the act of joining metal parts together so they hold the same electrical potential and share a reliable, low-impedance path that can carry fault current back to the source.\n• Bonding jumper: the conductor or fitting that makes a bonding connection\n• Main bonding jumper: the connection at the service between the grounded conductor (the neutral) and the equipment grounding side\n• Equipment bonding jumper: the jumper that ties equipment enclosures and raceways into that path\nBonding is not grounding. The grounding electrode — the rod, the Ufer, the water pipe — connects the system to the earth, and earth is a poor conductor that will not clear a fault. Bonding's job is metal-to-metal: give fault current a hard, fast path home so the breaker trips.",
+      "plain_explanation": "Bonded means connected to establish electrical continuity and conductivity. Bonding is the act of joining metal parts together so they hold the same electrical potential and share a reliable, low-impedance path that can carry fault current back to the source.\n• Bonding conductor or jumper: the conductor or fitting that makes a bonding connection between metal parts that have to be electrically connected\n• Main bonding jumper: the connection at the service between the grounded conductor (the neutral) and the equipment grounding side\n• Equipment bonding jumper: the jumper that ties equipment enclosures and raceways into that path\nBonding is not grounding. The grounding electrode — the rod, the Ufer, the water pipe — connects the system to the earth, and earth is a poor conductor that will not clear a fault. Bonding's job is metal-to-metal: give fault current a hard, fast path home so the breaker trips.",
       "on_the_job": "Metal boxes, raceways, enclosures and equipment frames that can become energized need a bonding path back to the source. A loose locknut or paint under a fitting can quietly break that path. Picture a 20 A kitchen circuit: the hot conductor chafes through on the edge of a metal box. With the box bonded, the fault current rushes back to the panel and the breaker opens. With paint under the locknut and the locknut finger-tight, the same box sits live at 120 V — and the first person to learn about it is the one who touches it and a grounded sink at the same time.",
       "sharma_note": "",
       "figure_idea": "A metal box and raceway with the fault-current path highlighted returning to the panel, separate from the ground rod path to earth.",
@@ -6500,8 +6500,8 @@
         },
         {
           "src": "fig/c1/C1-110.3-examination.svg",
-          "alt": "Flow diagram of the 110.3(A) examination gate: equipment is checked against the seven considerations, then passes to installation per its instructions or is not installed.",
-          "caption": "Seven checks stand between the box and the wall.",
+          "alt": "Flow diagram of the 110.3(A) examination gate: equipment is checked against the eight considerations, then passes to installation per its instructions or is not installed.",
+          "caption": "Eight checks stand between the box and the wall.",
           "w": 900,
           "h": 1500
         },
@@ -9403,7 +9403,7 @@
           "nec_ref": "110.22(A)"
         },
         {
-          "question": "On a multi-tenant job, each service disconnect must also be marked to show:",
+          "question": "On a multi-tenant job — anything other than a one- or two-family dwelling — each disconnecting means must also be marked to show:",
           "choices": [
             "The date it was installed",
             "Where its supply side comes from",
@@ -9411,8 +9411,8 @@
             "The wire size feeding it"
           ],
           "answer_index": 1,
-          "explain_plain": "Service disconnects and fault-protection devices on multi-unit work also identify their source of supply, so nobody opens the wrong gear.",
-          "nec_ref": "110.22"
+          "explain_plain": "In other than one- or two-family dwellings, the marking also identifies the circuit source that supplies the disconnecting means — where it is fed from — unless that is evident too, so nobody opens the wrong gear.",
+          "nec_ref": "110.22(A)"
         },
         {
           "question": "A disconnect marking must be legible and:",
@@ -10570,7 +10570,7 @@
       "next_id": "C1-110.26(A)(5)",
       "sharma_rule_ids": [],
       "why_it_exists": "Gear above ceilings and in crawl spaces still gets serviced, often energized — an air handler disconnect does not stop failing because it is hard to reach. Without access rules, the opening is whatever the ceiling grid happened to leave, the door cannot swing, and the tech works the gear lying across a grid wire with no room to pull back from a fault.",
-      "exam_trap": "The trap answer is that the full standard working-space height applies unchanged above a ceiling. It does not: (A)(4) caps the height at what is needed to install the equipment and lets a horizontal ceiling structural member sit in the space. The second trap is quoting the opening and width numbers from memory — on this page, those numbers wait for the printed book.",
+      "exam_trap": "The trap answer is that the full standard working-space height applies unchanged above a ceiling. It does not: (A)(4) caps the height at what is needed to install the equipment and lets a horizontal ceiling structural member sit in the space. The second trap is assuming equipment above a ceiling escapes working space altogether — it does not; (A)(4) adjusts the rules to the space that exists, it does not erase them.",
       "tables": [
         {
           "caption": "110.26(A)(4) — what the rule controls (sizes live in the printed book)",
@@ -10658,7 +10658,7 @@
         {
           "src": "fig/c1/C1-110.26A4-limited-access.svg",
           "alt": "Section view of a disconnect above a lay-in ceiling with a gold working space, an access opening in the ceiling and a swinging door, every dimension labeled only by its governing reference, under a red unverified banner.",
-          "caption": "Limited access changes the opening, width, swing and height — the sizes wait for the printed book.",
+          "caption": "Limited access changes the opening, width, swing and height — the adjusted sizes are the ones stated on this page, checked against the printed NEC 2020.",
           "w": 900,
           "h": 1500
         }
@@ -10669,8 +10669,7 @@
         "Table 110.26(A)(1)"
       ],
       "uncertain": [
-        "Values removed from the draft this page was written from: it stated an access opening of 22 in. × 22 in. above a lay-in ceiling, 22 in. × 30 in. in a crawl space, a working-space width minimum of 30 in., and enclosure doors opening at least 90 degrees. Those values have not been checked against the printed NEC 2020, so they are not stated as rules anywhere on this page — check in print before relying on any of them.",
-        "This page is not verified: it was written from a recheck draft and has not been checked against the printed NEC 2020. Confirm the exact printed wording of 110.26(A)(4) in print.",
+        "The values on this page — 22 in. × 22 in. opening above a lay-in ceiling, 22 in. × 30 in. in a crawl space, working-space width the width of the enclosure or 30 in., whichever is greater, enclosure doors opening at least 90 degrees, depth per Table 110.26(A)(1), height capped at what installation needs — were checked against the printed NEC 2020 (p. 70-51) on Dec 7, 2026, and re-confirmed in verification pass 2 (Dec 2026) against the NFPA Second Revision text for 110.26(A)(4) and Mike Holt’s 2020 working-space material. The page stays verified:false until Mike Holt clears the flag.",
         "The draft also stated that NEC 2023 retains this rule, with its paragraph number there to be confirmed against the printed 2023 book. That is not confirmed, so this page's edition note uses the no-change form — check in print."
       ],
       "rich_sources": [],
@@ -11472,8 +11471,7 @@
         "Article 100 — Accessible; Qualified Person"
       ],
       "uncertain": [
-        "This page is unverified: it was written from Mike Holt's recheck draft (ruling 3) and has not been checked against the printed NEC 2020 Confirm the exact printed wording of 110.26(F) in print.",
-        "Whether the printed 110.26(F) carries exceptions, list items or cross-references beyond the single sentence carried here is not confirmed. No working-space dimensions are stated on this page for that reason — check in print."
+        "110.26(F) confirmed in verification pass 2 (Dec 2026) as a single sentence with no exceptions, list items or cross-references beyond it, against Mike Holt’s 2020 Article 110 material and EC&M’s 2020 working-space walk-through. The page stays verified:false until Mike Holt clears the flag."
       ],
       "rich_sources": [
         {
@@ -12197,7 +12195,7 @@
         "110.31"
       ],
       "uncertain": [
-        "This page is unverified: it was written 2026-11-25 per Mike Holt ruling 4 and has not been checked against the printed NEC 2020 Confirm the exact printed wording and scope of 110.36, 110.40 and 110.41 in print.",
+        "The subjects of 110.36, 110.40 and 110.41 as stated on this page were checked against the printed NEC 2020 (p. 70-55) on Dec 7, 2026, and re-confirmed in verification pass 2 (Dec 2026). No values from the three sections are published here. The page stays verified:false until Mike Holt clears the flag.",
         "Values removed from the old page: none — the old page stated no values to remove. Beyond the over-1000-volt scope that is the sections' own subject (and this page's title), it carried no conductor values, no termination temperature values and no test values. Any specific requirement of that kind is therefore NOT stated on this page — check in print before relying on one.",
         "Whether NEC 2023 changed any of these three sections is not recorded here: this unverified page imports no 2023 claims, so its edition note uses the no-change form — check in print."
       ],
