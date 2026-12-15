@@ -760,7 +760,7 @@
    "resistencia del CCA tabla 8",
    "valor de caída de voltaje del CCA"
   ],
-  "answer_plain": "El CCA no está listado por separado en la Tabla 8, así que la columna de aluminio se usa solo como aproximación, exactamente como lo nota la tabla de v1. Nunca invente una resistencia de CCA ni presentes un resultado de la columna de aluminio como un valor exacto de CCA.",
+  "answer_plain": "El CCA no está listado por separado en la Tabla 8, y la columna de aluminio nunca se lee como valor de CCA. La resistencia del CCA se calcula a partir de la clase de conductividad nominal del conductor (ASTM B566), y un valor calculado se etiqueta como calculado-no-publicado hasta que la hoja de datos del fabricante esté en archivo. Nunca invente una resistencia de CCA ni presente un resultado de la columna de aluminio como valor de CCA.",
   "fl_note": "Bandera arrastrada del README de v1, punto 7.",
   "id": "C9-L-030",
   "nec_edition": "2020",
@@ -788,7 +788,7 @@
    "ampacidad contra resistencia del CCA",
    "columna de aluminio del CCA"
   ],
-  "answer_plain": "Son dos usos diferentes de la columna de aluminio. Para la ampacidad, la Tabla 310.16 agrupa el CCA con el aluminio y la regla S-10 de Sharma lo dimensiona un AWG más grande; para la caída de voltaje, la resistencia del aluminio es solo un estimado sustituto, porque la Tabla 8 no lista ningún valor de CCA.",
+  "answer_plain": "Son dos cosas diferentes. Para la ampacidad, la Tabla 310.16 agrupa el CCA con el aluminio y la regla S-10 de Sharma lo dimensiona un AWG más grande — ese uso de la columna de aluminio se mantiene. Para la caída de voltaje no hay columna que leer: la Tabla 8 no lista ningún valor de CCA, así que la resistencia del CCA se calcula a partir de la clase de conductividad nominal del conductor (ASTM B566), y un valor calculado se etiqueta como calculado-no-publicado hasta que la hoja de datos del fabricante esté en archivo.",
   "id": "C9-L-031",
   "nec_edition": "2020",
   "nec_ref": "Chapter 9, Table 8; 310.16",
@@ -1360,9 +1360,9 @@
   "id": "C9-L-053",
   "nec_ref": "Ch. 9 Table 8",
   "verified": false,
-  "unverified_reason": "No hay en archivo ningún valor de resistencia de CCA citado del fabricante/UL; solo la aproximación de la columna de aluminio, según las banderas del capítulo.",
+  "unverified_reason": "No hay en archivo ningún valor de resistencia de CCA citado del fabricante/UL; la resistencia del CCA se calcula a partir de la clase de conductividad ASTM B566 y se etiqueta como calculado-no-publicado hasta que la hoja de datos del fabricante esté en archivo.",
   "question": "Resistencia del CCA para caída de voltaje — no hay valor exacto en archivo",
-  "answer_plain": "La Tabla 8 no lista el aluminio revestido de cobre, y ningún valor de resistencia de CCA citado del fabricante o de UL está en archivo para este libro a la fecha de esta pasada — así que aquí no se publica ninguna resistencia exacta de CCA, y ninguna puede inventarse. La práctica de trabajo se queda como la enseña la página de CCA de la Tabla 8: use la columna de aluminio para el mismo AWG como aproximación etiquetada, declare que el resultado de caída de voltaje es un estimado, y trate cualquier cifra de resistencia específica de CCA de una hoja de estudio o de ventas como no verificada hasta que se revise contra los datos publicados del fabricante. Cualquier entrada futura de resistencia de CCA en este libro se marca verified=false hasta que se haga esa revisión.",
+  "answer_plain": "La Tabla 8 no lista el aluminio revestido de cobre, y ningún valor de resistencia de CCA citado del fabricante o de UL está en archivo para este libro a la fecha de esta pasada — así que aquí no se publica ninguna resistencia exacta de CCA, y ninguna puede inventarse. La práctica de trabajo según la regla de la casa: la resistencia del CCA se calcula a partir de la clase de conductividad nominal del conductor (ASTM B566), nunca se lee de la columna de aluminio, y el valor calculado se etiqueta como calculado-no-publicado, declarando que el resultado de caída de voltaje descansa en ese valor calculado. Cualquier cifra de resistencia específica de CCA de una hoja de estudio o de ventas se trata como no verificada hasta que se revise contra los datos publicados del fabricante. Cualquier entrada futura de resistencia de CCA en este libro se marca verified=false hasta que se haga esa revisión.",
   "aliases": [],
   "tags": [
    "CCA",

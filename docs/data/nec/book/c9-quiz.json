@@ -480,12 +480,12 @@
     "choices": [
       "Use the copper column — CCA has a copper surface",
       "Use a CCA resistance from memory",
-      "Use the aluminum column, and label the result an approximation",
-      "Do not calculate it at all"
+      "Do not read a column for CCA — calculate the resistance from the conductor's rated conductivity class (ASTM B566) and label the result calculated-not-published",
+      "Use the aluminum column, and label the result an approximation"
     ],
     "difficulty": 2,
     "exam": "both",
-    "explain_plain": "Table 8 has no separate CCA listing; v1 uses the aluminum column as an approximation only. Inventing a CCA value, or using the copper column, misstates the answer.",
+    "explain_plain": "Table 8 lists copper and aluminum only; it has no CCA row, and the aluminum column is never read as a CCA value. CCA resistance is calculated from the conductor's rated conductivity class (ASTM B566), and a calculated value is labeled calculated-not-published until the manufacturer's datasheet is on file. Inventing a CCA value, or using the copper column, misstates the answer.",
     "id": "C9-Q-020",
     "nec_ref": "Chapter 9, Table 8",
     "question": "For a voltage-drop estimate on copper-clad aluminum, Table 8 is used how?",
@@ -678,8 +678,8 @@
     "id": "C9-Q-028",
     "question": "A study sheet prints an exact ohm-per-1000-ft resistance for copper-clad aluminum. Chapter 9 Table 8 lists no CCA row. How should that printed value be treated?",
     "choices": [
-      "Use it — any printed value beats an approximation",
-      "Treat it as unverified until checked against cited manufacturer or UL data; meanwhile use the Table 8 aluminum column as a labeled approximation",
+      "Use it — any printed value beats a calculated one",
+      "Treat it as unverified until checked against cited manufacturer or UL data; work from a resistance calculated from the conductor's rated conductivity class (ASTM B566), labeled calculated-not-published — never the Table 8 aluminum column",
       "Average it with the copper column",
       "CCA voltage drop cannot be estimated at all"
     ],
@@ -688,7 +688,7 @@
     "difficulty": 2,
     "exam": "both",
     "article": "Ch9",
-    "explain_plain": "No CCA resistance may be invented or borrowed unchecked. Until a manufacturer or UL value is cited and checked (and any book entry for it stays flagged verified=false), the working method is the aluminum column for the same AWG, with the result stated as an approximation.",
+    "explain_plain": "No CCA resistance may be invented or borrowed unchecked, and the Table 8 aluminum column is never read for CCA. Until a manufacturer or UL value is cited and checked (and any book entry for it stays flagged verified=false), the working value is calculated from the conductor's rated conductivity class (ASTM B566) and labeled calculated-not-published until the manufacturer's datasheet is on file.",
     "figures": [
       {
         "src": "fig/c9/C9-ART-9-table-room.svg",

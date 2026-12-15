@@ -760,7 +760,7 @@
       "CCA resistance table 8",
       "CCA voltage drop value"
     ],
-    "answer_plain": "CCA is not separately listed in Table 8, so the aluminum column is used only as an approximation, exactly as the v1 table notes it. Never invent a CCA resistance or present an aluminum-column result as an exact CCA value.",
+    "answer_plain": "CCA is not separately listed in Table 8, and the aluminum column is never read as a CCA value. CCA resistance is calculated from the conductor's rated conductivity class (ASTM B566), and a calculated value is labeled calculated-not-published until the manufacturer's datasheet is on file. Never invent a CCA resistance or present an aluminum-column result as a CCA value.",
     "fl_note": "Flag carried from the v1 README, item 7.",
     "id": "C9-L-030",
     "nec_edition": "2020",
@@ -788,7 +788,7 @@
       "CCA ampacity vs resistance",
       "CCA aluminum column"
     ],
-    "answer_plain": "They are two different uses of the aluminum column. For ampacity, Table 310.16 groups CCA with aluminum and Sharma rule S-10 sizes it one AWG larger; for voltage drop, the aluminum resistance is only a stand-in estimate, because Table 8 lists no CCA value.",
+    "answer_plain": "They are two different things. For ampacity, Table 310.16 groups CCA with aluminum and Sharma rule S-10 sizes it one AWG larger — that use of the aluminum column stands. For voltage drop there is no column to read: Table 8 lists no CCA value, so CCA resistance is calculated from the conductor's rated conductivity class (ASTM B566), and a calculated value is labeled calculated-not-published until the manufacturer's datasheet is on file.",
     "id": "C9-L-031",
     "nec_edition": "2020",
     "nec_ref": "Chapter 9, Table 8; 310.16",
@@ -1360,9 +1360,9 @@
     "id": "C9-L-053",
     "nec_ref": "Ch. 9 Table 8",
     "verified": false,
-    "unverified_reason": "No cited manufacturer/UL CCA resistance value on file; aluminum-column approximation only, per the chapter's flags.",
+    "unverified_reason": "No cited manufacturer/UL CCA resistance value on file; CCA resistance is calculated from the ASTM B566 conductivity class and labeled calculated-not-published until the manufacturer's datasheet is on file.",
     "question": "CCA resistance for voltage drop — no exact value on file",
-    "answer_plain": "Table 8 does not list copper-clad aluminum, and no cited manufacturer or UL resistance value for CCA is on file for this book as of this pass — so no exact CCA resistance is published here, and none may be invented. Working practice stays what the Table 8 CCA page teaches: use the aluminum column for the same AWG as a labeled approximation, state that the voltage-drop result is an estimate, and treat any CCA-specific resistance figure from a study sheet or sales sheet as unverified until it is checked against the manufacturer's published data. Any future CCA resistance entry in this book is flagged verified=false until that check is done.",
+    "answer_plain": "Table 8 does not list copper-clad aluminum, and no cited manufacturer or UL resistance value for CCA is on file for this book as of this pass — so no exact CCA resistance is published here, and none may be invented. Working practice under the house rule: CCA resistance is calculated from the conductor's rated conductivity class (ASTM B566), never read from the aluminum column, and the calculated value is labeled calculated-not-published, with the voltage-drop result stated as resting on that calculated value. Any CCA-specific resistance figure from a study sheet or sales sheet is treated as unverified until it is checked against the manufacturer's published data. Any future CCA resistance entry in this book is flagged verified=false until that check is done.",
     "aliases": [],
     "tags": [
       "CCA",

@@ -480,12 +480,12 @@
   "choices": [
    "Use la columna de cobre — el CCA tiene superficie de cobre",
    "Use una resistencia de CCA de memoria",
-   "Use la columna de aluminio, y etiquete el resultado como aproximación",
-   "No lo calcules en absoluto"
+   "No lea ninguna columna para el CCA — calcule la resistencia a partir de la clase de conductividad nominal del conductor (ASTM B566) y etiquete el resultado como calculado-no-publicado",
+   "Use la columna de aluminio, y etiquete el resultado como aproximación"
   ],
   "difficulty": 2,
   "exam": "both",
-  "explain_plain": "La Tabla 8 no tiene un listado separado para CCA; v1 usa la columna de aluminio solo como aproximación. Inventar un valor de CCA, o usar la columna de cobre, falsea la respuesta.",
+  "explain_plain": "La Tabla 8 lista solo cobre y aluminio; no tiene fila de CCA, y la columna de aluminio nunca se lee como valor de CCA. La resistencia del CCA se calcula a partir de la clase de conductividad nominal del conductor (ASTM B566), y un valor calculado se etiqueta como calculado-no-publicado hasta que la hoja de datos del fabricante esté en archivo. Inventar un valor de CCA, o usar la columna de cobre, falsea la respuesta.",
   "id": "C9-Q-020",
   "nec_ref": "Chapter 9, Table 8",
   "question": "Para un estimado de caída de voltaje en aluminio revestido de cobre, ¿cómo se usa la Tabla 8?",
@@ -678,8 +678,8 @@
   "id": "C9-Q-028",
   "question": "Una hoja de estudio imprime una resistencia exacta en ohms por 1000 ft para el aluminio revestido de cobre. La Tabla 8 del Capítulo 9 no lista ninguna fila de CCA. ¿Cómo debe tratarse ese valor impreso?",
   "choices": [
-   "Úselo — cualquier valor impreso gana contra una aproximación",
-   "Trátalo como no verificado hasta revisarlo contra datos citados del fabricante o de UL; mientras tanto usa la columna de aluminio de la Tabla 8 como aproximación etiquetada",
+   "Úselo — cualquier valor impreso gana contra un valor calculado",
+   "Trátalo como no verificado hasta revisarlo contra datos citados del fabricante o de UL; trabaje con una resistencia calculada a partir de la clase de conductividad nominal del conductor (ASTM B566), etiquetada como calculado-no-publicado — nunca la columna de aluminio de la Tabla 8",
    "Promédialo con la columna de cobre",
    "La caída de voltaje del CCA no se puede estimar en absoluto"
   ],
@@ -688,7 +688,7 @@
   "difficulty": 2,
   "exam": "both",
   "article": "Ch9",
-  "explain_plain": "Ninguna resistencia de CCA puede inventarse ni tomarse prestada sin revisar. Hasta que un valor del fabricante o de UL sea citado y revisado (y cualquier entrada del libro para él se quede marcada verified=false), el método de trabajo es la columna de aluminio para el mismo AWG, con el resultado declarado como aproximación.",
+  "explain_plain": "Ninguna resistencia de CCA puede inventarse ni tomarse prestada sin revisar, y la columna de aluminio de la Tabla 8 nunca se lee para el CCA. Hasta que un valor del fabricante o de UL sea citado y revisado (y cualquier entrada del libro para él se quede marcada verified=false), el valor de trabajo se calcula a partir de la clase de conductividad nominal del conductor (ASTM B566) y se etiqueta como calculado-no-publicado hasta que la hoja de datos del fabricante esté en archivo.",
   "figures": [
    {
     "src": "fig/c9/C9-ART-9-table-room.svg",
