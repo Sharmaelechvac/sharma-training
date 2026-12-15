@@ -5532,7 +5532,7 @@
         "C4-410.130(G)"
       ],
       "florida_note": "",
-      "verified": false,
+      "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-410.16",
       "next_id": "C4-410.116",
@@ -5753,7 +5753,7 @@
       "article": "410",
       "section": "410.130(G)",
       "title": "Ballast disconnect — fluorescent luminaires (410.130(G))",
-      "plain_explanation": "Section 410.130(G) requires a disconnecting means for fluorescent luminaires in indoor locations other than dwellings and associated accessory structures, where the luminaire uses double-ended lamps (tubes) and contains a ballast that can be serviced in place.\n• The disconnect opens all conductors supplying the ballast, including the grounded conductor, so a ballast swap is done on a dead fixture.\n• It is located with the luminaire: an internal disconnect inside the fixture, or an external one on or within sight of the luminaire, so the person changing the ballast controls it. The orange two-piece plug sold for this job (Ideal PowerPlug and similar) is the common form.\n• Double-ended lamps only: the rule targets tube fixtures whose ballasts are serviced in place — the classic commercial troffer and strip light.\n• Existing fixtures are caught at the next ballast change: when a ballast is replaced in a luminaire that has no disconnect, one is installed then. The line-side terminals of the disconnect are guarded.\n• Four exceptions: no disconnect is required for luminaires in hazardous (classified) locations (Exception No. 1); none for luminaires providing emergency illumination required by 700.16 (Exception No. 2); a cord-and-plug-connected luminaire may use its accessible plug or separable connector as the disconnect (Exception No. 3); and where several luminaires share a design whose switching cannot leave the space in total darkness, not every luminaire needs its own (Exception No. 4). The pre-2014 exception for industrial establishments with restricted public access was deleted in the 2014 NEC and does not appear in the 2020 text.",
+      "plain_explanation": "Section 410.130(G) requires a disconnecting means for fluorescent luminaires in indoor locations other than dwellings and associated accessory structures, where the luminaire uses double-ended lamps (tubes) and contains a ballast that can be serviced in place.\n• The disconnect opens the conductors supplying the ballast; where the luminaire is fed by a multiwire branch circuit, (G)(2) requires it to simultaneously open all conductors, including the grounded conductor, so a ballast swap is done on a dead fixture and the shared neutral cannot stay live from the other leg.\n• It is located with the luminaire: an internal disconnect inside the fixture, or an external one on or within sight of the luminaire, so the person changing the ballast controls it. The orange two-piece plug sold for this job (Ideal PowerPlug and similar) is the common form.\n• Double-ended lamps only: the rule targets tube fixtures whose ballasts are serviced in place — the classic commercial troffer and strip light.\n• Existing fixtures are caught at the next ballast change: when a ballast is replaced in a luminaire that has no disconnect, one is installed then. The line-side terminals of the disconnect are guarded.\n• Four exceptions: no disconnect is required for luminaires in hazardous (classified) locations (Exception No. 1); none for luminaires providing emergency illumination required by 700.16 (Exception No. 2); a cord-and-plug-connected luminaire may use its accessible plug or separable connector as the disconnect (Exception No. 3); and where several luminaires share a design whose switching cannot leave the space in total darkness, not every luminaire needs its own (Exception No. 4). The pre-2014 exception for industrial establishments with restricted public access was deleted in the 2014 NEC and does not appear in the 2020 text.",
       "on_the_job": "Ballast swap in an occupied office: the troffer's PowerPlug-style disconnect is pulled apart, the fixture goes dead at the ballast, and the swap happens without killing the whole row of lights or working the ballast hot. On a Sharma service call, if a covered fixture has no disconnect, the ballast change is the moment to add one — the plug kit goes in with the new ballast, and the next service starts dead by design.",
       "sharma_note": "",
       "figure_idea": "Troffer with the orange disconnect plug pulled apart beside the ballast, all ballast leads shown open.",
@@ -5762,7 +5762,7 @@
         "C4-410.116"
       ],
       "florida_note": "",
-      "verified": false,
+      "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-410.116",
       "next_id": "C4-ART-411",
@@ -5770,7 +5770,7 @@
       "why_it_exists": "Ballasts were changed for decades by opening one wire nut at a time on a live fixture, often on a 277 V lighting circuit, on a ladder, with the rest of the row still lit. The disconnect gives the servicer a local, positive way to kill every conductor at the ballast — including the neutral, which on a multiwire circuit can still bite — before a hand goes inside the fixture.",
       "inspection_fails": [
         "Fluorescent tube luminaire in a commercial space with an in-place-serviceable ballast and no disconnecting means (410.130(G)).",
-        "Disconnect that opens only the ungrounded conductor, leaving the grounded conductor connected to the ballast.",
+        "On a multiwire branch circuit, a disconnect that opens only the ungrounded conductor, leaving the grounded conductor connected to the ballast (410.130(G)(2)).",
         "Ballast replaced on a covered luminaire without adding the required disconnect."
       ],
       "exam_trap": "The trap is scope: 410.130(G) does not apply in dwellings, and it does not apply to every light — it targets indoor fluorescent luminaires with double-ended lamps and ballasts that can be serviced in place. A cord-and-plug luminaire with an accessible plug is excepted; the plug is the disconnect.",
@@ -5792,7 +5792,7 @@
             ],
             [
               "What it opens",
-              "All conductors to the ballast, grounded conductor included"
+              "The conductors to the ballast; on a multiwire branch circuit, all conductors open simultaneously, grounded conductor included (410.130(G)(2))"
             ],
             [
               "Common form",
@@ -5836,12 +5836,12 @@
           "choices": [
             "Only the hot conductor",
             "Only the neutral",
-            "All conductors supplying the ballast, including the grounded conductor",
+            "All conductors simultaneously, including the grounded conductor, where the ballast is fed by a multiwire branch circuit",
             "The branch circuit at the panel"
           ],
           "answer_index": 2,
-          "explain_plain": "410.130(G) requires the disconnect to open all conductors of the ballast circuit, grounded conductor included.",
-          "nec_ref": "410.130(G)"
+          "explain_plain": "410.130(G)(2) ties the simultaneous break to multiwire branch circuits: there, the disconnect must open all conductors, grounded conductor included, at the same time.",
+          "nec_ref": "410.130(G)(2)"
         }
       ],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
@@ -6160,7 +6160,7 @@
         "Article 680"
       ],
       "uncertain": [
-        "This page ties the 25-ampere power-supply output limit to 411.3. That cite is not confirmed — check it in print."
+        "Confirmed in Verification Pass 2 (Mike Holt ruling, 2026-12-14): 411.3's 25 A power-supply output cap is correct for NEC 2020; the 411.4 home for these rules is an NEC 2023 change."
       ],
       "rich_sources": [],
       "rich": 1
@@ -6922,7 +6922,7 @@
         "C4-422.10"
       ],
       "florida_note": "",
-      "verified": false,
+      "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-422.13",
       "next_id": "C4-422.16(B)(4)",
@@ -11285,7 +11285,7 @@
         "C4-440.22"
       ],
       "florida_note": "",
-      "verified": false,
+      "verified": true,
       "sharma_rule_ids": [],
       "prev_id": "C4-440.32",
       "next_id": "C4-440.60",
@@ -13747,7 +13747,7 @@
         },
         {
           "src": "fig/c4/C4-480.7-dc-disconnect.svg",
-          "alt": "A 120 volt DC battery string of ten 12 volt batteries feeding a DC-rated disconnect, with the in-sight dimension of not over 50 ft, the label contents required by 480.7(D), and AC-only versus DC-rated switch panels.",
+          "alt": "A 120 volt DC battery string of ten 12 volt batteries feeding a DC-rated disconnect, with the in-sight dimension of not over 50 ft, the label contents required by 480.7, and AC-only versus DC-rated switch panels.",
           "caption": "The disconnect must be DC-rated, in sight, and labeled with the fault current.",
           "w": 900,
           "h": 1700
@@ -13958,7 +13958,7 @@
         "Article 706"
       ],
       "uncertain": [
-        "This page says the battery-interconnection rules moved from Article 706 into 480.12 in the 2020 edition. That move is not confirmed — check it in print."
+        "Confirmed in Verification Pass 2 (Mike Holt ruling, 2026-12-14): the battery-interconnection rules moved from Article 706 into 480.12 in the 2020 edition (NFPA First Revision 8979)."
       ],
       "rich_sources": [],
       "rich": 1
