@@ -740,8 +740,16 @@
               "8 A"
             ],
             [
+              "14 AWG",
+              "17 A"
+            ],
+            [
               "12 AWG",
               "23 A"
+            ],
+            [
+              "10 AWG",
+              "28 A"
             ]
           ]
         }
@@ -4344,7 +4352,7 @@
       "article": "408",
       "section": "408.36",
       "title": "The panelboard itself must be protected",
-      "plain_explanation": "Section 408.36 requires a panelboard to be protected by an overcurrent device rated no higher than the panelboard's rating, located within the panelboard or at any point ahead of it on the supply side. In plain terms, a 100 A panel may not sit behind a 200 A breaker just because the feeder wires are large. The bus has its own limit and something must enforce it. The exceptions are narrow:\n• Exception No. 1: service equipment with multiple disconnecting means under 230.71 (the split-bus case); with three or more mains, they may not supply a second bus structure.\n• Exception No. 2: two main breakers or two sets of fuses on the supply side with a combined rating not over the panelboard rating — and no more than 42 overcurrent devices in the board, counting a 2-pole as two and a 3-pole as three.\n• Exception No. 3: existing panelboards used as service equipment for an individual residential occupancy.\nA panelboard supplied from a transformer under 240.21(C) gets its protection on the secondary side — in a separate enclosure ahead of the board, or in the board itself (408.36(B)).",
+      "plain_explanation": "Section 408.36 requires a panelboard to be protected by an overcurrent device rated no higher than the panelboard's rating, located within the panelboard or at any point ahead of it on the supply side. In plain terms, a 100 A panel may not sit behind a 200 A breaker just because the feeder wires are large. The bus has its own limit and something must enforce it. The exceptions are narrow:\n• Exception No. 1: two main breakers or two sets of fuses on the supply side with a combined rating not over the panelboard rating — and no more than 42 overcurrent devices in the board, counting a 2-pole as two and a 3-pole as three. This exception does not apply to service equipment.\n• Exception No. 2: existing panelboards used as service equipment for an individual residential occupancy.\nThe older split-bus service arrangement is not a 408.36 exception in the 2020 code: 230.71(B) no longer permits multiple service disconnects in a single enclosure, so a two-main board may not serve as service equipment.\nA panelboard supplied from a transformer under 240.21(C) gets its protection on the secondary side — in a separate enclosure ahead of the board, or in the board itself (408.36(B)).",
       "on_the_job": "When you set a sub-panel, check three numbers together: panel bus rating, feeder conductor ampacity, and the breaker feeding it. The smallest applicable limit governs. Record all three on the panel schedule for the office file. Sharma's light-commercial habit: a 100 A Siemens sub-panel gets a 100 A feeder breaker even when the feeder conductors could carry more — the breaker is protecting the bus, not just the wire.",
       "sharma_note": "",
       "figure_idea": "",
@@ -4373,15 +4381,11 @@
           ],
           "rows": [
             [
-              "Ex. 1 — service equipment",
-              "Multiple disconnects per 230.71 (split-bus); 3+ mains may not feed a second bus"
+              "Ex. 1 — two mains",
+              "Two breakers or fuse sets on the supply side, combined rating at or under the panel rating; max 42 devices; not service equipment"
             ],
             [
-              "Ex. 2 — two mains",
-              "Two breakers or fuse sets, combined rating at or under the panel rating; max 42 devices"
-            ],
-            [
-              "Ex. 3 — existing residential",
+              "Ex. 2 — existing residential",
               "Existing panelboard used as service equipment for one residence"
             ]
           ]
@@ -4412,7 +4416,7 @@
         {
           "src": "fig/c4/C4-408.36-230-71.svg",
           "alt": "Diagram for 230.71 (Exception No. 1) on the page 'The panelboard itself must be protected': Exception No. 1: service equipment with multiple disconnecting means under 230.71 (the split-bus case); with three or more mains, they may not supply a second b",
-          "caption": "230.71 — Exception No. 1",
+          "caption": "230.71 — why the two-main exception stops at the service",
           "w": 900,
           "h": 876
         },
@@ -4450,7 +4454,7 @@
           "nec_ref": "408.36"
         },
         {
-          "question": "Under Exception No. 2 (two mains), a panelboard may hold no more than:",
+          "question": "Under Exception No. 1 (two mains), a panelboard may hold no more than:",
           "choices": [
             "30 overcurrent devices",
             "42 overcurrent devices",
@@ -4459,7 +4463,7 @@
           ],
           "answer_index": 1,
           "explain_plain": "42, counting a 2-pole breaker as two devices and a 3-pole as three.",
-          "nec_ref": "408.36 Ex. 2"
+          "nec_ref": "408.36 Ex. 1"
         }
       ],
       "code_refs": [
@@ -4483,7 +4487,7 @@
         }
       ],
       "rich": 1,
-      "exam_trap": "The trap: 'the feeder is 200 A wire, so a 200 A breaker ahead of a 100 A panel is fine — the wire is protected.' The wire is; the panelboard is not. Section 408.36 protects the panelboard at its own rating. The reverse trap is calling every split-bus service a violation — the 230.71 multiple-disconnect arrangement is Exception No. 1, not a defect."
+      "exam_trap": "The trap: 'the feeder is 200 A wire, so a 200 A breaker ahead of a 100 A panel is fine — the wire is protected.' The wire is; the panelboard is not. Section 408.36 protects the panelboard at its own rating. The reverse trap is reaching for the two-main exception at a service: in the 2020 code Exception No. 1 is for other than service equipment — 230.71(B) no longer permits multiple service disconnects in one enclosure."
     },
     {
       "id": "C4-408.41",
@@ -5539,7 +5543,7 @@
         "Branch-circuit conductors draped across a replacement driver during an LED retrofit.",
         "Conductors inside the 3-inch zone whose insulation rating was never checked against the 90°C floor."
       ],
-      "exam_trap": "The trap pick is that THHN fails the rule because \"the fixture is hot.\" THHN is one of the types 410.68 names — it passes. The fail is the conductor that is not on the list and not marked for 90°C, classically the NM tail landed inside the fixture.",
+      "exam_trap": "The trap pick is that THHN fails the rule because \"the fixture is hot.\" THHN passes — not because 410.68 names it (the section names no conductor types), but because its insulation is rated 90°C. The fail is the conductor whose insulation is rated under 90°C, classically the old 60°C or 75°C tail landed inside the fixture.",
       "tables": [
         {
           "caption": "410.68 — wiring inside the 3-inch zone",
@@ -5567,7 +5571,7 @@
         {
           "src": "fig/c4/C4-410.68-3-inch-zone.svg",
           "alt": "Section through a troffer: a gold 3-inch zone around the LED driver, a THHN whip entering the zone from a junction box, and an NM cable stopped outside the fixture.",
-          "caption": "410.68 — Inside 3 in. of the driver, only named types or 90°C-marked conductors may run.",
+          "caption": "410.68 — Inside 3 in. of the driver, only conductors with insulation rated 90°C or more may run, unless the luminaire is marked for a different temperature.",
           "w": 900,
           "h": 1260
         }
@@ -5749,7 +5753,7 @@
       "article": "410",
       "section": "410.130(G)",
       "title": "Ballast disconnect — fluorescent luminaires (410.130(G))",
-      "plain_explanation": "Section 410.130(G) requires a disconnecting means for fluorescent luminaires in indoor locations other than dwellings and associated accessory structures, where the luminaire uses double-ended lamps (tubes) and contains a ballast that can be serviced in place.\n• The disconnect opens all conductors supplying the ballast, including the grounded conductor, so a ballast swap is done on a dead fixture.\n• It is located with the luminaire: an internal disconnect inside the fixture, or an external one on or within sight of the luminaire, so the person changing the ballast controls it. The orange two-piece plug sold for this job (Ideal PowerPlug and similar) is the common form.\n• Double-ended lamps only: the rule targets tube fixtures whose ballasts are serviced in place — the classic commercial troffer and strip light.\n• Existing fixtures are caught at the next ballast change: when a ballast is replaced in a luminaire that has no disconnect, one is installed then. The line-side terminals of the disconnect are guarded.\n• Four exceptions: no disconnect is required for luminaires in hazardous (classified) locations; none for luminaires providing emergency illumination required by 700.16; a cord-and-plug-connected luminaire may use its accessible plug or separable connector as the disconnect; and where several luminaires share a design whose switching cannot leave the space in total darkness, not every luminaire needs its own.",
+      "plain_explanation": "Section 410.130(G) requires a disconnecting means for fluorescent luminaires in indoor locations other than dwellings and associated accessory structures, where the luminaire uses double-ended lamps (tubes) and contains a ballast that can be serviced in place.\n• The disconnect opens all conductors supplying the ballast, including the grounded conductor, so a ballast swap is done on a dead fixture.\n• It is located with the luminaire: an internal disconnect inside the fixture, or an external one on or within sight of the luminaire, so the person changing the ballast controls it. The orange two-piece plug sold for this job (Ideal PowerPlug and similar) is the common form.\n• Double-ended lamps only: the rule targets tube fixtures whose ballasts are serviced in place — the classic commercial troffer and strip light.\n• Existing fixtures are caught at the next ballast change: when a ballast is replaced in a luminaire that has no disconnect, one is installed then. The line-side terminals of the disconnect are guarded.\n• Five exceptions: no disconnect is required for luminaires in hazardous (classified) locations (Exception No. 1); none for luminaires providing emergency illumination required by 700.16 (Exception No. 2); a cord-and-plug-connected luminaire may use its accessible plug or separable connector as the disconnect (Exception No. 3); none in industrial establishments with restricted public access, where only qualified persons service the luminaires under written procedures (Exception No. 4); and where several luminaires share a design whose switching cannot leave the space in total darkness, not every luminaire needs its own (Exception No. 5).",
       "on_the_job": "Ballast swap in an occupied office: the troffer's PowerPlug-style disconnect is pulled apart, the fixture goes dead at the ballast, and the swap happens without killing the whole row of lights or working the ballast hot. On a Sharma service call, if a covered fixture has no disconnect, the ballast change is the moment to add one — the plug kit goes in with the new ballast, and the next service starts dead by design.",
       "sharma_note": "",
       "figure_idea": "Troffer with the orange disconnect plug pulled apart beside the ballast, all ballast leads shown open.",
@@ -5796,7 +5800,7 @@
             ],
             [
               "Exceptions",
-              "Hazardous locations; 700.16 emergency illumination; cord-and-plug (the plug is the disconnect); multi-luminaire designs that cannot leave the space in total darkness"
+              "Hazardous locations; 700.16 emergency illumination; cord-and-plug (the plug is the disconnect); industrial establishments with restricted public access, qualified persons only, written procedures; multi-luminaire designs that cannot leave the space in total darkness"
             ],
             [
               "Existing fixtures",
@@ -6909,7 +6913,7 @@
       "section": "422.16(B)(2)",
       "title": "Cord-and-plug for built-in dishwashers and trash compactors (422.16(B)(2))",
       "plain_explanation": "Section 422.16(B)(2) permits a built-in dishwasher or trash compactor to be cord-and-plug connected instead of hard-wired, under conditions:\n• The receptacle is located in the space adjacent to the space the appliance occupies — for a dishwasher, the sink cabinet next door, not the dishwasher's own cavity. The plug stays reachable after the machine is in.\n• The receptacle remains accessible.\n• The dishwasher cord is not less than 3 ft and not more than 6.5 ft long, measured from the face of the attachment plug to the plane of the rear of the appliance. The trash compactor's cord runs shorter: 3 ft to 4 ft, measured the same way.\n• Where the cord passes through an opening — the cabinet wall between the dishwasher and the sink base — it is protected against damage by a bushing, grommet or other approved means (422.16(B)(2)(5)).\n• The cord is one identified for the purpose — the appliance maker's cord kit or instructions govern — and ends in a grounding-type attachment plug; the plug and receptacle serve as the appliance's disconnecting means.\n• The dishwasher circuit still needs its GFCI protection (210.8(D)) and its branch-circuit sizing under 422.10 — cord connection changes the connection method, not the circuit rules.",
-      "on_the_job": "Sharma rough-in standard for a dishwasher: the receptacle goes in the sink-base cabinet beside the dishwasher space, on the dishwasher circuit, GFCI-protected, and the cord kit is on the trim list. The two fails this prevents: a receptacle buried directly behind the dishwasher where the plug can never be reached, and a hard-wired machine with no local disconnect story at all. Photograph the receptacle location at rough-in; at trim, the cord length (3 to 4 ft) is checked against the actual run, not assumed.",
+      "on_the_job": "Sharma rough-in standard for a dishwasher: the receptacle goes in the sink-base cabinet beside the dishwasher space, on the dishwasher circuit, GFCI-protected, and the cord kit is on the trim list. The two fails this prevents: a receptacle buried directly behind the dishwasher where the plug can never be reached, and a hard-wired machine with no local disconnect story at all. Photograph the receptacle location at rough-in; at trim, the cord length (3 to 6.5 ft for the dishwasher; 3 to 4 ft for a compactor) is checked against the actual run, not assumed.",
       "sharma_note": "",
       "figure_idea": "Sink-base cabinet elevation: dishwasher space on the left, receptacle in the adjacent cabinet, cord shown at 3–4 ft with the plug reachable.",
       "related_ids": [
@@ -6926,7 +6930,7 @@
       "why_it_exists": "A built-in dishwasher has to come out for service, and the person pulling it needs a way to make it dead that does not depend on finding the right breaker in a strange panel. The cord and plug in the next cabinet are that disconnect — but only if the plug can actually be reached, which is why the receptacle is banished from behind the machine.",
       "inspection_fails": [
         "Receptacle installed directly behind the dishwasher, unreachable once the machine is in (422.16(B)(2)).",
-        "Dishwasher cord shorter than 3 ft or longer than 4 ft.",
+        "Dishwasher cord shorter than 3 ft or longer than 6.5 ft.",
         "Cord-and-plug dishwasher on a circuit with no GFCI protection (210.8(D)).",
         "Non-grounding attachment plug on a cord-connected appliance that is not listed double-insulated."
       ],
@@ -6941,7 +6945,7 @@
           "rows": [
             [
               "Receptacle",
-              "In the space adjacent to the appliance — never behind it"
+              "Dishwasher: in the adjacent space — never behind it; compactor: its own space or adjacent"
             ],
             [
               "Receptacle access",
@@ -6949,7 +6953,7 @@
             ],
             [
               "Dishwasher cord",
-              "3 ft min to 4 ft max, plug face to rear plane of the appliance"
+              "3 ft min to 6.5 ft max, plug face to rear plane of the appliance"
             ],
             [
               "Plug",
@@ -10135,17 +10139,17 @@
             ],
             [
               "5",
-              "—",
+              "56",
               "28"
             ],
             [
               "7-1/2",
-              "—",
+              "80",
               "40"
             ],
             [
               "10",
-              "—",
+              "100",
               "50"
             ]
           ]
@@ -11092,7 +11096,7 @@
         {
           "src": "fig/c4/C4-440.22-mocp-scale.svg",
           "alt": "Scale bar from 0 to 50 amperes for a compressor with a 20 ampere rated-load current: below 25 amperes is under the 125 percent floor, 25 to 35 amperes is the normal window, 35 to 45 amperes is allowed only if 175 percent will not start the compressor, and over 45 amperes passes the 225 percent ceiling.",
-          "caption": "The MOCP window: floor at 125%, standard maximum at 175%, hard ceiling at 225%.",
+          "caption": "The MOCP window: no floor — standard maximum at 175%, hard ceiling at 225%. The 125% figure belongs to 440.32 conductor sizing.",
           "w": 900,
           "h": 1140
         },
@@ -11321,7 +11325,7 @@
         {
           "src": "fig/c4/C4-440.33-the-sum.svg",
           "alt": "Worksheet diagram: two condensing units on one circuit — the 28 A compressor at 125 percent gives 35 A, the 22 A unit adds at 100 percent, for a 57 A minimum conductor ampacity.",
-          "caption": "440.33 — Largest compressor × 125%, the rest at 100%: 35 + 22 = 57 A.",
+          "caption": "440.33 — Every machine at 100%, plus 25% of the highest: 28 + 22 + 7 = 57 A.",
           "w": 900,
           "h": 1180
         }
@@ -13517,7 +13521,7 @@
         "No disconnecting means for the ungrounded battery conductors, or the disconnect is out of sight of the bank.",
         "Non-lead-acid batteries installed with no listing (480.3).",
         "Interconnection lugs loose or torqued by feel on a bank that can deliver thousands of amps of fault current (480.12).",
-        "Battery disconnect unlabeled: no nominal voltage or available short-circuit current marking (480.7(D))."
+        "Battery disconnect unlabeled: no nominal voltage or available short-circuit current marking (480.7)."
       ],
       "tables": [
         {
@@ -13592,7 +13596,7 @@
         {
           "src": "fig/c4/C4-ART-480-480-7d.svg",
           "alt": "Diagram for 480.7(D) (Battery disconnect unlabeled) on the page 'Storage batteries — article intro': Battery disconnect unlabeled: no nominal voltage or available short-circuit current marking (480.7(D)).",
-          "caption": "480.7(D) — Battery disconnect unlabeled",
+          "caption": "480.7 — Battery disconnect unlabeled",
           "w": 900,
           "h": 514
         },
@@ -13789,7 +13793,7 @@
           "nec_ref": "480.7"
         },
         {
-          "question": "The marking at a battery disconnect under 480.7(D) must show:",
+          "question": "The marking at a battery disconnect under 480.7 must show:",
           "choices": [
             "The battery brand and install date",
             "Nominal voltage and the maximum available short-circuit current, with its calculation date",
@@ -13798,13 +13802,14 @@
           ],
           "answer_index": 1,
           "explain_plain": "The disconnect is marked with the nominal voltage and the maximum available short-circuit current, dated like the service marking in 110.24.",
-          "nec_ref": "480.7(D)"
+          "nec_ref": "480.7"
         }
       ],
       "edition_note": "No NEC 2023 change found for this page in the public 2023 change sources reviewed.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "code_refs": [
         "480.7(A)",
         "480.7(B)",
+        "480.7(C)",
         "480.7(D)",
         "Article 100 (in sight)"
       ],

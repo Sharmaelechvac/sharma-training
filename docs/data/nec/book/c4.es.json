@@ -740,8 +740,16 @@
               "8 A"
             ],
             [
+              "14 AWG",
+              "17 A"
+            ],
+            [
               "12 AWG",
               "23 A"
+            ],
+            [
+              "10 AWG",
+              "28 A"
             ]
           ]
         }
@@ -4344,7 +4352,7 @@
       "article": "408",
       "section": "408.36",
       "title": "El tablero mismo debe estar protegido",
-      "plain_explanation": "La sección 408.36 exige que un tablero esté protegido por un dispositivo contra sobrecorriente con capacidad no mayor que la capacidad del tablero, ubicado en el tablero o en cualquier punto antes de él, del lado de la alimentación. En palabras simples, un tablero de 100 A no puede estar detrás de un interruptor de 200 A solo porque los cables del alimentador son grandes. El bus tiene su propio límite y algo debe hacerlo cumplir. Las excepciones son estrechas:\n• Excepción N.º 1: equipo de acometida con múltiples medios de desconexión bajo 230.71 (el caso de bus dividido); con tres o más principales, no pueden alimentar una segunda estructura de bus.\n• Excepción N.º 2: dos interruptores principales o dos juegos de fusibles del lado de la alimentación con una capacidad combinada no mayor que la del tablero — y no más de 42 dispositivos contra sobrecorriente en el tablero, contando un interruptor de 2 polos como dos y uno de 3 polos como tres.\n• Excepción N.º 3: tableros existentes usados como equipo de acometida para una ocupación residencial individual.\nUn tablero alimentado desde un transformador bajo 240.21(C) recibe su protección del lado secundario — en un gabinete separado antes del tablero, o en el tablero mismo (408.36(B)).",
+      "plain_explanation": "La sección 408.36 exige que un tablero esté protegido por un dispositivo contra sobrecorriente con capacidad no mayor que la capacidad del tablero, ubicado en el tablero o en cualquier punto antes de él, del lado de la alimentación. En palabras simples, un tablero de 100 A no puede estar detrás de un interruptor de 200 A solo porque los cables del alimentador son grandes. El bus tiene su propio límite y algo debe hacerlo cumplir. Las excepciones son estrechas:\n• Excepción N.º 1: dos interruptores principales o dos juegos de fusibles del lado de la alimentación con una capacidad combinada no mayor que la del tablero — y no más de 42 dispositivos contra sobrecorriente en el tablero, contando un interruptor de 2 polos como dos y uno de 3 polos como tres. Esta excepción no aplica al equipo de acometida.\n• Excepción N.º 2: tableros existentes usados como equipo de acometida para una ocupación residencial individual.\nEl viejo arreglo de acometida de bus dividido no es una excepción de 408.36 en el código de 2020: la 230.71(B) ya no permite múltiples desconexiones de acometida en un solo gabinete, así que un tablero de dos principales no puede servir como equipo de acometida.\nUn tablero alimentado desde un transformador bajo 240.21(C) recibe su protección del lado secundario — en un gabinete separado antes del tablero, o en el tablero mismo (408.36(B)).",
       "on_the_job": "Cuando instale un subtablero, revise tres números juntos: capacidad del bus del tablero, ampacidad del conductor del alimentador y el interruptor que lo alimenta. El límite aplicable más pequeño manda. Registre los tres en el programa de tablero para el archivo de la oficina. La costumbre de Sharma en comercial ligero: un subtablero Siemens de 100 A recibe un interruptor de alimentador de 100 A aunque los conductores del alimentador puedan llevar más — el interruptor protege el bus, no solo el cable.",
       "sharma_note": "",
       "figure_idea": "",
@@ -4373,15 +4381,11 @@
           ],
           "rows": [
             [
-              "Exc. 1 — equipo de acometida",
-              "Múltiples según 230.71 (bus dividido); 3+ principales no alimentan un 2.º bus"
+              "Exc. 1 — dos principales",
+              "Dos interruptores/juegos de fusibles del lado de la alimentación; capacidad combinada ≤ la del tablero; máx. 42 dispositivos; no es equipo de acometida"
             ],
             [
-              "Exc. 2 — dos principales",
-              "Dos interruptores/juegos de fusibles; capacidad combinada ≤ la del tablero; máx. 42 dispositivos"
-            ],
-            [
-              "Exc. 3 — residencial existente",
+              "Exc. 2 — residencial existente",
               "Tablero existente usado como equipo de acometida para una residencia"
             ]
           ]
@@ -4412,7 +4416,7 @@
         {
           "src": "fig/c4/C4-408.36-230-71.svg",
           "alt": "Diagrama de 230.71 (Excepción N.º 1) en la página 'El tablero mismo debe estar protegido': Excepción N.º 1: equipo de acometida con múltiples medios de desconexión bajo 230.71 (el caso de bus dividido); con tres o más principales, no pueden alimentar ",
-          "caption": "230.71 — Excepción N.º 1",
+          "caption": "230.71 — por qué la excepción de dos principales se detiene en la acometida",
           "w": 900,
           "h": 832
         },
@@ -4450,7 +4454,7 @@
           "nec_ref": "408.36"
         },
         {
-          "question": "Bajo la Excepción N.º 2 (dos principales), un tablero puede contener no más de:",
+          "question": "Bajo la Excepción N.º 1 (dos principales), un tablero puede contener no más de:",
           "choices": [
             "30 dispositivos contra sobrecorriente",
             "42 dispositivos contra sobrecorriente",
@@ -4459,7 +4463,7 @@
           ],
           "answer_index": 1,
           "explain_plain": "42, contando un interruptor de 2 polos como dos dispositivos y uno de 3 polos como tres.",
-          "nec_ref": "408.36 Exc. 2"
+          "nec_ref": "408.36 Exc. 1"
         }
       ],
       "code_refs": [
@@ -4483,7 +4487,7 @@
         }
       ],
       "rich": 1,
-      "exam_trap": "La trampa: «el alimentador es cable de 200 A, así que un interruptor de 200 A antes de un tablero de 100 A está bien — el cable está protegido». El cable sí; el tablero no. La sección 408.36 protege el tablero a su propia capacidad. La trampa inversa es declarar violación todo servicio de bus dividido — el arreglo de múltiples desconexiones de 230.71 es la Excepción N.º 1, no un defecto."
+      "exam_trap": "La trampa: «el alimentador es cable de 200 A, así que un interruptor de 200 A antes de un tablero de 100 A está bien — el cable está protegido». El cable sí; el tablero no. La sección 408.36 protege el tablero a su propia capacidad. La trampa inversa es buscar la excepción de dos principales en una acometida: en el código de 2020 la Excepción N.º 1 es para equipos que no son de acometida — la 230.71(B) ya no permite múltiples desconexiones de acometida en un solo gabinete."
     },
     {
       "id": "C4-408.41",
@@ -5520,7 +5524,7 @@
       "section": "410.68",
       "title": "Conductores a menos de 3 in. de un balastro o driver (410.68)",
       "plain_explanation": "La sección 410.68 protege el cableado de alimentadores y circuitos derivados del calor del balastro, y el texto de 2020 lo plantea como una regla de temperatura, no como una lista de tipos de conductor: los conductores a menos de 3 in. de un balastro, driver LED, fuente de alimentación o transformador deben tener un aislamiento con clasificación de temperatura no menor de 90 °C — a menos que alimenten una luminaria marcada como apta para una temperatura de aislamiento diferente.\n• Las 3 in. se miden desde la fuente de calor, no desde la carcasa de la luminaria: un látigo que cae sobre el driver está dentro de la regla aunque la luminaria sea grande.\n• La mayoría del cable moderno ya cumple la prueba — THHN, THWN-2 y XHHW-2 son aislamientos de 90 °C. La verificación es la clasificación impresa en el aislamiento, no el nombre del tipo; los aislamientos viejos de 60 °C y 75 °C (TW, THW) no la cumplen.\n• El cableado de fábrica dentro de una luminaria listada es asunto de la certificación del fabricante, no de esta sección; 410.68 rige los conductores de alimentador y de circuito derivado instalados en campo.",
-      "on_the_job": "En un retrofit LED, revise el látigo antes de subir la luminaria: conductores THHN en flex desde la caja del techo hasta el compartimento del driver están bien — el THHN es un tipo nombrado. La falla que hay que cazar es la cola vieja de NM que alguien dejó sobre el balastro original y quedó en su sitio durante el retrofit; queda a menos de 3 in. del driver nuevo y su aislamiento no tiene la capacidad para ese lugar. Vuelva a terminarla en una caja fuera de la luminaria y entre con un látigo de THHN.",
+      "on_the_job": "En un retrofit LED, revise el látigo antes de subir la luminaria: la clasificación de aislamiento impresa en los conductores es toda la prueba — 90 °C o más a menos de 3 in. del driver. La falla que hay que cazar es el cableado viejo de 60 °C o 75 °C tendido sobre el balastro original y dejado en su sitio durante el retrofit. Vuelva a terminarlo en una caja fuera de la luminaria y entre con un látigo de un tipo de 90 °C.",
       "sharma_note": "",
       "figure_idea": "Corte de un troffer con un halo de 3 pulgadas alrededor del driver: látigo de THHN desviado, cola de NM detenida en una caja fuera de la luminaria.",
       "related_ids": [
@@ -5535,11 +5539,11 @@
       "rich": 1,
       "why_it_exists": "Un balastro o driver trabaja caliente durante toda la vida de la luminaria, y el aislamiento envejece con el calor: años de cocción a una temperatura para la que el aislamiento nunca fue clasificado lo dejan quebradizo y agrietado, dentro de una luminaria de metal, en un circuito que nadie abre hasta que algo falla. La regla de las 3 pulgadas mantiene fuera de la zona caliente el cableado que nunca fue construido para ese calor, u obliga a que el que entra tenga la capacidad para soportarlo.",
       "inspection_fails": [
-        "Cable NM terminado dentro de una luminaria a menos de 3 in. del balastro o del driver LED (410.68).",
+        "Conductores con aislamiento clasificado por debajo de 90 °C terminados a menos de 3 in. de un balastro o driver LED (410.68).",
         "Conductores de circuito derivado tendidos sobre un driver de reemplazo durante un retrofit LED.",
-        "Conductores dentro de la zona de 3 pulgadas que no son ninguno de los tipos nombrados en 410.68 ni llevan marcado de 90 °C."
+        "Conductores dentro de la zona de 3 pulgadas cuya clasificación de aislamiento nunca se verificó contra el piso de 90 °C."
       ],
-      "exam_trap": "La respuesta trampa es que el THHN no cumple la regla porque «la luminaria está caliente». El THHN es uno de los tipos que la 410.68 nombra — cumple. La falla es el conductor que no está en la lista ni está marcado para 90 °C, clásicamente la cola de NM terminada dentro de la luminaria.",
+      "exam_trap": "La respuesta trampa es que el THHN no cumple la regla porque «la luminaria está caliente». El THHN cumple — no porque la 410.68 lo nombre (la sección no nombra tipos de conductor), sino porque su aislamiento está clasificado a 90 °C. La falla es el conductor cuyo aislamiento está clasificado por debajo de 90 °C, clásicamente la cola vieja de 60 °C o 75 °C terminada dentro de la luminaria.",
       "tables": [
         {
           "caption": "410.68 — cableado dentro de la zona de 3 pulgadas",
@@ -5567,7 +5571,7 @@
         {
           "src": "fig/c4/C4-410.68-3-inch-zone.svg",
           "alt": "Corte de un troffer: una zona dorada de 3 pulgadas alrededor del driver LED, un cable THHN que entra a la zona desde una caja de conexiones, y un cable NM detenido fuera del equipo.",
-          "caption": "410.68 — Dentro de 3 in. del driver, solo corren los tipos nombrados o marcados 90°C.",
+          "caption": "410.68 — Dentro de 3 in. del driver, solo corren conductores con aislamiento clasificado a 90 °C o más, salvo que la luminaria esté marcada para otra temperatura.",
           "w": 900,
           "h": 1260
         }
@@ -5749,7 +5753,7 @@
       "article": "410",
       "section": "410.130(G)",
       "title": "Desconexión del balastro — luminarias fluorescentes (410.130(G))",
-      "plain_explanation": "La sección 410.130(G) exige un medio de desconexión para las luminarias fluorescentes en lugares interiores que no sean viviendas ni estructuras accesorias asociadas, cuando la luminaria usa lámparas de doble extremo (tubos) y contiene un balastro al que se le puede dar servicio en su sitio.\n• La desconexión abre todos los conductores que alimentan el balastro, incluido el conductor puesto a tierra, de modo que el cambio de balastro se hace con la luminaria muerta.\n• Está ubicada con la luminaria: una desconexión interna dentro de la luminaria, o una externa sobre la luminaria o a la vista de ella, de manera que quien cambia el balastro la controla. El enchufe naranja de dos piezas que se vende para este trabajo (Ideal PowerPlug y similares) es la forma común.\n• Solo lámparas de doble extremo: la regla apunta a las luminarias de tubo cuyos balastros reciben servicio en su sitio — el clásico troffer y la luminaria lineal comercial.\n• Las luminarias existentes quedan alcanzadas en el próximo cambio de balastro: cuando se cambia un balastro en una luminaria sin desconexión, se instala una entonces. Los terminales del lado de línea de la desconexión van protegidos.\n• Cuatro excepciones: no se exige desconexión para luminarias en ubicaciones peligrosas (clasificadas); ninguna para luminarias que proveen la iluminación de emergencia exigida por 700.16; una luminaria de cordón y enchufe puede usar su enchufe accesible o conector separable como desconexión; y donde varias luminarias comparten un diseño cuyo encendido no puede dejar el espacio en oscuridad total, no cada luminaria necesita la suya.",
+      "plain_explanation": "La sección 410.130(G) exige un medio de desconexión para las luminarias fluorescentes en lugares interiores que no sean viviendas ni estructuras accesorias asociadas, cuando la luminaria usa lámparas de doble extremo (tubos) y contiene un balastro al que se le puede dar servicio en su sitio.\n• La desconexión abre todos los conductores que alimentan el balastro, incluido el conductor puesto a tierra, de modo que el cambio de balastro se hace con la luminaria muerta.\n• Está ubicada con la luminaria: una desconexión interna dentro de la luminaria, o una externa sobre la luminaria o a la vista de ella, de manera que quien cambia el balastro la controla. El enchufe naranja de dos piezas que se vende para este trabajo (Ideal PowerPlug y similares) es la forma común.\n• Solo lámparas de doble extremo: la regla apunta a las luminarias de tubo cuyos balastros reciben servicio en su sitio — el clásico troffer y la luminaria lineal comercial.\n• Las luminarias existentes quedan alcanzadas en el próximo cambio de balastro: cuando se cambia un balastro en una luminaria sin desconexión, se instala una entonces. Los terminales del lado de línea de la desconexión van protegidos.\n• Cinco excepciones: no se exige desconexión para luminarias en ubicaciones peligrosas (clasificadas) (Excepción N.º 1); ninguna para luminarias que proveen la iluminación de emergencia exigida por 700.16 (Excepción N.º 2); una luminaria de cordón y enchufe puede usar su enchufe accesible o conector separable como desconexión (Excepción N.º 3); ninguna en establecimientos industriales con acceso público restringido, donde solo personas calificadas dan servicio a las luminarias bajo procedimientos escritos (Excepción N.º 4); y donde varias luminarias comparten un diseño cuyo encendido no puede dejar el espacio en oscuridad total, no cada luminaria necesita la suya (Excepción N.º 5).",
       "on_the_job": "Cambio de balastro en una oficina ocupada: la desconexión tipo PowerPlug del troffer se separa, la luminaria queda muerta en el balastro y el cambio se hace sin apagar toda la fila de luces ni trabajar el balastro energizado. En una llamada de servicio de Sharma, si una luminaria cubierta no tiene desconexión, el cambio de balastro es el momento de agregarla — el kit de enchufe entra con el balastro nuevo, y el próximo servicio empieza muerto por diseño.",
       "sharma_note": "",
       "figure_idea": "Troffer con el enchufe naranja de desconexión separado junto al balastro, con todos los conductores del balastro abiertos.",
@@ -5796,7 +5800,7 @@
             ],
             [
               "Excepciones",
-              "Ubicaciones peligrosas (clasificadas); iluminación de emergencia de 700.16; cordón y enchufe (el enchufe es la desconexión); diseños de varias luminarias que no pueden dejar el espacio en oscuridad total"
+              "Ubicaciones peligrosas (clasificadas); iluminación de emergencia de 700.16; cordón y enchufe (el enchufe es la desconexión); establecimientos industriales con acceso público restringido, solo personas calificadas, procedimientos escritos; diseños de varias luminarias que no pueden dejar el espacio en oscuridad total"
             ],
             [
               "Luminarias existentes",
@@ -6909,7 +6913,7 @@
       "section": "422.16(B)(2)",
       "title": "Cordón y enchufe para lavavajillas empotrados y compactadores de basura (422.16(B)(2))",
       "plain_explanation": "La sección 422.16(B)(2) permite que un lavavajillas empotrado o un compactador de basura se conecte con cordón y enchufe en vez de cableado fijo, bajo condiciones:\n• El receptáculo se ubica en el espacio adyacente al espacio que ocupa el aparato — para un lavavajillas, el gabinete del fregadero de al lado, no la cavidad propia del lavavajillas. El enchufe queda alcanzable después de instalada la máquina.\n• El receptáculo permanece accesible.\n• El cordón del lavavajillas no mide menos de 3 ft ni más de 6.5 ft, medido desde la cara del enchufe hasta el plano trasero del aparato. El cordón del compactador de basura es más corto: de 3 ft a 4 ft, medido de la misma manera.\n• Donde el cordón pasa por una abertura — la pared del gabinete entre el lavavajillas y el gabinete del fregadero — queda protegido contra daños por un buje, una arandela pasacables (grommet) u otro medio aprobado (422.16(B)(2)(5)).\n• El cordón es uno identificado para el propósito — manda el kit de cordón del fabricante del aparato o sus instrucciones — y termina en un enchufe con puesta a tierra; el enchufe y el receptáculo sirven como medio de desconexión del aparato.\n• El circuito del lavavajillas sigue necesitando su protección GFCI (210.8(D)) y su dimensionamiento de circuito derivado según 422.10 — la conexión con cordón cambia el método de conexión, no las reglas del circuito.",
-      "on_the_job": "Estándar de rough-in de Sharma para un lavavajillas: el receptáculo va en el gabinete base del fregadero, junto al espacio del lavavajillas, en el circuito del lavavajillas, con protección GFCI, y el kit de cordón va en la lista de trim. Las dos fallas que esto previene: un receptáculo enterrado justo detrás del lavavajillas donde el enchufe nunca se puede alcanzar, y una máquina cableada fija sin ninguna historia de desconexión local. Fotografíe la ubicación del receptáculo en el rough-in; en el trim, el largo del cordón (3 a 4 ft) se verifica contra el recorrido real, no se supone.",
+      "on_the_job": "Estándar de rough-in de Sharma para un lavavajillas: el receptáculo va en el gabinete base del fregadero, junto al espacio del lavavajillas, en el circuito del lavavajillas, con protección GFCI, y el kit de cordón va en la lista de trim. Las dos fallas que esto previene: un receptáculo enterrado justo detrás del lavavajillas donde el enchufe nunca se puede alcanzar, y una máquina cableada fija sin ninguna historia de desconexión local. Fotografíe la ubicación del receptáculo en el rough-in; en el trim, el largo del cordón (3 a 6.5 ft para el lavavajillas; 3 a 4 ft para un compactador) se verifica contra el recorrido real, no se supone.",
       "sharma_note": "",
       "figure_idea": "Elevación del gabinete base del fregadero: espacio del lavavajillas a la izquierda, receptáculo en el gabinete adyacente, cordón mostrado a 3–4 ft con el enchufe alcanzable.",
       "related_ids": [
@@ -6926,7 +6930,7 @@
       "why_it_exists": "Un lavavajillas empotrado tiene que salir para servicio, y la persona que lo saca necesita una forma de dejarlo muerto que no dependa de encontrar el interruptor correcto en un tablero desconocido. El cordón y el enchufe en el gabinete de al lado son esa desconexión — pero solo si el enchufe realmente se puede alcanzar, por eso el receptáculo está desterrado de detrás de la máquina.",
       "inspection_fails": [
         "Receptáculo instalado justo detrás del lavavajillas, inalcanzable una vez puesta la máquina (422.16(B)(2)).",
-        "Cordón de lavavajillas de menos de 3 ft o más de 4 ft.",
+        "Cordón de lavavajillas de menos de 3 ft o más de 6.5 ft.",
         "Lavavajillas de cordón y enchufe en un circuito sin protección GFCI (210.8(D)).",
         "Enchufe sin puesta a tierra en un aparato conectado con cordón que no está listado como de doble aislamiento."
       ],
@@ -6941,7 +6945,7 @@
           "rows": [
             [
               "Receptáculo",
-              "En el espacio adyacente al aparato — nunca detrás de él"
+              "Lavavajillas: en el espacio adyacente — nunca detrás de él; compactador: su propio espacio o el adyacente"
             ],
             [
               "Acceso al receptáculo",
@@ -6949,7 +6953,7 @@
             ],
             [
               "Cordón del lavavajillas",
-              "3 ft mín. a 4 ft máx., de la cara del enchufe al plano trasero del aparato"
+              "3 ft mín. a 6.5 ft máx., de la cara del enchufe al plano trasero del aparato"
             ],
             [
               "Enchufe",
@@ -10135,17 +10139,17 @@
             ],
             [
               "5",
-              "—",
+              "56",
               "28"
             ],
             [
               "7-1/2",
-              "—",
+              "80",
               "40"
             ],
             [
               "10",
-              "—",
+              "100",
               "50"
             ]
           ]
@@ -11092,7 +11096,7 @@
         {
           "src": "fig/c4/C4-440.22-mocp-scale.svg",
           "alt": "Barra de escala de 0 a 50 amperios para un compresor con corriente de carga nominal de 20 amperios: por debajo de 25 amperios está bajo el piso del 125 por ciento, de 25 a 35 amperios es la ventana normal, de 35 a 45 amperios se permite solo si el 175 por ciento no arranca el compresor, y por encima de 45 amperios se pasa el tope del 225 por ciento.",
-          "caption": "La ventana del MOCP: piso al 125%, máximo estándar al 175%, tope duro al 225%.",
+          "caption": "La ventana del MOCP: sin piso — máximo estándar al 175%, tope duro al 225%. El número de 125% pertenece al dimensionamiento de conductores de 440.32.",
           "w": 900,
           "h": 1140
         },
@@ -11273,7 +11277,7 @@
       "section": "440.33",
       "title": "Conductores para varios motocompresores (440.33)",
       "plain_explanation": "La sección 440.33 dimensiona los conductores cuando un circuito alimenta dos o más motocompresores herméticos, o un grupo de motocompresores con otros motores. La ampacidad de los conductores no es menor que la suma de:\n• 100 por ciento de la corriente de carga nominal o de la corriente de selección de circuito derivado, la que sea mayor, de cada motocompresor, más\n• 100 por ciento de la corriente de plena carga de cada otro motor, más\n• 25 por ciento de la máquina de mayor clasificación del grupo — motocompresor o motor, la que sea mayor.\nNo existe en 440.33 ninguna línea de 125 por ciento sobre la mayor; el recargo de 25 por ciento sobre la máquina mayor es el único factor. Ejemplo trabajado: dos unidades condensadoras comparten un alimentador, corrientes de carga nominal de 28 A y 22 A. Ampacidad de los conductores: 28 + 22 = 50 A, más el 25 por ciento de la mayor (28 × 0.25 = 7 A), igual a 57 A mínimo.\nUna excepción importa en plantas: donde el circuito está enclavado de modo que una segunda máquina o grupo no puede arrancar ni funcionar a la vez, los conductores se dimensionan desde la máquina o grupo mayor que puede operar en un momento dado (Excepción N.º 1).",
-      "on_the_job": "Esta es la cuenta detrás de un par de condensadoras o de un sistema multi-head alimentado desde un circuito, y detrás de revisar el alimentador de un ingeniero en un trabajo comercial pequeño. Fotografíe ambas placas, tome el RLC mayor al 125 por ciento, sume el resto al 100 por ciento y escriba el total en el registro del trabajo junto al tamaño de conductor realmente instalado. Si las dos unidades se separaran después en circuitos distintos, cada una vuelve a la regla de máquina única de 440.32.",
+      "on_the_job": "Esta es la cuenta detrás de un par de condensadoras o de un sistema multi-head alimentado desde un circuito, y detrás de revisar el alimentador de un ingeniero en un trabajo comercial pequeño. Fotografíe ambas placas, tome cada máquina al 100 por ciento, añada el 25 por ciento de la clasificación mayor del grupo y escriba la suma en el registro del trabajo junto al tamaño de conductor realmente instalado. Si las dos unidades se separaran después en circuitos distintos, cada una vuelve a la regla de máquina única de 440.32.",
       "sharma_note": "",
       "figure_idea": "Hoja de cálculo de alimentador para dos condensadoras: RLC mayor × 1.25, más el segundo al 100%, sumados contra la línea de ampacidad del conductor.",
       "related_ids": [
@@ -11314,14 +11318,14 @@
               "+25% de su clasificación"
             ]
           ],
-          "note": "Ejemplo trabajado: compresores de 28 A y 22 A → 35 + 22 = 57 A de ampacidad mínima de conductores."
+          "note": "Ejemplo trabajado: compresores de 28 A y 22 A → 28 + 22 + 7 = 57 A de ampacidad mínima de conductores."
         }
       ],
       "figures": [
         {
           "src": "fig/c4/C4-440.33-the-sum.svg",
           "alt": "Diagrama de cálculo: dos unidades condensadoras en un circuito — el compresor de 28 A al 125 por ciento da 35 A, la unidad de 22 A suma al 100 por ciento, para una ampacidad mínima del conductor de 57 A.",
-          "caption": "440.33 — El compresor mayor × 125%, los demás al 100%: 35 + 22 = 57 A.",
+          "caption": "440.33 — Todas las máquinas al 100%, más el 25% de la mayor: 28 + 22 + 7 = 57 A.",
           "w": 900,
           "h": 1180
         }
@@ -13517,7 +13521,7 @@
         "No hay medio de desconexión para los conductores no puestos a tierra de la batería, o la desconexión está fuera de la vista del banco.",
         "Baterías que no son de plomo-ácido instaladas sin listado (480.3).",
         "Terminales de interconexión flojas o apretadas al tanteo en un banco que puede entregar miles de amperios de corriente de falla (480.12).",
-        "Desconexión de batería sin etiqueta: sin marcado de voltaje nominal ni de corriente de cortocircuito disponible (480.7(D))."
+        "Desconexión de batería sin etiqueta: sin marcado de voltaje nominal ni de corriente de cortocircuito disponible (480.7)."
       ],
       "tables": [
         {
@@ -13592,7 +13596,7 @@
         {
           "src": "fig/c4/C4-ART-480-480-7d.svg",
           "alt": "Diagrama de 480.7(D) (Desconexión de batería sin etiqueta) en la página 'Baterías de almacenamiento — introducción al artículo': Desconexión de batería sin etiqueta: sin marcado de voltaje nominal ni de corriente de cortocircuito disponible (480.7(D)).",
-          "caption": "480.7(D) — Desconexión de batería sin etiqueta",
+          "caption": "480.7 — Desconexión de batería sin etiqueta",
           "w": 900,
           "h": 514
         },
@@ -13789,7 +13793,7 @@
           "nec_ref": "480.7"
         },
         {
-          "question": "El marcado en una desconexión de batería según 480.7(D) debe mostrar:",
+          "question": "El marcado en una desconexión de batería según 480.7 debe mostrar:",
           "choices": [
             "La marca de la batería y la fecha de instalación",
             "El voltaje nominal y la corriente máxima de cortocircuito disponible, con su fecha de cálculo",
@@ -13798,13 +13802,14 @@
           ],
           "answer_index": 1,
           "explain_plain": "La desconexión se marca con el voltaje nominal y la corriente máxima de cortocircuito disponible, con fecha, como el marcado del servicio en 110.24.",
-          "nec_ref": "480.7(D)"
+          "nec_ref": "480.7"
         }
       ],
       "edition_note": "CAMBIO NEC 2023:\nNo se encontró ningún cambio del NEC 2023 para esta página en las fuentes públicas de cambios de 2023 revisadas.\nEl FBC 9.ª Ed. adopta el NEC 2023 para los permisos solicitados a partir del 31 de diciembre de 2026; los permisos solicitados hasta el 30 de diciembre de 2026 se rigen por la regla del NEC 2020 anterior.",
       "code_refs": [
         "480.7(A)",
         "480.7(B)",
+        "480.7(C)",
         "480.7(D)",
         "Article 100 (in sight)"
       ],
