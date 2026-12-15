@@ -321,7 +321,7 @@
       "article": "700",
       "section": "700.4",
       "title": "Capacity and rating — emergency systems",
-      "plain_explanation": "Emergency equipment has to be suitable for the fault current available where it connects — gear that cannot safely carry or interrupt the fault it may see does not belong on a life-safety system. The system also has to have enough capacity for its emergency load, figured under Article 220 or by another method the AHJ approves.\n• Capacity means every emergency load that operates at the same time, carried together.\n• There is no user-selects-the-load shortcut here, the way there is for a manual optional standby system. On an emergency system the loads are fixed by the life-safety design, not picked at the switch.\n• Selective coordination of the emergency overcurrent devices is a separate requirement, covered at 700.32.\n• One source may carry all three tiers (700.4(B)): a single alternate source is permitted to supply emergency, legally required standby and optional standby loads together, provided the transfer equipment does the sorting — automatic selective load pickup and load shedding, so the emergency loads are served first, legally required loads next, and optional loads last. Where it is shown the source has adequate capacity for everything at once, the pickup-and-shedding scheme is not required. Peak load shaving is also permitted, with the load-control equipment doing the trimming.",
+      "plain_explanation": "Emergency equipment has to be suitable for the fault current available where it connects — gear that cannot safely carry or interrupt the fault it may see does not belong on a life-safety system. The system also has to have enough capacity for its emergency load, figured under Article 220 or by another method the AHJ approves.\n• Capacity means every emergency load that operates at the same time, carried together.\n• There is no user-selects-the-load shortcut here, the way there is for a manual optional standby system. On an emergency system the loads are fixed by the life-safety design, not picked at the switch.\n• Selective coordination of the emergency overcurrent devices is a separate requirement, covered at 700.32.\n• One source may carry all three tiers (700.4(C)): a single alternate source is permitted to supply emergency, legally required standby and optional standby loads together, provided the transfer equipment does the sorting — automatic selective load pickup and load shedding, so the emergency loads are served first, legally required loads next, and optional loads last. Where it is shown the source has adequate capacity for everything at once, the pickup-and-shedding scheme is not required. Peak load shaving is also permitted, with the load-control equipment doing the trimming.",
       "on_the_job": "Take a two-story professional building in Winter Garden where the AHJ classes the egress system as emergency. The emergency loads are egress lighting at 6.4 kVA, exit signs at 0.5 kVA and the fire alarm system at 0.9 kVA — 7.8 kVA that all runs together, with nothing the user can shed. Run the Article 220 calculation before anyone promises a generator size, and check the fault-current rating on the transfer gear against the service: the marked rating has to cover the fault current available where the gear connects. If the quoted generator cannot carry the 7.8 kVA, that conversation happens at the quote, not at the first outage.",
       "sharma_note": "",
       "figure_idea": "",
@@ -439,7 +439,7 @@
         "700.4",
         "Article 220",
         "700.32",
-        "700.4(B)"
+        "700.4(C)"
       ],
       "uncertain": [],
       "rich_sources": [],
@@ -599,8 +599,8 @@
       "article": "700",
       "section": "700.6",
       "title": "Signals — the emergency system announces its own trouble",
-      "plain_explanation": "An emergency system that fails quietly is worse than one that was never installed, so 700.6 requires signals — audible and visual, where practicable — that report the system's health to a point where somebody will actually see them:\n• Derangement (700.6(A)): a signal that the alternate source or its supporting equipment is malfunctioning or out of order.\n• Carrying load (700.6(B)): a signal that the alternate source is carrying load — the building is on emergency power.\n• Battery charger (700.6(C)): where a battery charger serves the system, a signal that the charger has failed.\n• Ground fault (700.6(D)): on a solidly grounded wye emergency system over 150 volts to ground whose circuit-protective devices are rated 1000 amperes or more — the 480Y/277 generator with a big main is the everyday case — a signal has to indicate when a ground fault occurs. The sensor sits at, or ahead of, the main system disconnecting means for the emergency source, the signal devices are set for a ground-fault current of not more than 1200 amperes, and instructions for responding to the signal are posted at or near the sensor.\nThe signals land where the section puts them — at the source or at another approved, regularly attended location — not on a panel nobody opens.",
-      "on_the_job": "On a Lake Nona outpatient clinic, Sharma lands the generator annunciator at the attended front desk, not in the electrical room: derangement, carrying-load and charger-failure lamps where the staff who work the building can see them, and the ground-fault indication for the 480Y/277 set wired with its sensor on the line side of the generator disconnect. The response instructions are posted with the annunciator — a lamp nobody knows how to answer is decoration, and 700.6(D) treats the instructions as part of the requirement.",
+      "plain_explanation": "An emergency system that fails quietly is worse than one that was never installed, so 700.6 requires signals — audible and visual, where practicable — that report the system's health to a point where somebody will actually see them:\n• Derangement (700.6(A)): a signal that the alternate source or its supporting equipment is malfunctioning or out of order.\n• Carrying load (700.6(B)): a signal that the alternate source is carrying load — the building is on emergency power.\n• Battery charger (700.6(C)): where a battery charger serves the system, a signal that the charger has failed.\n• Ground fault (700.6(D)): on a solidly grounded wye emergency system over 150 volts to ground whose circuit-protective devices are rated 1000 amperes or more — the 480Y/277 generator with a big main is the everyday case — a signal has to indicate when a ground fault occurs. The sensor sits at, or ahead of, the main system disconnecting means for the emergency source, the signal devices are set for a ground-fault current of not more than 1200 amperes, and instructions for responding to the signal are posted at or near the sensor.\nThe section requires the devices, where practicable — it does not dictate where they are mounted. Good practice lands them where somebody will actually see them, not on a panel nobody opens.",
+      "on_the_job": "On a Lake Nona outpatient clinic, Sharma lands the generator annunciator at the attended front desk, not in the electrical room: derangement, carrying-load and charger-failure lamps where the staff who work the building can see them, and the ground-fault indication for the 480Y/277 set wired with its sensor on the line side of the generator disconnect. The response instructions are posted at the sensor, at the generator disconnect, where 700.6(D) puts them — with a copy at the annunciator, because a lamp nobody knows how to answer is decoration.",
       "sharma_note": "",
       "figure_idea": "",
       "related_ids": [
@@ -615,11 +615,11 @@
       "sharma_rule_ids": [],
       "nec2023_change": [],
       "why_it_exists": "Emergency equipment runs unattended for months at a time. A stuck transfer switch, a dead charger or a silent ground fault announces itself exactly once — during the outage it causes. Signals move that discovery forward to an ordinary Tuesday, when it can still be fixed.",
-      "exam_trap": "The trap answer treats the ground-fault signal of 700.6(D) as ground-fault protection. It is not: 700.31 removes the GFPE requirement for emergency systems, and 700.6(D) puts an indication in its place — the system warns a human instead of tripping itself off. Second trap: 'where practicable' does not make the signals optional decoration; it governs where they can practicably be placed, and the standard installation provides them.",
+      "exam_trap": "The trap answer treats the ground-fault signal of 700.6(D) as ground-fault protection. It is not: 700.31 removes the GFPE requirement for emergency systems, and 700.6(D) puts an indication in its place — the system warns a human instead of tripping itself off. Second trap: 'where practicable' does not make the signals optional decoration; it qualifies whether the devices can practicably be provided at all, and the standard installation provides them.",
       "tables": [],
       "inspection_fails": [
         "No derangement signal for the emergency source — the first indication of failure is the outage itself.",
-        "Annunciator installed in a locked electrical room that is not a regularly attended location.",
+        "Signal devices omitted outright on a claim that providing them was not 'practicable' — 700.6 requires them where practicable.",
         "480Y/277 emergency generator with no ground-fault indication (700.6(D)).",
         "Ground-fault sensor installed on the load side of the generator main disconnect instead of within it or on its line side.",
         "Battery charger failure not signaled on a system that relies on the charger (700.6(C))."
@@ -677,7 +677,7 @@
       "article": "700",
       "section": "700.7",
       "title": "Signs — emergency sources",
-      "plain_explanation": "A sign at the service equipment tells responders and electricians what kind of on-site emergency source the building has and where it is. Nobody should have to hunt through a building during an outage to learn that a second source exists.\n\nThe sign sits at the service equipment and states two things:\n• The type of on-site emergency source\n• Where that source is located\nIt has to be permanent and legible, and it is a different sign from the panel directory — the directory says which loads are emergency; this sign says a second source exists and where to find it. Where the source has its own disconnecting means away from the service, the sign at the service is what lets a responder find and kill both sources.\nThere is a second sign in this section (700.7(B)). Where the emergency source's grounded conductor connects to a grounding electrode conductor at a location away from the source itself, a sign goes at that remote grounding connection identifying all of the emergency and normal sources connected there. It is the sign that keeps the next electrician from lifting a grounding connection that three systems quietly depend on.",
+      "plain_explanation": "A sign at the service equipment tells responders and electricians what kind of on-site emergency source the building has and where it is. Nobody should have to hunt through a building during an outage to learn that a second source exists.\n\nThe sign sits at the service equipment and states two things:\n• The type of on-site emergency source\n• Where that source is located\nIt has to be permanent and legible, and it is a different sign from the panel directory — the directory says which loads are emergency; this sign says a second source exists and where to find it. Where the source has its own disconnecting means away from the service, the sign at the service is what lets a responder find and kill both sources.\nThere is a second sign in this section (700.7(B)) — a warning sign, not a directory. Where removing a grounding or bonding connection inside the normal power source equipment would interrupt the grounding electrode conductor's connection to the emergency source's grounded conductor, a warning sign goes on that normal source equipment: it warns that a shock hazard exists if the grounding electrode conductor or bonding jumper connection is removed while the alternate source is energized, and it complies with 110.21(B). It is the sign that keeps the next electrician from lifting a grounding connection that another system quietly depends on.",
       "on_the_job": "Small medical office in Kissimmee: the emergency generator sits on a pad behind the building, about 60 ft from the service, with its own disconnect at the unit. Letter the sign before final inspection — type of source and where it is: GENERATOR, REAR PAD. Then stand at the service and check that a stranger could walk straight to the source from the words on it, and check the wording against the actual disconnect location before you call the job done. A sign that says 'generator' but not where the generator is has not finished this section's job.",
       "sharma_note": "",
       "figure_idea": "",
@@ -708,7 +708,7 @@
             [
               "Says",
               "Type + location of the emergency source",
-              "Type + location of each standby source"
+              "Type + location of each standby source (on a house: where each source's disconnect or shutdown means is)"
             ],
             [
               "Why",
@@ -746,7 +746,8 @@
         "No sign at the service equipment on a building with an on-site emergency generator.",
         "Sign says 'GENERATOR' with no location — the responder still has to hunt for it.",
         "Paper label taped to the panel, faded and peeling. The sign must be permanent and legible.",
-        "Sign names the source type, but the generator was moved during the job and the sign was never updated."
+        "Sign names the source type, but the generator was moved during the job and the sign was never updated.",
+        "No warning sign at the normal power source equipment where removing a grounding or bonding connection there would cut the emergency source's grounding electrode connection (700.7(B))."
       ],
       "page_quiz": [
         {
@@ -927,7 +928,7 @@
       "article": "700",
       "section": "700.10",
       "title": "Wiring — emergency systems stay identified and apart",
-      "plain_explanation": "Emergency wiring is identified as emergency all the way through:\n• Boxes, enclosures, transfer switches, generators and panels are permanently marked as emergency.\n• Emergency raceways and cables are marked as emergency at intervals not exceeding 25 ft (700.10(A)(2)) — the interval is concrete, not a judgment call.\n• Emergency conductors stay out of enclosures, raceways and cables that carry nonemergency wiring, with only narrow exceptions such as inside transfer equipment.\n• Emergency receptacles are identified by a distinctive color or marking.\nAnd 700.10(D) adds fire protection for emergency feeders in the larger installations it covers: assembly occupancies of 1000 or more persons, buildings over 75 ft high, and educational occupancies with more than 300 occupants. There the feeder is protected by a listed electrical circuit protective system, mineral-insulated cable, concrete encasement, or an approved sprinkler-protected space, as the subsection conditions state.",
+      "plain_explanation": "Emergency wiring is identified as emergency all the way through:\n• Boxes, enclosures, transfer switches, generators and panels are permanently marked as emergency.\n• Emergency raceways and cables are marked as emergency at intervals not exceeding 25 ft (700.10(A)(2)) — the interval is concrete, not a judgment call.\n• Emergency conductors stay out of enclosures, raceways and cables that carry nonemergency wiring, with only narrow exceptions such as inside transfer equipment.\n• Emergency receptacles are identified by a distinctive color or marking.\nAnd 700.10(D) adds fire protection for emergency feeders in the larger installations it covers: assembly occupancies of 1000 or more persons, buildings over 75 ft high, and educational occupancies with more than 300 occupants. There the feeder-circuit wiring has to meet one of the subsection's five conditions: it is installed in a space fully protected by an approved automatic fire protection system; it is protected by a listed electrical circuit protective system with a minimum 2-hour rating; it is a listed fire-resistive cable system with a minimum 2-hour rating; it is protected by a listed fire-rated assembly with a minimum 2-hour rating that contains only emergency circuits; or it is encased in at least 2 in. of concrete.",
       "on_the_job": "Mark it as you install it, not at trim-out from memory. On a Florida church assembly job, the emergency raceway down a 100 ft corridor gets its EMERGENCY marks as the pipe goes up — at intervals of 25 ft or less, that is a mark at least every fourth stick, with no measuring arguments later. If a normal circuit and an emergency circuit want the same raceway, stop — that is the exact mix this section exists to prevent.",
       "sharma_note": "",
       "figure_idea": "Original diagram: two parallel raceway runs, one marked EMERGENCY at intervals and one unmarked, with a red X over a shared junction box.",
@@ -983,7 +984,7 @@
               "More than 300 occupants"
             ]
           ],
-          "note": "In these buildings the emergency feeder gets one of the (D) protections: listed circuit protective system, MI cable, concrete encasement, or an approved sprinkler-protected space."
+          "note": "In these buildings the emergency feeder gets one of the five (D)(1) conditions: sprinkler-protected space, listed electrical circuit protective system (2-hour), listed fire-resistive cable system (2-hour), listed fire-rated assembly (2-hour, emergency circuits only), or 2 in. of concrete."
         }
       ],
       "figures": [
@@ -1673,12 +1674,12 @@
       "sharma_rule_ids": [],
       "nec2023_change": [],
       "why_it_exists": "A dimmer's job is to make light optional and adjustable; an emergency luminaire's job is to be on when everything else fails. Putting the second job through equipment listed only for the first is how a building ends up with a sophisticated control system and a dark exit path.",
-      "exam_trap": "The trap answer is 'the relay panel is listed, so it can control the emergency lights.' Listed as what? 700.23 requires listing for use in emergency systems. The second trap misses the sensing rule: a control system that monitors only its own supply cannot tell a local breaker trip from a building outage — the 2020 text makes it watch a normal-only source other than its own.",
+      "exam_trap": "The trap answer is 'the relay panel is listed, so it can control the emergency lights.' Listed as what? 700.23 requires listing for use in emergency systems. The second trap turns a permission into a mandate: where the system is fed by a normal/emergency source from an upstream transfer switch, the 2020 text permits the bypass sensing to come from a normal-only source upstream of that switch — it does not order every system to monitor a separate source.",
       "tables": [],
       "inspection_fails": [
         "Ordinary (non-emergency-listed) dimmer or relay panel controlling emergency luminaires.",
         "Emergency lights stay dimmed or off when normal power fails because the control system held its last state.",
-        "Control system sensing only its own supply circuit, with no monitoring of a separate normal-only source.",
+        "Dimmer or relay system that cannot energize all of its connected emergency lighting loads on failure of normal power — selective energizing is permitted only where the system stays capable of energizing every connected emergency load.",
         "Emergency control equipment installed but never function-tested on loss of normal power at acceptance."
       ],
       "page_quiz": [
@@ -1691,7 +1692,7 @@
             "Fed from the emergency panel so it never loses power"
           ],
           "answer_index": 1,
-          "explain_plain": "700.23 requires dimmer and relay systems controlling emergency lighting to be listed for emergency use, to energize the emergency lighting on failure of the normal supply, and to monitor a normal-only source other than their own supply.",
+          "explain_plain": "700.23 requires dimmer and relay systems controlling emergency lighting to be listed for emergency use, to energize the emergency lighting on failure of the normal supply, and, where fed from an upstream transfer switch, may take their normal-power sensing from a normal-only source upstream of that switch.",
           "nec_ref": "700.23"
         }
       ],
@@ -1706,7 +1707,7 @@
         {
           "src": "fig/c7/C7-700.23-listed-controls.svg",
           "alt": "Normal power feeding a listed emergency dimmer and relay system through a control supply and a separate normal-only sensing feed, with emergency luminaires below.",
-          "caption": "Dimmer and relay systems on emergency lighting must be listed for emergency systems — and sense a normal-only feed.",
+          "caption": "Dimmer and relay systems on emergency lighting must be listed for emergency systems; the bypass sensing may come from a normal-only feed.",
           "w": 900,
           "h": 1330
         }
@@ -2547,8 +2548,8 @@
       "article": "701",
       "section": "701.7",
       "title": "Signs — legally required standby sources",
-      "plain_explanation": "The sign rules for a legally required standby source sit in two places — and the second one is a warning sign, not the directory-style sign of the emergency article:\n• At the service equipment (701.7(A)): a sign states the type and location of each on-site standby source, so a responder or an electrician learns at the service that a second source exists and where to find it. No sign is required for individual unit equipment [701.12(I)].\n• At the normal power source equipment (701.7(B)): where removing a grounding or bonding connection in that equipment would interrupt the grounding electrode conductor's connection to the alternate source's grounded conductor, a warning sign goes on that equipment: it warns that a shock hazard exists if the grounding electrode conductor or bonding jumper connection is removed while the alternate source is energized. The sign or label complies with 110.21(B).\nThe standby sign is not the panel directory and not the transfer-equipment marking — it is the building-level notice that this premises has a second source, posted where the first source is disconnected.",
-      "on_the_job": "On a Davenport fire-station support building, Sharma's closeout walk includes the signs, not just the switchgear: the service-equipment sign naming the standby generator and its pad location, and the small sign at the grounding electrode connection in the electrical yard identifying both sources tied there. The inspector's comment is the point of the section — 'the next crew finds the second source from the first disconnect.'",
+      "plain_explanation": "The sign rules for a legally required standby source sit in two places — and the second one is a warning sign, not the directory-style sign of the emergency article:\n• At the service equipment (701.7(A)): a sign states the type and location of each on-site standby source, so a responder or an electrician learns at the service that a second source exists and where to find it. No sign is required for individual unit equipment [701.12(J)].\n• At the normal power source equipment (701.7(B)): where removing a grounding or bonding connection in that equipment would interrupt the grounding electrode conductor's connection to the alternate source's grounded conductor, a warning sign goes on that equipment: it warns that a shock hazard exists if the grounding electrode conductor or bonding jumper connection is removed while the alternate source is energized. The sign or label complies with 110.21(B).\nThe standby sign is not the panel directory and not the transfer-equipment marking — it is the building-level notice that this premises has a second source, posted where the first source is disconnected.",
+      "on_the_job": "On a Davenport fire-station support building, Sharma's closeout walk includes the signs, not just the switchgear: the service-equipment sign naming the standby generator and its pad location, and the warning sign at the normal power source equipment — the one that warns against lifting the grounding or bonding connection while the standby source is energized. The inspector's comment is the point of the section — 'the next crew finds the second source from the first disconnect.'",
       "sharma_note": "",
       "figure_idea": "",
       "related_ids": [
@@ -2563,11 +2564,11 @@
       "sharma_rule_ids": [],
       "nec2023_change": [],
       "why_it_exists": "A standby source that nobody knows about is a hazard wearing a convenience's clothes: utility crews, firefighters and the next electrician all plan their work around the sources they can see. The sign at the service is how a source in a yard or a basement announces itself at the one place everyone looks first.",
-      "exam_trap": "The trap answer puts the only sign at the generator itself. 701.7(A) puts the type-and-location sign at the service equipment. Second trap: forgetting the (B) sign — a remote grounding connection that silently serves two sources gets its own identifying sign.",
+      "exam_trap": "The trap answer puts the only sign at the generator itself. 701.7(A) puts the type-and-location sign at the service equipment. Second trap: forgetting the (B) sign — where removing a grounding or bonding connection in the normal source equipment would cut the standby source's grounding electrode connection, that equipment carries the shock-hazard warning sign (701.7(B)).",
       "tables": [],
       "inspection_fails": [
         "No sign at the service equipment identifying the type and location of the on-site standby source (701.7(A)).",
-        "Remote grounding connection serving the standby source with no sign identifying the sources connected there (701.7(B)).",
+        "No warning sign at the normal power source equipment where removing a grounding or bonding connection there would interrupt the standby source's grounding electrode conductor connection (701.7(B)).",
         "Sign placed only at the generator, where a responder at the service disconnect never sees it."
       ],
       "page_quiz": [
@@ -2594,8 +2595,8 @@
       "figures": [
         {
           "src": "fig/c7/C7-701.7-two-signs.svg",
-          "alt": "Site sketch of a legally required standby source: a sign at the service equipment stating the type of standby source and its location, the generator outside in the yard, and a second sign at the remote grounding electrode connection identifying all emergency and normal sources connected there.",
-          "caption": "701.7 — two signs: type and location at the service, all sources at the remote grounding connection.",
+          "alt": "Site sketch of a legally required standby source: a sign at the service equipment stating the type of standby source and its location, the generator outside in the yard, and the warning sign at the normal power source equipment, warning that a shock hazard exists if the grounding electrode conductor or bonding jumper connection is removed while the alternate source is energized.",
+          "caption": "701.7 — two signs: type and location at the service, and the shock-hazard warning at the normal power source equipment.",
           "w": 900,
           "h": 1360
         }
@@ -2721,7 +2722,7 @@
       "rich": 1
     },
     {
-      "plain_explanation": "Legally required standby power has to be available within 60 seconds of the normal supply failing — slower than the 10 seconds of Article 700, far faster than a portable generator someone drags out of a garage. The section lists the permitted source types and their conditions, including on-site fuel for engine-driven sources and battery duty where batteries are the source. One source may also carry optional loads only where capacity is truly there, or where automatic pickup and shedding protect the legally required loads first.\nThe battery duty mirrors the emergency tier: a storage battery source has to supply and maintain the legally required load for at least 1-1/2 hours without the voltage falling below 87-1/2 percent of nominal. This section asks two different questions of a battery system — the 60-second availability clock, and the 90-minute endurance duty — and a system can pass one and fail the other.",
+      "plain_explanation": "Legally required standby power has to be available within 60 seconds of the normal supply failing — slower than the 10 seconds of Article 700, far faster than a portable generator someone drags out of a garage. The section lists the permitted source types and their conditions, including on-site fuel for engine-driven sources and battery duty where batteries are the source. One source may also carry optional loads — under 701.4(C), not this section — only where capacity is truly there, or where automatic pickup and shedding protect the legally required loads first.\nThe battery duty mirrors the emergency tier: a storage battery source has to supply and maintain the legally required load for at least 1-1/2 hours without the voltage falling below 87-1/2 percent of nominal. This section asks two different questions of a battery system — the 60-second availability clock, and the 90-minute endurance duty — and a system can pass one and fail the other.",
       "why_it_exists": "Legally required loads are the ones a law, a code or the AHJ says may not go dark — the building's legal duty to the people inside it. A source that starts late leaves them unprotected in the gap; a battery that fades at 40 minutes fails them in a long outage. Both clocks exist because both failures happen.",
       "on_the_job": "Annual test at a small medical office in Ocala, with a standby set and a battery string carrying the 701 loads. We time the transfer on a pulled meter: power is available in 42 seconds, inside the 60-second clock. Then the battery gets its turn — it has to hold the legally required load for the full 90 minutes without sagging under 87-1/2 percent of nominal voltage. The optional waiting-room circuits ride the same source only because the shedding relay drops them first.",
       "sharma_note": "",
@@ -2754,7 +2755,7 @@
             ],
             [
               "Optional loads",
-              "Only with real capacity, or automatic pickup and shedding that protect the 701 loads first"
+              "Only with real capacity, or automatic pickup and shedding that protect the 701 loads first (701.4(C))"
             ]
           ]
         }
@@ -2776,8 +2777,8 @@
         },
         {
           "src": "fig/c7/C7-701.12-sub-optional-loads.svg",
-          "alt": "701.12 — Optional loads may share the source only with real capacity, or automatic pickup and shedding that protect the legally required loads first.",
-          "caption": "701.12 — Optional loads may share the source only with real capacity, or automatic pickup and shedding that protect the legally required loads first.",
+          "alt": "701.4(C) — Optional loads may share the source only with real capacity, or automatic pickup and shedding that protect the legally required loads first.",
+          "caption": "701.4(C) — Optional loads may share the source only with real capacity, or automatic pickup and shedding that protect the legally required loads first.",
           "w": 900,
           "h": 758
         }
@@ -2817,7 +2818,7 @@
           ],
           "answer_index": 3,
           "explain_plain": "Optional loads are guests on a 701 source: they ride only on real spare capacity, or under a system that sheds them before a 701 load starves.",
-          "nec_ref": "701.12"
+          "nec_ref": "701.4(C)"
         }
       ],
       "code_refs": [
@@ -4370,7 +4371,7 @@
       "article": "702",
       "section": "702.7",
       "title": "Signs — standby sources, and the power inlet sign",
-      "plain_explanation": "Signs close the loop that transfer equipment starts.\n• At service equipment, a sign identifies the type and location of each on-site optional standby source.\n• For a house, the sign sits at the 230.85 emergency disconnect and points to the permanently installed standby source disconnect, or to the means to shut down the prime mover.\n• Where a power inlet is used for a portable generator, a sign at the inlet states which kind of generator system may be connected there: a separately derived (bonded neutral) system only, or a nonseparately derived (floating neutral) system only.\nTwo signs, two different jobs — and the inlet sign cannot be lettered until somebody has checked how the generator's neutral is actually bonded.\nOne more sign lives in this section (702.7(B)), the same one Article 700 requires: where the standby source's grounded conductor connects to a grounding electrode conductor at a location away from the source, a sign at that remote grounding connection identifies all of the emergency and normal sources connected there.",
+      "plain_explanation": "Signs close the loop that transfer equipment starts.\n• At service equipment, a sign identifies the type and location of each on-site optional standby source.\n• For a house, the sign sits at the 230.85 emergency disconnect and points to the permanently installed standby source disconnect, or to the means to shut down the prime mover.\n• Where a power inlet is used for a portable generator, a sign at the inlet states which kind of generator system may be connected there: a separately derived (bonded neutral) system only, or a nonseparately derived (floating neutral) system only.\nTwo signs, two different jobs — and the inlet sign cannot be lettered until somebody has checked how the generator's neutral is actually bonded.\nOne more sign lives in this section (702.7(B)), the same warning sign Articles 700 and 701 require: where removing a grounding or bonding connection inside the normal power source equipment would interrupt the grounding electrode conductor's connection to the standby source's grounded conductor, a warning sign goes on that equipment — it warns that a shock hazard exists if the grounding electrode conductor or bonding jumper connection is removed while the alternate source is energized, and it complies with 110.21(B). The inlet sign above is (C).",
       "on_the_job": "Marion Oaks house with a portable-generator inlet box on the garage wall. The service sign goes at the outdoor 230.85 emergency disconnect and reads where the standby source disconnect is. Before the inlet sign is lettered, the generator on site is checked: its neutral is bonded at the frame, so the inlet is lettered for a separately derived system only. Had the generator been a floating-neutral model, the same inlet would carry the opposite sign — same box, different words, decided by the machine, not the wall.",
       "sharma_note": "",
       "figure_idea": "",
@@ -4490,8 +4491,10 @@
       ],
       "code_refs": [
         "702.7",
-        "230.85",
-        "702.7(B)"
+        "702.7(A)",
+        "702.7(B)",
+        "702.7(C)",
+        "230.85"
       ],
       "edition_note": "NEC 2023 CHANGE:\n• 702.7: Every building except a one- or two-family dwelling now needs the standby source sign at its service, not just commercial and industrial sites. Homes still get theirs at the outdoor emergency disconnect. Every building except a one- or two-family dwelling, apartments included, now gets the sign at the service equipment. In 2020, only commercial and industrial did.\nFBC 9th Ed. adopts NEC 2023 for permits applied for on or after Dec 31, 2026; permits applied for through Dec 30, 2026 stay on the NEC 2020 rule above.",
       "rich_sources": [],
@@ -4616,7 +4619,7 @@
       "article": "702",
       "section": "702.11",
       "title": "Portable generator grounding — separately derived or not",
-      "plain_explanation": "How a portable generator gets grounded turns entirely on one question: is it connected as a separately derived system, or not? That is decided by the neutral — whether the transfer equipment switches the grounded conductor along with the ungrounded ones.\n• Separately derived (702.11(A)): where the portable source is used as a separately derived system — the transfer equipment switches the neutral, so the generator's neutral has no direct connection to the premises neutral — the generator is grounded to a grounding electrode in accordance with 250.30, with its own system bonding jumper and grounding electrode conductor, like any other separately derived source.\n• Nonseparately derived (702.11(B)): where the portable source is not separately derived — the neutral runs solidly through the transfer equipment — the equipment grounding conductor is bonded to the system grounding electrode: the premises grounding electrode system does the grounding, and the generator frame rides the equipment grounding conductor back to it.\nA portable generator that only feeds cord-and-plug equipment through its own receptacles is a different case, handled at 250.34 — its frame need not be connected to a grounding electrode where the receptacle grounding terminals are bonded to the frame. That relief belongs to the stand-alone portable, not to one connected to a premises wiring system.",
+      "plain_explanation": "How a portable generator gets grounded turns entirely on one question: is it connected as a separately derived system, or not? That is decided by the neutral — whether the transfer equipment switches the grounded conductor along with the ungrounded ones.\n• Separately derived (702.11(A)): where the portable source is used as a separately derived system — the transfer equipment switches the neutral, so the generator's neutral has no direct connection to the premises neutral — the generator is grounded to a grounding electrode in accordance with 250.30, with its own system bonding jumper and grounding electrode conductor, like any other separately derived source.\n• Nonseparately derived (702.11(B)): where the portable source is not separately derived — the neutral runs solidly through the transfer equipment — the equipment grounding conductor is bonded to the system grounding electrode: the premises grounding electrode system does the grounding, and the generator frame rides the equipment grounding conductor back to it.\nA portable generator that only feeds cord-and-plug equipment through its own receptacles is a different case, handled at 250.34 — its frame need not be connected to a grounding electrode where the receptacle grounding terminals are bonded to the frame. That relief belongs to the stand-alone portable, not to one connected to a premises wiring system.\nWhether the building needs an additional disconnecting means for the generator is a separate question, answered at 702.12 — this section only decides the grounding.",
       "on_the_job": "A Marion Oaks homeowner buys a 12 kW portable with a bonded neutral — the neutral is bonded to the frame at the factory. Sharma pairs it with a transfer switch that switches the neutral, so on generator power the house is fed from a separately derived system: the generator gets its grounding electrode connection under 250.30, and its bonding jumper is the one neutral-to-ground bond in that mode. The same generator behind a transfer switch that does not switch the neutral would be nonseparately derived instead — then the factory bond comes out per the manufacturer's instructions, and the equipment grounding conductor is bonded to the premises grounding electrode. The generator did not change; the transfer equipment chose the grounding rule.",
       "sharma_note": "",
       "florida_note": "",
@@ -4633,34 +4636,7 @@
       "next_id": "C7-702.12",
       "why_it_exists": "A generator connected to a building is a second power source with its own neutral, and grounding is where second sources hurt people quietly: a neutral bonded in two places puts neutral current on grounding paths, and a separately derived source with no electrode connection has no ground reference at all. 702.11 makes the installer decide which system the portable actually is — derived or not — and ground it the way that system requires.",
       "exam_trap": "The trap answer is that every portable generator connected to a house needs its own ground rod driven at the generator. 702.11 asks the derived question first. A nonseparately derived portable is grounded through the equipment grounding conductor bonded to the premises grounding electrode (702.11(B)) — no new electrode at the generator. The electrode connection under 250.30 belongs to the separately derived hookup (702.11(A)). The second trap runs the other way: quoting 250.34's frame-grounding relief for a generator that is connected to the premises wiring — that relief is for portables feeding only their own receptacles.",
-      "tables": [
-        {
-          "caption": "Which disconnect rule applies?",
-          "headers": [
-            "Generator",
-            "Connection",
-            "Disconnect"
-          ],
-          "rows": [
-            [
-              "Portable, 15 kW or less",
-              "Flanged inlet or cord-and-plug",
-              "No additional disconnect — 702.11(B)"
-            ],
-            [
-              "Portable, over 15 kW",
-              "Any",
-              "Readily accessible, per 445.18, within sight"
-            ],
-            [
-              "Permanently installed",
-              "Hard-wired",
-              "Readily accessible, per 445.18, within sight"
-            ]
-          ],
-          "note": "Within sight means visible and not more than 50 ft away (see the 702.12 page). The disconnect relief never removes the transfer-equipment duty in 702.5."
-        }
-      ],
+      "tables": [],
       "figures": [
         {
           "src": "fig/c7/C7-702.11-photo-portable-gen.jpg",
@@ -6044,8 +6020,8 @@
       "chapter": 7,
       "article": "705",
       "section": "705.12(B)(3)(4)",
-      "title": "The center-fed busbar method — one end only",
-      "plain_explanation": "Some dwelling panelboards are center-fed: the main breaker or main lugs sit in the middle of the busbar instead of at one end, a construction common on combination meter-and-panel equipment in some regions.\n• This method permits a source connection at either end of that busbar — but never at both ends.\n• The math is the familiar 120 percent check applied to the connection: the sum of 125 percent of the power source output circuit current and the rating of the overcurrent device protecting the busbar must not exceed 120 percent of the busbar rating.\nBecause a center-fed bus can concentrate load on one half of the busbar, the option is limited to dwellings.",
+      "title": "The center-fed busbar method — either end",
+      "plain_explanation": "Some dwelling panelboards are center-fed: the main breaker or main lugs sit in the middle of the busbar instead of at one end, a construction common on combination meter-and-panel equipment in some regions.\n• This method permits a source connection at either end of that busbar, where the 120 percent check passes.\n• The math is the familiar 120 percent check applied to the connection: the sum of 125 percent of the power source output circuit current and the rating of the overcurrent device protecting the busbar must not exceed 120 percent of the busbar rating.\nBecause a center-fed bus can concentrate load on one half of the busbar, the option is limited to dwellings.",
       "on_the_job": "Identify the panel construction before reaching for the 120 percent rule: if the main sits in the middle, this paragraph is the method, not (3)(2). Florida new-build with a center-fed Siemens 200 A combination meter-panel: the inverter's continuous output is 32 A, so the source breaker is 40 A — 125 percent of the output — landed at the bottom end of the bus. The check: 200 A main plus 40 A equals 240 A, exactly 120 percent of the 200 A busbar, so it passes with nothing to spare. The top end stays source-free, and the job file records which end was used.",
       "sharma_note": "",
       "figure_idea": "Original diagram: a center-fed dwelling panelboard with the main in the middle of the busbar, a source breaker landed at one end, and the opposite end marked as no source connection.",
@@ -6059,7 +6035,7 @@
       "next_id": "C7-705.13",
       "sharma_rule_ids": [],
       "why_it_exists": "A center-fed busbar is really two half-buses fed from the middle. Land sources at both ends and each half can be fed from two directions at once — the middle of the bus ends up carrying current the busbar was never checked for, and it overheats quietly inside a closed panel. One source, one end, one math check keeps every part of the bus within its rating.",
-      "exam_trap": "The trap is reaching for the opposite-end method of (3)(2) — or worse, landing a source at each end because each one passes the 120 percent check by itself. A center-fed panel is not a (3)(2) panel: (3)(4) allows one end only, and the two ends are never used together.",
+      "exam_trap": "The trap is reaching for the opposite-end method of (3)(2): a center-fed panel is not a (3)(2) panel, and (3)(4) is its own method with its own 120 percent check. Second trap: running that check one connection at a time — the sum in the rule is 125 percent of ALL the power sources' output circuit current, plus the rating of the overcurrent device protecting the busbar, against 120 percent of the busbar.",
       "tables": [
         {
           "caption": "The (3)(4) check on a 200 A center-fed bus",
@@ -6109,7 +6085,7 @@
         }
       ],
       "inspection_fails": [
-        "Source breakers landed at both ends of a center-fed busbar.",
+        "120 percent check run per connection instead of on the sum of 125 percent of all source output currents plus the busbar overcurrent device.",
         "Opposite-end method (3)(2) applied to a center-fed panel.",
         "Math run on the inverter nameplate current without the 125 percent factor.",
         "Center-fed method used on a commercial panelboard — it is a dwelling-only method.",
@@ -6117,15 +6093,15 @@
       ],
       "page_quiz": [
         {
-          "question": "On a center-fed dwelling busbar, a source connection is permitted:",
+          "question": "On a center-fed dwelling busbar, 705.12(B)(3)(4) permits a source connection:",
           "choices": [
-            "At both ends at once",
-            "At either end, but never both",
+            "At either end, where the 120 percent check passes",
             "Only next to the main breaker",
-            "Only ahead of the main"
+            "Only ahead of the main",
+            "At neither end — center-fed panels are excluded"
           ],
-          "answer_index": 1,
-          "explain_plain": "One end only — the connection is made at one end of the center-fed busbar, never at both ends.",
+          "answer_index": 0,
+          "explain_plain": "The printed rule permits a connection at either end of a center-fed dwelling panelboard where 125 percent of the source output current plus the rating of the overcurrent device protecting the busbar does not exceed 120 percent of the busbar rating.",
           "nec_ref": "705.12(B)(3)(4)"
         },
         {
@@ -6508,12 +6484,12 @@
             ],
             [
               "Mark multi-source equipment",
-              "705.30(C)",
+              "705.12(C)",
               "Equipment with OCPDs shows that all sources are present"
             ],
             [
               "Backfeed suitability",
-              "705.30(D)",
+              "705.12(D)",
               "Breaker not marked line and load, or listed for backfeed"
             ]
           ]
@@ -6558,7 +6534,7 @@
           ],
           "answer_index": 1,
           "explain_plain": "Breakers marked line and load are not suitable for reverse current. A breaker without line/load markings is suitable for backfeed.",
-          "nec_ref": "705.30(D)"
+          "nec_ref": "705.12(D)"
         },
         {
           "question": "Equipment containing overcurrent devices fed from two power sources must be:",
@@ -6569,8 +6545,8 @@
             "Separated from the service by 6 ft"
           ],
           "answer_index": 2,
-          "explain_plain": "705.30(C) requires the equipment to be marked so anyone opening it knows more than one source feeds it.",
-          "nec_ref": "705.30(C)"
+          "explain_plain": "705.12(C) requires the equipment to be marked so anyone opening it knows more than one source feeds it.",
+          "nec_ref": "705.12(C)"
         }
       ],
       "code_refs": [
@@ -6940,7 +6916,7 @@
       ],
       "tables": [
         {
-          "caption": "706.7 — two duties, two scopes",
+          "caption": "706.7 — the 2020 duty, and what 2023 adds",
           "headers": [
             "Duty",
             "When",
@@ -6950,7 +6926,7 @@
             [
               "Commissioning",
               "At installation",
-              "ESS other than one- and two-family dwellings"
+              "2023 addition (new 706.7(A)) — not a 2020 requirement"
             ],
             [
               "Maintenance",
@@ -6958,7 +6934,7 @@
               "Every ESS"
             ]
           ],
-          "note": "Maintenance follows the manufacturer's instructions and industry standards."
+          "note": "Maintenance follows the manufacturer's instructions and industry standards. On a 2020 permit, 706.7 is maintenance only."
         }
       ],
       "figures": [
@@ -9092,7 +9068,7 @@
       "article": "725",
       "section": "725.139",
       "title": "Conductors of different circuits sharing — what may ride together",
-      "plain_explanation": "725.136 says what Class 2 and Class 3 conductors must stay away from. 725.139 is the companion list: which limited-energy circuits may share a cable, enclosure, raceway or cable routing assembly with each other.\n• Class 2 with Class 2 (725.139(A)): conductors of two or more Class 2 circuits may share.\n• Class 3 with Class 3 (725.139(B)): the same, for Class 3 circuits.\n• Class 2 with Class 3 (725.139(C)): permitted together, provided the insulation on the Class 2 conductors is at least what Class 3 circuits require — the lower-insulation circuit does not get to ride on the higher-voltage one for free.\n• Class 2 and Class 3 with communications circuits (725.139(D)): permitted in the same cable where the cable is a listed communications cable installed under Part V of Article 805 — and composite cables built from individually listed Class 2, Class 3 and communications cables under one jacket are permitted to be classified as communications cables.\nThe printed list ends at (D). (An earlier draft of this page carried (E) and (F) bullets — jacketed cables together, and an audio-output rule — that the printed 2020 section does not contain; they were removed in the Dec 7, 2026 print check.)\nNone of this touches 725.136: sharing with light, power, Class 1 or non-power-limited fire alarm conductors still runs through the separation rules, not this list.",
+      "plain_explanation": "725.136 says what Class 2 and Class 3 conductors must stay away from. 725.139 is the companion list: which limited-energy circuits may share a cable, enclosure, raceway or cable routing assembly with each other.\n• Class 2 with Class 2 (725.139(A)): conductors of two or more Class 2 circuits may share.\n• Class 3 with Class 3 (725.139(B)): the same, for Class 3 circuits.\n• Class 2 with Class 3 (725.139(C)): permitted together, provided the insulation on the Class 2 conductors is at least what Class 3 circuits require — the lower-insulation circuit does not get to ride on the higher-voltage one for free.\n• Class 2 and Class 3 with communications circuits (725.139(D)): permitted in the same cable where the cable is a listed communications cable installed under Part V of Article 805 (D)(1) — the Class 2 or Class 3 circuit in that cable is then treated as a communications circuit. And composite cables built from individually listed Class 2 and communications cables under one common jacket are permitted to be classified as communications cables (D)(2) — note that the composite rule names Class 2 cables only, not Class 3.\n• Jacketed cables together (725.139(E)): Class 2 and Class 3 jacketed cables may share an enclosure, cable tray, raceway or cable routing assembly with jacketed cables of power-limited fire alarm circuits (Article 760), nonconductive and conductive optical fiber cables (Article 770), communications circuits (Article 805), coaxial cable systems (Article 820), and low-power network-powered broadband circuits (Article 830).\n• Audio output circuits (725.139(F)): an audio output circuit that uses Class 2 wiring methods under 640.9(C) may not be installed in any cable, cable routing assembly or raceway with Class 2 or Class 3 cables — the amplifier's output does not ride with control wiring.\nNone of this touches 725.136: sharing with light, power, Class 1 or non-power-limited fire alarm conductors still runs through the separation rules, not this list.",
       "on_the_job": "In the air-handler closet of a Marion Oaks spec house, the thermostat (Class 2), the condensate safety switch loop (Class 2) and a Class 3 doorbell run all land in the same junction box — legal company under 725.139(A) and (C), with the doorbell's Class 3 insulation setting the floor for what shares its cable. The 240 V whip in the same closet stays out of the box entirely: 725.136 owns that question, and its answer has not changed.",
       "sharma_note": "",
       "figure_idea": "",
@@ -10732,7 +10708,7 @@
       "article": "770",
       "section": "770",
       "title": "Optical fiber cables",
-      "plain_explanation": "Article 770, the last article of Chapter 7, covers installing optical fiber cables — glass or plastic fibers carrying light instead of current. The signal cannot shock anyone or start a fire, so the article spends its force on the cable's fire and smoke listing for the space it runs through, and on what happens when fiber shares raceways and enclosures with conductors that do carry energy.\n• Two families. A nonconductive cable (the N types, like OFNP) has no metal in it. A conductive cable (the C types, like OFCP) has a metallic member, armor or sheath — metal that can import a fault or a foreign voltage.\n• Listing by space, 770.179 and 770.154: plenum cable (OFNP, OFCP) for ducts and air spaces; riser cable (OFNR, OFCR) for vertical runs; general-purpose cable (OFNG, OFCG, and OFN, OFC) for the rest. A higher-listed cable may substitute for a lower one — never the other way around.\n• Sharing space, 770.133: nonconductive fiber may occupy a raceway or tray with light, power and Class 1 conductors, but not a cabinet, box or panel with those circuits' terminations, unless functionally associated with them. Conductive fiber may not share a raceway or tray with light, power or Class 1 circuits. A composite cable — fiber and conductors in one jacket — is permitted only where the two are functionally associated.\n• From outside, 770.48: unlisted outside-plant fiber may run up to 50 ft in from its point of entrance, and must end in an enclosure.\nCommunications fiber also appears in Chapter 8's world; 770 is fiber's home for installation rules.",
+      "plain_explanation": "Article 770, the last article of Chapter 7, covers installing optical fiber cables — glass or plastic fibers carrying light instead of current. The signal cannot shock anyone or start a fire, so the article spends its force on the cable's fire and smoke listing for the space it runs through, and on what happens when fiber shares raceways and enclosures with conductors that do carry energy.\n• Two families. A nonconductive cable (the N types, like OFNP) has no metal in it. A conductive cable (the C types, like OFCP) has a metallic member, armor or sheath — metal that can import a fault or a foreign voltage.\n• Listing by space, 770.179 and 770.154: plenum cable (OFNP, OFCP) for ducts and air spaces; riser cable (OFNR, OFCR) for vertical runs; general-purpose cable (OFNG, OFCG, and OFN, OFC) for the rest. A higher-listed cable may substitute for a lower one — never the other way around.\n• Sharing space, 770.133: nonconductive fiber may occupy a raceway or tray with light, power and Class 1 conductors, but not a cabinet, box or panel with those circuits' terminations, unless functionally associated with them. Conductive fiber gets the armored treatment: in an armored or metal-clad sheath it may share a raceway or tray with light, power, Class 1 and similar circuits operating at 1000 volts or less; without that sheath it may not, unless a permanent barrier or listed divider separates it from those circuits. A composite cable — fiber and conductors in one jacket — is permitted only where the two are functionally associated.\n• From outside, 770.48: unlisted outside-plant fiber may run up to 50 ft in from its point of entrance, and must end in an enclosure.\nCommunications fiber also appears in Chapter 8's world; 770 is fiber's home for installation rules.",
       "on_the_job": "Office fit-out in Winter Park: the data contractor's reel is marked OFN — general purpose — but the run goes 120 ft across a return-air plenum ceiling and up a two-story shaft. OFN fails both spaces. The fix: OFNP across the plenum, OFNR up the shaft — or OFNP the whole way, since plenum cable substitutes downward. The carrier's unlisted cable comes 30 ft inside to the demarc enclosure — within the 50 ft limit of 770.48, so it stays.",
       "sharma_note": "",
       "figure_idea": "",
@@ -10749,7 +10725,7 @@
       "inspection_fails": [
         "OFN or OFNG cable run across a return-air plenum ceiling with no plenum listing.",
         "Riser shaft wired with general-purpose cable instead of OFNR or better.",
-        "Conductive fiber cable sharing a raceway with 120 V power conductors.",
+        "Unarmored conductive fiber cable sharing a raceway with 120 V power conductors, with no barrier or listed divider.",
         "Unlisted outside-plant fiber run 80 ft into the building, past the 50 ft entrance limit.",
         "Nonconductive fiber landed in a panel enclosure with power terminations, with no functional association."
       ],
@@ -10835,7 +10811,7 @@
           "nec_ref": "Table 770.154(E)"
         },
         {
-          "question": "A conductive fiber cable in the same raceway as 120 V branch-circuit conductors is:",
+          "question": "An unarmored conductive fiber cable (no metal-clad sheath, no barrier or divider) in the same raceway as 120 V branch-circuit conductors is:",
           "choices": [
             "Permitted freely",
             "Permitted if taped apart",
@@ -10843,7 +10819,7 @@
             "Permitted under 50 ft"
           ],
           "answer_index": 2,
-          "explain_plain": "Conductive fiber cable may not occupy a raceway or cable tray with light, power or Class 1 circuits — its metal member can carry a fault into the run.",
+          "explain_plain": "Unarmored conductive fiber may not occupy a raceway or cable tray with light, power or Class 1 circuits unless a permanent barrier or listed divider separates them — its metal member can carry a fault into the run. Armored or metal-clad conductive cable may share at 1000 V or less.",
           "nec_ref": "770.133"
         }
       ],
